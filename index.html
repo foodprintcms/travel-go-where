@@ -96,7 +96,7 @@ function render(){
       ${v.phone?`<p class="kv"><b>電話：</b>${esc(v.phone)}</p>`:""}
       <p class="kv"><b>預算：</b>${esc(v.price_range)}</p>
       <p class="note">${esc(v.venue_note||"")}</p>
-      <div class="links"><a href="${esc(v.google_maps_url)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="${VIDEO}?t=${tsToSec(v.video_chapter.split("–")[0])}" target="_blank" rel="noopener">片中呢段 ↗</a></div>
+      <div class="links"><a href="${esc(v.google_maps_url)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="${esc(v.video_url||VIDEO)}?t=${tsToSec(v.video_chapter.split("–")[0])}" target="_blank" rel="noopener">片中呢段 ↗</a></div>
       </div></div>
       <div class="dishes">${ds.map(d=>`<article class="dish">
         <img src="${esc(d.screenshot_file)}" alt="${esc(d.dish_zh)}" loading="lazy">
