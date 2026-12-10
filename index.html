@@ -85,9 +85,10 @@ function imgOf(v){return v.screenshot_file||v.screenshot||"";}
 function imgOfDetail(d){return d.screenshot_file||d.screenshot||"";}
 function chapterOf(v){return v.video_chapter||(v.chapter_start?v.chapter_start+"–"+(v.chapter_end||""):"");}
 function mainCat(v){return v.main_category||"其他";}
+function areaTokens(v){return [...new Set(String(v.area||"").split(/[／、,\/]/).map(s=>s.replace(/[（(][^）)]*[）)]/g,"").trim()).filter(Boolean))];}
 function venueMatches(v){
   if(state.main.size&&!state.main.has(mainCat(v)))return false;
-  if(state.area.size&&!state.area.has(v.area))return false;
+  if(state.area.size&&!areaTokens(v).some(t=>state.area.has(t)))return false;
   if(state.sub.size){
     const catOk=[...state.sub].some(s=>s===v.category);
     const itemOk=detailsOf(v).some(d=>state.sub.has(d.item_type));
@@ -127,7 +128,7 @@ function renderFilters(){
     const c=state.venues.filter(v=>v.category===k||detailsOf(v).some(d=>d.item_type===k)).length;
     return {k,c};
   }).sort((a,b)=>b.c-a.c||a.k.localeCompare(b.k,"zh-Hant")).map(x=>chipHTML("sub",x.k,x.c,state.sub.has(x.k))).join("");
-  const areaCounts={};state.venues.forEach(v=>{areaCounts[v.area]=(areaCounts[v.area]||0)+1;});
+  const areaCounts={};state.venues.forEach(v=>{areaTokens(v).forEach(t=>{areaCounts[t]=(areaCounts[t]||0)+1;});});
   const areaChips=Object.keys(areaCounts).sort((a,b)=>areaCounts[b]-areaCounts[a]||a.localeCompare(b,"zh-Hant")).map(a=>chipHTML("area",a,areaCounts[a],state.area.has(a))).join("");
   el.innerHTML=
     `<div class="filter-group"><h3>主分類</h3><div class="chips">${mainChips||"—"}</div></div>`+
