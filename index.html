@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Travel Go Where — 名古屋9間美食｜吉田社長 Japan TV</title>
+<title>Travel Go Where — 名古屋美食</title>
 <style>
 :root{--bg:#faf7f2;--card:#fff;--ink:#222;--muted:#6b6259;--accent:#b3261e;--line:#e8e0d6}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;line-height:1.6}
@@ -38,8 +38,8 @@ footer{max-width:1060px;margin:0 auto;padding:0 18px 40px;color:var(--muted);fon
 </head>
 <body>
 <header>
-<h1>Travel Go Where — 名古屋9間美食<small>片源：吉田社長 Japan TV《名古屋9間美食新選擇！》｜主持 Chii &amp; Yui｜2026-10-02</small></h1>
-<p class="meta">9 間食店 · <span id="count">—</span> 道主持試過／推薦的菜式 · 全部截圖來自原片，檔名即係項目編號（media/V001.jpg、media/D001.jpg…）。價錢凡片中無提及，一律標明「未提及」或註明外部參考來源，唔會估。</p>
+<h1>Travel Go Where — 名古屋美食<small>片源：吉田社長 Japan TV《名古屋9間美食新選擇！》｜Maison CF《2026 爆食地圖：實測 9 間名店》</small></h1>
+<p class="meta"><span id="vcount">—</span> 間食店 · <span id="count">—</span> 道主持試過／推薦的菜式 · 全部截圖來自原片，檔名即係項目編號（media/V001.jpg、media/D001.jpg…）。價錢凡片中無提及，一律標明「未提及」或註明外部參考來源，唔會估。</p>
 </header>
 <div class="toolbar">
 <input id="q" type="search" placeholder="搜尋食店／菜式…">
@@ -75,6 +75,7 @@ async function load(){
     }catch(e2){ status.textContent="載入失敗：Excel 同 data.json 都讀唔到。"; return; }
   }
   document.getElementById("count").textContent=state.details.length;
+  document.getElementById("vcount").textContent=state.venues.length;
   const cats=[...new Set(state.venues.map(v=>v.category))];
   document.getElementById("cat").innerHTML='<option value="">全部分類</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("");
   render();
@@ -96,7 +97,7 @@ function render(){
       ${v.phone?`<p class="kv"><b>電話：</b>${esc(v.phone)}</p>`:""}
       <p class="kv"><b>預算：</b>${esc(v.price_range)}</p>
       <p class="note">${esc(v.venue_note||"")}</p>
-      <div class="links"><a href="${esc(v.google_maps_url)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="${VIDEO}?t=${tsToSec(v.video_chapter.split("–")[0])}" target="_blank" rel="noopener">片中呢段 ↗</a></div>
+      <div class="links"><a href="${esc(v.google_maps_url)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="${esc(v.video_url||VIDEO)}?t=${tsToSec(v.video_chapter.split("–")[0])}" target="_blank" rel="noopener">片中呢段 ↗</a></div>
       </div></div>
       <div class="dishes">${ds.map(d=>`<article class="dish">
         <img src="${esc(d.screenshot_file)}" alt="${esc(d.dish_zh)}" loading="lazy">
