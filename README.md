@@ -30,3 +30,15 @@
 - 片中無提及的價錢一律標「未提及」，唔會估。外部參考價錢會註明來源及日期，店家價錢隨時會變，出發前請再確認。
 - 有兩點未能從片中確認，已喺 Excel 註明：(1) 鰻富士去的是哪間分店（以本店為主記錄，同時列出名駅店）；(2) MATSUMURA 片中寫作 MATSUMARU，實店名為 MATSUMURA。
 - 鴕鳥肉刺身主持試過但表示不會特別再點，Excel 內 `host_verdict` 如實記錄為「試過，但不會特別再點」，唔當推薦。
+
+## 更新流程（Branch → PR → Preview → Merge）
+
+Master data（Excel）係最重要，每次有新 YouTube 片就跟呢個流程 update，唔會直接改 `main`：
+
+1. **開 branch**：branch 名用該 YouTube 片嘅 video ID（例如 `TXcEgVk4Hto`）。同一條片第二次 update 要加後綴，例如 `TXcEgVk4Hto-2`。
+2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（V010…、D029…）。
+3. **開 PR 去 `main`**：開 PR 嗰陣會自動出一個預覽站，Action 會喺 PR 留言貼 link，格式係 `https://foodprintcms.github.io/travel-go-where/pr-preview/pr-<PR編號>/`，入面係嗰個 branch 嘅真版，可以撳、可以試搜尋同篩選。PR close 或者 merge 之後預覽會自動清走。
+4. **PR 前 test 清楚**：核實 Excel 同 `data.json` 數目一致、venue 同 detail 對得上、每張圖存在同有效、啲 link 啱、再上預覽站親身睇一次。
+5. **Merge 去 `main`**：merge 後 Deploy workflow 會自動將 `main` 嘅內容發佈去 `gh-pages` 分支，GitHub Pages 隨之更新，唔駛人手 update。
+
+`gh-pages` 係發佈用分支，由 Action 自動管理，唔好人手直接改。網站本身係靜態站，直接讀 Excel，唔經 build step。
