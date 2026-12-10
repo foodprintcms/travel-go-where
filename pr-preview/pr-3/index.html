@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Go Where — 名古屋旅遊資料庫</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#222;--muted:#6b6259;--accent:#b3261e;--line:#e8e0d6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;line-height:1.6}
+header{padding:28px 18px 18px;max-width:1060px;margin:0 auto}
+h1{margin:0 0 6px;font-size:26px;line-height:1.3}h1 small{display:block;font-size:15px;color:var(--muted);font-weight:400}
+.meta{color:var(--muted);font-size:14px}.meta a{color:var(--accent)}
+.sources{color:var(--muted);font-size:13px;margin-top:4px}.sources a{color:var(--accent)}
+.toolbar{max-width:1060px;margin:0 auto;padding:0 18px 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toolbar input{padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;flex:1;min-width:200px}
+.btn{display:inline-block;padding:9px 14px;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none;font-size:15px;border:0;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.filters{max-width:1060px;margin:0 auto;padding:4px 18px 10px}
+.filter-group{margin:8px 0}.filter-group h3{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip[aria-pressed="true"]::before{content:"✓ "}
+.chip .n{opacity:.75;font-size:12px}
+.filter-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--muted)}
+#status{max-width:1060px;margin:0 auto;padding:6px 18px;color:var(--muted);font-size:14px}
+.list-tools{max-width:1060px;margin:0 auto;padding:0 18px;display:flex;gap:8px}
+.list-tools button{padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:14px;cursor:pointer}
+main{max-width:1060px;margin:0 auto;padding:8px 18px 60px}
+.venue{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+.venue-head{display:grid;grid-template-columns:220px 1fr;gap:0}
+.venue-head img{width:220px;height:100%;min-height:170px;object-fit:cover;display:block}
+.venue-body{padding:16px 18px}
+.venue-body h2{margin:0 0 4px;font-size:20px}.venue-body h2 span{color:var(--muted);font-size:15px;font-weight:400}
+.tag{display:inline-block;background:#f3e9e4;color:var(--accent);border-radius:999px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0}
+.tag.main{background:var(--accent);color:#fff}
+.kv{font-size:14px;color:#444;margin:4px 0}.kv b{color:var(--ink)}
+.toggle{padding:6px 14px;border-radius:999px;border:1px solid var(--accent);background:#fff;color:var(--accent);font-size:14px;cursor:pointer;margin-top:8px}
+.toggle[aria-expanded="true"]{background:var(--accent);color:#fff}
+.venue-detail{border-top:1px solid var(--line);padding:14px 18px}
+.links{margin-top:8px}.links a{margin-right:12px;font-size:14px;color:var(--accent)}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;padding:14px 0 4px}
+.dish{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.dish img{width:100%;height:150px;object-fit:cover;display:block;background:#eee}
+.dish-body{padding:10px 12px}.dish-body h3{margin:0 0 2px;font-size:16px}
+.price{font-weight:700}.verdict{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;background:#e8f3e8;color:#1d6b2f;margin-left:6px}
+.verdict.warn{background:#fdf0d5;color:#8a5a00}
+.quote{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:8px;margin:8px 0}
+.note{font-size:13px}
+footer{max-width:1060px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:13px}
+@media(max-width:640px){.venue-head{grid-template-columns:1fr}.venue-head img{width:100%;height:190px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Travel Go Where — 名古屋旅遊資料庫<small>收集自多條 YouTube 旅遊片嘅食店、景點、活動、酒店同零售店資料，全部附片中截圖。</small></h1>
+<p class="sources" id="sources"></p>
+<p class="meta"><span id="vcount">—</span> 個地點 · <span id="count">—</span> 個細項 · 全部截圖來自原片，檔名即係項目編號（media/V001.jpg、media/D001.jpg…）。價錢凡片中無提及，一律標明「未提及」或註明外部參考來源，唔會估。</p>
+</header>
+<div class="toolbar">
+<input id="q" type="search" placeholder="搜尋地點／細項…">
+<a class="btn" href="data/travel-go-where.xlsx" download>下載 Excel（Venues + Details）</a>
+</div>
+<div class="filters" id="filters" aria-label="篩選"></div>
+<p id="status">載入緊 Excel 資料…</p>
+<div class="list-tools">
+<button type="button" id="expandAll">展開全部</button>
+<button type="button" id="collapseAll">收起全部</button>
+<span id="resultCount" style="align-self:center;color:var(--muted);font-size:14px"></span>
+</div>
+<main id="list"></main>
+<footer>
+<p>資料來源：多條 YouTube 旅遊影片嘅字幕（自動字幕）＋網上核實（Tabelog、HotPepper、tabemaro、食記、官方網站等，詳見 Excel 內 source 欄）。地址／營業時間／價錢以店家最新公布為準，出發前請再確認。截圖為原片畫面，版權屬原頻道所有，僅作資料整理參考。Repo：<a href="https://github.com/foodprintcms/travel-go-where">foodprintcms/travel-go-where</a></p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const MAIN_ORDER=["食店","景點","活動","酒店","零售","其他"];
+const state={venues:[],details:[],videos:[],q:"",main:new Set(),sub:new Set(),area:new Set(),expanded:new Set()};
+function tsToSec(s){if(!s)return 0;const p=String(s).split(":");return p.length===2?+p[0]*60+ +p[1]:+p[0]*3600+ +p[1]*60+ +p[2];}
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function price(d){return d.price_jpy===""||d.price_jpy==null?"價錢未提及":"¥"+Number(d.price_jpy).toLocaleString();}
+function detailsOf(v){return state.details.filter(d=>d.venue_id===v.venue_id);}
+function imgOf(v){return v.screenshot_file||v.screenshot||"";}
+function imgOfDetail(d){return d.screenshot_file||d.screenshot||"";}
+function chapterOf(v){return v.video_chapter||(v.chapter_start?v.chapter_start+"–"+(v.chapter_end||""):"");}
+function mainCat(v){return v.main_category||"其他";}
+function venueMatches(v){
+  if(state.main.size&&!state.main.has(mainCat(v)))return false;
+  if(state.area.size&&!state.area.has(v.area))return false;
+  if(state.sub.size){
+    const catOk=[...state.sub].some(s=>s===v.category);
+    const itemOk=detailsOf(v).some(d=>state.sub.has(d.item_type));
+    if(!catOk&&!itemOk)return false;
+  }
+  if(state.q){
+    const q=state.q.toLowerCase();
+    const hay=(v.name_ja+v.name_zh+v.address+v.area).toLowerCase();
+    if(!hay.includes(q)&&!detailsOf(v).some(d=>(d.item_ja+d.item_zh).toLowerCase().includes(q)))return false;
+  }
+  return true;
+}
+function visibleDetails(v){
+  let ds=detailsOf(v);
+  if(state.sub.size&&![...state.sub].some(s=>s===v.category))ds=ds.filter(d=>state.sub.has(d.item_type));
+  if(state.q){
+    const q=state.q.toLowerCase();
+    if(!(v.name_ja+v.name_zh).toLowerCase().includes(q))ds=ds.filter(d=>(d.item_ja+d.item_zh).toLowerCase().includes(q));
+  }
+  return ds;
+}
+function anyFilter(){return state.q||state.main.size||state.sub.size||state.area.size;}
+function clearFilters(){state.q="";state.main.clear();state.sub.clear();state.area.clear();document.getElementById("q").value="";render();}
+function chipHTML(group,value,count,pressed){
+  return `<button type="button" class="chip" data-group="${group}" data-value="${esc(value)}" aria-pressed="${pressed}">${esc(value)} <span class="n">(${count})</span></button>`;
+}
+function renderFilters(){
+  const el=document.getElementById("filters");
+  const mainCounts={};state.venues.forEach(v=>{mainCounts[mainCat(v)]=(mainCounts[mainCat(v)]||0)+1;});
+  const mainChips=MAIN_ORDER.filter(m=>mainCounts[m]).map(m=>chipHTML("main",m,mainCounts[m],state.main.has(m))).join("");
+  const subCounts={};
+  state.venues.forEach(v=>{subCounts[v.category]=(subCounts[v.category]||0)+1;});
+  state.details.forEach(d=>{if(d.item_type)subCounts[d.item_type]=subCounts[d.item_type]||0;});
+  // sub count = number of venues matching that sub value
+  const subKeys=Object.keys(subCounts);
+  const subChips=subKeys.map(k=>{
+    const c=state.venues.filter(v=>v.category===k||detailsOf(v).some(d=>d.item_type===k)).length;
+    return {k,c};
+  }).sort((a,b)=>b.c-a.c||a.k.localeCompare(b.k,"zh-Hant")).map(x=>chipHTML("sub",x.k,x.c,state.sub.has(x.k))).join("");
+  const areaCounts={};state.venues.forEach(v=>{areaCounts[v.area]=(areaCounts[v.area]||0)+1;});
+  const areaChips=Object.keys(areaCounts).sort((a,b)=>areaCounts[b]-areaCounts[a]||a.localeCompare(b,"zh-Hant")).map(a=>chipHTML("area",a,areaCounts[a],state.area.has(a))).join("");
+  el.innerHTML=
+    `<div class="filter-group"><h3>主分類</h3><div class="chips">${mainChips||"—"}</div></div>`+
+    `<div class="filter-group"><h3>副分類</h3><div class="chips">${subChips||"—"}</div></div>`+
+    `<div class="filter-group"><h3>地區</h3><div class="chips">${areaChips||"—"}</div></div>`+
+    `<div class="filter-bar">${anyFilter()?`<button type="button" class="btn ghost" id="clearFilters">清除全部篩選</button>`:""}<span>顯示 <span id="shownCount"></span> / ${state.venues.length} 個地點</span></div>`;
+  const clear=document.getElementById("clearFilters");
+  if(clear)clear.addEventListener("click",clearFilters);
+}
+function renderSources(){
+  const el=document.getElementById("sources");
+  if(!state.videos.length){el.textContent="";return;}
+  const parts=state.videos.map(v=>{
+    if(v.title)return `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.channel||"")}《${esc(v.title)}》</a>`;
+    return `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.url)}</a>`;
+  });
+  el.innerHTML="片源（"+state.videos.length+" 條片）："+parts.join(" ｜ ");
+}
+async function load(){
+  const status=document.getElementById("status");
+  try{
+    const buf=await (await fetch("data/travel-go-where.xlsx")).arrayBuffer();
+    const wb=XLSX.read(buf,{type:"array"});
+    state.venues=XLSX.utils.sheet_to_json(wb.Sheets["Venues"]);
+    state.details=XLSX.utils.sheet_to_json(wb.Sheets["Details"]);
+    state.videos=[...new Set(state.venues.map(v=>v.video_url).filter(Boolean))].map(url=>({url}));
+    status.textContent="已直接讀取 Excel（data/travel-go-where.xlsx）："+state.venues.length+" 個地點、"+state.details.length+" 個細項。";
+  }catch(e){
+    try{
+      const j=await (await fetch("data.json")).json();
+      state.venues=j.venues; state.details=j.details; state.videos=j.videos||[];
+      status.textContent="Excel 讀取唔到，已改用 data.json（內容同 Excel 一致）："+state.venues.length+" 個地點、"+state.details.length+" 個細項。";
+    }catch(e2){ status.textContent="載入失敗：Excel 同 data.json 都讀唔到。"; return; }
+  }
+  document.getElementById("count").textContent=state.details.length;
+  document.getElementById("vcount").textContent=state.venues.length;
+  renderSources();
+  render();
+}
+function render(){
+  renderFilters();
+  const list=document.getElementById("list");
+  const shown=state.venues.filter(venueMatches);
+  const shownEl=document.getElementById("shownCount");
+  if(shownEl)shownEl.textContent=shown.length;
+  document.getElementById("resultCount").textContent="顯示 "+shown.length+" / "+state.venues.length+" 個地點";
+  list.innerHTML=shown.map(v=>{
+    const dsAll=detailsOf(v);
+    const open=state.expanded.has(v.venue_id)||!!state.q;
+    const ds=open?visibleDetails(v):[];
+    const detailHTML=open?`<div class="venue-detail">
+      <p class="kv"><b>地址：</b>${esc(v.address)}</p>
+      <p class="kv"><b>交通：</b>${esc(v.access)}</p>
+      <p class="kv"><b>營業：</b>${esc(v.hours)}${v.closed?" · 休："+esc(v.closed):""}</p>
+      ${v.phone?`<p class="kv"><b>電話：</b>${esc(v.phone)}</p>`:""}
+      <p class="kv"><b>預算：</b>${esc(v.price_range)}</p>
+      <p class="note">${esc(v.venue_note||"")}</p>
+      <div class="links"><a href="${esc(v.google_maps_url)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="${esc(v.video_url)}" target="_blank" rel="noopener">睇原片 ↗</a><a href="${esc(v.video_url)}?t=${tsToSec(chapterOf(v).split("–")[0])}" target="_blank" rel="noopener">片中呢段 ↗</a></div>
+      <div class="dishes">${ds.map(d=>`<article class="dish">
+        <img src="${esc(imgOfDetail(d))}" alt="${esc(d.item_zh)}" loading="lazy">
+        <div class="dish-body"><h3>${esc(d.item_zh)}<span class="verdict ${/不會|不推薦/.test(d.host_verdict)?"warn":""}">${esc(d.host_verdict)}</span></h3>
+        <div>${esc(d.item_ja)} · ${esc(d.item_type)}</div>
+        <div class="price">${price(d)}</div>
+        <div class="note">${esc(d.price_note||"")}</div>
+        <p class="quote">「${esc(d.evidence_quote)}」— 片中 ${esc(d.evidence_timestamp)}</p>
+        <p class="note">${esc(d.note||"")}</p>
+        <div class="note" style="color:#888">${esc(d.detail_id)} · 截圖 media/${esc(d.detail_id)}.jpg</div>
+        </div></article>`).join("")||"<p style='padding:0;color:#888'>無符合篩選的細項。</p>"}
+      </div></div>`:"";
+    return `<section class="venue"><div class="venue-head">
+      <img src="${esc(imgOf(v))}" alt="${esc(v.name_zh)}" loading="lazy">
+      <div class="venue-body"><h2>${esc(v.name_zh)} <span>${esc(v.name_ja)}</span></h2>
+      <div><span class="tag main">${esc(mainCat(v))}</span><span class="tag">${esc(v.category)}</span><span class="tag">${esc(v.area)}</span><span class="tag">片中 ${esc(chapterOf(v))}</span></div>
+      <p class="kv">${dsAll.length} 個細項</p>
+      <button type="button" class="toggle" data-toggle="${esc(v.venue_id)}" aria-expanded="${open}">${open?"收起 ▴":"展開 ▾"}</button>
+      </div></div>${detailHTML}</section>`;
+  }).join("")||"<p>搵唔到符合的地點／細項。</p>";
+}
+document.getElementById("filters").addEventListener("click",e=>{
+  const chip=e.target.closest(".chip");if(!chip)return;
+  const group=chip.dataset.group, value=chip.dataset.value;
+  const set=state[group];
+  if(set.has(value))set.delete(value);else set.add(value);
+  render();
+});
+document.getElementById("list").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-toggle]");if(!btn)return;
+  const id=btn.dataset.toggle;
+  if(state.expanded.has(id))state.expanded.delete(id);else state.expanded.add(id);
+  render();
+});
+document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value.trim();render();});
+document.getElementById("expandAll").addEventListener("click",()=>{
+  state.venues.filter(venueMatches).forEach(v=>state.expanded.add(v.venue_id));render();
+});
+document.getElementById("collapseAll").addEventListener("click",()=>{state.expanded.clear();render();});
+load();
+</script>
+</body>
+</html>
