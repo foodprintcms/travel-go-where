@@ -1,6 +1,6 @@
 # travel-go-where
 
-名古屋美食整理：YouTube 片《名古屋9間美食新選擇！》入面提及的食店，以及主持試過及推薦的菜式，全部附片中截圖。
+名古屋旅遊資料庫：收集自多條 YouTube 旅遊片嘅食店、景點、活動、酒店同零售店資料，全部附片中截圖。
 
 - **片源 1**：吉田社長 Japan TV（樂吃購！日本 Chii & Yui）—《名古屋9間美食新選擇！早餐吃紅豆、關東煮加紅味噌｜鰻魚飯三吃・味噌豬排・手羽先・台灣拉麵》2026-10-02，35:37
   https://youtu.be/TXcEgVk4Hto
@@ -8,11 +8,17 @@
   https://youtu.be/IZIaltcpvUw
 - **網站**：https://foodprintcms.github.io/travel-go-where/ （GitHub Pages，網站直接讀 `data/travel-go-where.xlsx` 嚟顯示，讀唔到就用 `data.json` 做後備，兩者內容一致）
 - **Excel**：`data/travel-go-where.xlsx`，得 2 個 sheet：
-  - `Venues` — 18 間食店（venue_id V001–V018）
-  - `Details` — 44 道菜式／手信（detail_id D001–D044），one venue to many details，經 `venue_id` 對應
+  - `Venues` — 18 個地點（venue_id V001–V018），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類
+  - `Details` — 44 個細項（detail_id D001–D044），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應
 - **截圖**：`media/`，檔名即係項目編號（`V001.jpg`、`D001.jpg`…），全部係原片畫面截圖，版權屬原頻道所有，僅作資料整理參考。
 
-## 內容一覽
+## 網站用法
+
+- **篩選**：主分類、副分類、地區三組全部可以多選（撳 chip，撳中咗會有剔），同組內係 OR、唔同組之間係 AND；加埋搜尋框一齊用。撳「清除全部篩選」可以一次過清走晒，結果數目會即時顯示（例如「顯示 3 / 18 個地點」）。
+- **卡片**：每張卡預設摺起，淨係見相、名、分類、地區同細項數目；撳「展開」先見地址、交通、營業時間、細項同證據，再撳「收起」摺返埋。上面有「展開全部／收起全部」；搜尋框有字時，符合嘅卡會自動展開。
+- **連結**：每張卡入面有 Google Maps、睇原片（嗰個地點出自邊條片）、片中呢段（跳去片中嗰段時間）。
+
+## 內容一覽（現時全部係食店）
 
 | 編號 | 食店 | 菜式數 |
 |---|---|---|
@@ -49,7 +55,7 @@
 Master data（Excel）係最重要，每次有新 YouTube 片就跟呢個流程 update，唔會直接改 `main`：
 
 1. **開 branch**：branch 名用該 YouTube 片嘅 video ID（例如 `TXcEgVk4Hto`）。同一條片第二次 update 要加後綴，例如 `TXcEgVk4Hto-2`。
-2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（V010…、D029…）。
+2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V018、D001–D044，下一條片由 V019、D045 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
 3. **開 PR 去 `main`**：開 PR 嗰陣會自動出一個預覽站，Action 會喺 PR 留言貼 link，格式係 `https://foodprintcms.github.io/travel-go-where/pr-preview/pr-<PR編號>/`，入面係嗰個 branch 嘅真版，可以撳、可以試搜尋同篩選。PR close 或者 merge 之後預覽會自動清走。
 4. **PR 前 test 清楚**：核實 Excel 同 `data.json` 數目一致、venue 同 detail 對得上、每張圖存在同有效、啲 link 啱、再上預覽站親身睇一次。
 5. **Merge 去 `main`**：merge 後 Deploy workflow 會自動將 `main` 嘅內容發佈去 `gh-pages` 分支，GitHub Pages 隨之更新，唔駛人手 update。
