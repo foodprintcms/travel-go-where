@@ -31,4 +31,4 @@
 - `.github/workflows/` — 預覽＋發佈 workflow（經 API 改唔到，要經網頁版）
 - `skills/` — 呢個 folder（agent 手冊）
 
-留意：建造 script `build_data.py` **唔喺呢個 repo 入面**，係喺本地工作目錄 `travel-go-where-work/`。詳見 `travel-go-where.md`。
+留意：建造 script `build_data.py` 喺 repo 嘅 `scripts/` 入面（2026-12-11 放入），係權威數據來源；但佢讀截圖靠本地各 video 資料夾嘅 `frames/`，嗰啲 frame 唔喺 repo 入面，所以單靠 repo 重建唔到全部 media，Excel 係後備。詳見 `travel-go-where.md`。
