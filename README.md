@@ -11,11 +11,13 @@
 - **片源 4**：Marco Sir —《EP1 - 名花之里 長島溫泉 一日遊 ‧ 名花之里值得去？‧湯浴之島開箱 ‧ 超好逛長島Outlet‧ 名古屋必食早餐 Cafe ‧ 當地人推介吞拿魚居酒屋》2024-05-30，20:22
   https://youtu.be/_41VYoJwoGE
 - **片源 5**：醉旅宿 Merry Journey —《名古屋榮商圈購物地圖｜2026名古屋最新開幕百貨、只能逛一間就選這裡！》2026-08-20，15:47（只提取兩間 Chikawa 店：Chiikawa Land 名古屋PARCO店、ちいかわ焼き 名古屋パルコ店）
+- **片源 6**：旅玩家 ZZ's Travel —《名古屋自由行 Vlog｜名古屋推薦酒店。名古屋必去景點。名古屋必吃美食。名古屋必買特產｜名古屋旅遊購物攻略｜Nagoya Japan Travel Vlog》2025-12-22，35:03
+  https://youtu.be/Mi8o6COkGAU
   https://youtu.be/lBW2-g8X1Tw
 - **網站**：https://foodprintcms.github.io/travel-go-where/ （GitHub Pages，網站直接讀 `data/travel-go-where.xlsx` 嚟顯示，讀唔到就用 `data.json` 做後備，兩者內容一致）
 - **Excel**：`data/travel-go-where.xlsx`，得 2 個 sheet：
-  - `Venues` — 33 個地點（venue_id V001–V033），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
-  - `Details` — 94 個細項（detail_id D001–D094），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
+  - `Venues` — 59 個地點（venue_id V001–V059），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
+  - `Details` — 164 個細項（detail_id D001–D164），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
 - **截圖**：`media/`，檔名即係項目編號（`V001.jpg`、`D001.jpg`…），全部係原片畫面截圖，版權屬原頻道所有，僅作資料整理參考。
 
 ## 網站用法
@@ -26,7 +28,7 @@
 - **下載 Excel**：「下載 Excel（已排除隱藏項目）」掣會即場生成一個已過濾版（Venues／Details 兩 sheet，只包未隱藏嘅地點同細項，欄位順序同原檔一樣，包埋 `hidden` 欄），repo 入面嘅原檔唔會變。無論喺正常定睇隱藏 view 下載，都係同一套非隱藏內容。
 - **連結**：每張卡入面有 Google Maps、睇原片（嗰個地點出自邊條片）、片中呢段（跳去片中嗰段時間）。
 
-## 內容一覽（現時 33 個地點）
+## 內容一覽（現時 59 個地點）
 
 | 編號 | 地點 | 細項數 |
 |---|---|---|
@@ -46,7 +48,7 @@
 | V014 | 丸屋本店 中部國際機場店 | 2 |
 | V015 | 鳥開総本家 栄ラシック店（榮） | 4 |
 | V016 | 地魚食堂 てるてる（柳橋中央市場） | 2 |
-| V017 | 矢場とん（Outlet 美食街分店，分店未確認） | 1 |
+| V017 | 矢場とん（Outlet 美食街分店，第六條片確認為長島Outlet美食廣場店） | 1 |
 | V018 | 山本屋総本家 JR名古屋駅店 | 1 |
 | V019 | 相鐵FRESA INN 名古屋站櫻通口（酒店） | 3 |
 | V020 | CoCo壱番屋 名駅地下街店（咖哩飯） | 3 |
@@ -63,6 +65,32 @@
 | V031 | 大衆酒場ミチシルベ（居酒屋） | 5 |
 | V032 | 吉伊卡哇樂園 名古屋PARCO店（零售，榮） | 3 |
 | V033 | 吉伊卡哇鯛魚燒 名古屋PARCO店（鯛魚燒，榮） | 8 |
+| V034 | 名鐵商店（名古屋站，手信店） | 1 |
+| V035 | The Royal Park Hotel Iconic 名古屋（榮，酒店） | 2 |
+| V036 | 炭燒鰻魚・柏 登河 榮店（榮，鰻魚飯） | 3 |
+| V037 | 沢村麵包及餐廳 名古屋店（名古屋站，麵包店・咖啡） | 3 |
+| V038 | 三井Outlet Park 爵士之夢長島（長島／桑名市，Outlet商場） | 4 |
+| V039 | 天婦羅扁烏冬 Tamon 中日大樓店（榮，烏冬） | 2 |
+| V040 | 綠洲21（榮，展望台・地標） | 6 |
+| V041 | Caffe VIGORE 名古屋綠洲21店（榮，咖啡） | 1 |
+| V042 | 愛知縣美術館（榮，美術館） | 2 |
+| V043 | 鈴波本店（榮，燒魚定食） | 2 |
+| V044 | 名古屋PARCO（榮，百貨商場） | 5 |
+| V045 | ALPEN 名古屋（榮，運動用品） | 1 |
+| V046 | 世界山將 名古屋站東店（名古屋站，雞翼） | 5 |
+| V047 | Blue Bottle Coffee 名古屋榮店（榮，咖啡） | 1 |
+| V048 | 熱田神宮（熱田，神社） | 2 |
+| V049 | 白鳥庭園（熱田，庭園） | 3 |
+| V050 | 大須商店街（大須，商店街） | 4 |
+| V051 | 大須觀音（大須，寺廟） | 2 |
+| V052 | 名古屋大酒場 Daruma（錦／榮，居酒屋） | 2 |
+| V053 | 東別院生活早市（橘／中區，朝市） | 3 |
+| V054 | 名古屋城（名古屋城，城堡） | 4 |
+| V055 | saien 蔬菜咖啡及海鮮酒吧（名古屋城，咖啡・海鮮） | 1 |
+| V056 | 近鐵Passe（名古屋站，百貨商場） | 4 |
+| V057 | 山本屋總本家 JR名古屋站店（名古屋站，味噌煮込烏冬） | 3 |
+| V058 | 御座候 近鐵Passe店（名古屋站，大判燒） | 2 |
+| V059 | 宜必思尚品名古屋酒店（名古屋站，酒店） | 2 |
 
 ## 誠實聲明
 
@@ -77,13 +105,14 @@
 - 第四條片（Marco Sir）完全冇字幕（連自動字幕都冇），transcript 係 faster-whisper 由音頻轉出嚟嘅廣東話逐字稿（763 段），引文以畫面燒入字幕為準。有幾點未能確認，已喺 Excel 註明：(1) V031 大衆酒場ミチシルベ分店未確認（片中話名古屋站 Wing、Maruei Galeria 3 樓，另有一間「大人の大衆酒場ミチシルベ」喺榮 3-9-1）；(2) V027 dia coffee 營業時間各來源有出入（Google 話星期一至四 6:00–17:00、星期五至日休，舊食評話 6:00–20:00、星期日及假期休）；(3) V026 刺身外賣店名未確認（畫面標籤顯示「下一色」，口述疑似「夏之一式」）、炸豬排外賣店名片中未提；(4) V031 蟹肉忌廉可樂餅菜名未完全確認（片中冇講名，按畫面判斷）；(5) 刺身外賣盒 ¥400 係片中港幣 $20 換算，日圓價片中未提；(6) V029 溫泉內不能拍攝，片中畫面用長島 Resort 官方頻道影片；(7) V028 名花之里同 V021／V030 Outlet 係再訪，同 V023／V021 係同一間店，已另立 V028／V030 並註明，主持評價唔同（名花之里今次失望）。
 - 第四條片有幾項負面／失望記錄：V028 名花之里整體失望（粉蝶花田唔震撼、秋海棠溫室只係一片綠色，「一次就夠」）；V031 蟹肉忌廉可樂餅半負評（忌廉太多、蟹肉太少、皮唔夠脆）。已如實記錄，唔當推薦。
 - 第五條片（醉旅宿 Merry Journey）只提取兩間 Chikawa 店，片中其他地點一律唔要。有幾點未能確認，已喺 Excel 註明：(1) V032 Chiikawa Land 營業時間有出入（本身列 10:00–20:00，Kiddy Land 樓層新聞稿列 10:00–21:00），以 PARCO 營業時間為準，行前請確認；(2) V032 電話 052-684-7870 來自個人網誌（2026 年 10 月資訊），未經官方核實；(3) V033 電話未提及（Tabelog 標示不明）；(4) V033 假日入場規則或會變（片中話假日要抽整理券，官方現行做法係前一日 10:00 起事先預約，先到先得）；(5) V033 每人每次限買 2 個係 2026 年 10 月資訊，片中無提及，規則或會變；(6) V033 ラッコ口味屬週替わり，片中檸檬味係 2026 年 7 月拍攝時，之後會換；冬季限定口味由 2026 年 11 月 27 日起推出；(7) 兩間店嘅 Google Maps 連結係用店名組成嘅 maps search 連結。6 款鯛魚燒全部 ¥350（含稅，片中價錢牌核實），主持 6 款一隻都無試食，`tried_by_host` 全部記為「否」；D088–D093 六款共用同一張截圖（一個畫面影晒六款＋350 円價錢牌），係有意嘅。
+- 第六條片（旅玩家 ZZ's Travel）完全冇字幕（手動及自動字幕皆無），transcript 只有燒錄字幕製作人署名，無法用作對白 transcript；所有引言來自親眼對照嘅燒錄中英字幕截圖。範圍包括公園、寺廟、商店街（xx通）、溫泉，唔好因為太普通就 ignore。有幾點未能確認，已喺 Excel 註明：(1) 小倉吐司 cafe 店名（Oasis 21 B1F）及笑臉麵包店店名未確認；(2) saien 午餐菜名未確認；(3) 鈴波本店主持食邊款魚未確認；(4) 御座候 Tabelog 一頁列為「掲載保留」（營運狀況未確認）；(5) 近鐵Passe 角色／糖果店店名未確認；東別院可麗餅攤及果汁價錢未提及；(6) 多處營業時間各來源有出入（沢村、登河休業日、山ちゃん星期六、だるま、鳴門鯛焼、タコとハイボール、saien），出發前請確認；(7) 唐吉訶德 DONKI 並無出現於片中（早前誤讀，已剔除，唔好加入）。時效警告：名鐵百貨店本店 2026年2月末閉店（片中拍攝時仍營業）；Oasis 21 水の宇宙船 2026-11-04 至 2027-04-30 閉館維修；名古屋城門票 2026-10-01 起由 ¥500 加至 ¥1,000；PARCO 南館 2027-02-28 閉館。V017 矢場とん分店已由本片確認為三井Outlet Park 爵士之夢長島美食廣場店（長島Outlet店），解決之前分店未確認問題。再訪：V038 Outlet（同 V021／V030）及 V057 山本屋總本家 JR名古屋站店（同 V018），已另立新卡並註明。70 個細項得 15 張 D6 細項圖，其餘共用 venue hero 圖，係有意嘅。
 
 ## 更新流程（Branch → PR → Preview → Merge）
 
 Master data（Excel）係最重要，每次有新 YouTube 片就跟呢個流程 update，唔會直接改 `main`：
 
 1. **開 branch**：branch 名用該 YouTube 片嘅 video ID（例如 `TXcEgVk4Hto`）。同一條片第二次 update 要加後綴，例如 `TXcEgVk4Hto-2`。
-2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V033、D001–D094，下一條片由 V034、D095 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
+2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V059、D001–D164，下一條片由 V060、D165 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
 3. **開 PR 去 `main`**：開 PR 嗰陣會自動出一個預覽站，Action 會喺 PR 留言貼 link，格式係 `https://foodprintcms.github.io/travel-go-where/pr-preview/pr-<PR編號>/`，入面係嗰個 branch 嘅真版，可以撳、可以試搜尋同篩選。PR close 或者 merge 之後預覽會自動清走。
 4. **PR 前 test 清楚**：核實 Excel 同 `data.json` 數目一致、venue 同 detail 對得上、每張圖存在同有效、啲 link 啱、再上預覽站親身睇一次。
 5. **Merge 去 `main`**：merge 後 Deploy workflow 會自動將 `main` 嘅內容發佈去 `gh-pages` 分支，GitHub Pages 隨之更新，唔駛人手 update。
