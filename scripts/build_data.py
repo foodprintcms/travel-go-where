@@ -140,6 +140,34 @@ Source video 11: https://youtu.be/zpFJhkmfnAY
  there is no free viewing area. Each venue's two details share one poster-photo
  crop frame by design (byte-identical pairs).
  Frames for video 11 live in video11-zpFJhkmfnAY/frames/ (V11_new*/D11_new*); eyeballed.
+Source video 12: https://youtu.be/Of77Y5hUjqI
+ Nagoya Walking《【名古屋クリスマスマーケット2025】初日の夜に歩いてみた！》2025-12-05, 6:08
+ Transcript: NO subtitles at all (manual or auto) and no narration — ambient sound
+ plus background music walking video; faster-whisper (small, language=zh) returned
+ only the burned-in subtitle credit. All quotes come from eyeballed burned-in
+ Japanese/English subtitle screenshots.
+ 1 event venue V111, 11 details D303–D313. Revisit kept as a separate card:
+ 名古屋聖誕市集2025 is the same annual event as V101 (2026 edition, from the
+ 6-second Shorts poster) at 久屋大通公園 (V026/V089). The 2025 edition ran
+ 2025-12-05 to 12-25 and is over; it is held every December, and all prices /
+ contents recorded here are the 2025 ones.
+ The host walked both venues (エディオン久屋広場 and エンゼル広場) on the
+ opening night in person, but did not eat, drink, ride or join workshops:
+ food/experience details are tried_by_host=否, while the tree, Photo Dome,
+ dining area and street performance he saw in person are marked 是, exactly
+ as in extract.json.
+ Uncertainties: Photo Dome and sleigh/Santa photo charges NOT mentioned
+ (not guessed as free); hot-chocolate menu lower row (¥700起) and the ¥600
+ sausage-menu item names illegible, not guessed; street-performance sign
+ lists two time bands (16:30–20:30 / 11:30–20:30) without legible
+ weekday/weekend labels; candle workshop ¥3,850起 is an external reference
+ (official IG / 東海テレビ, checked 2026-12-11), not stated in video;
+ phone 052-954-1195 is external (ウォーカープラス); address 榮3-65 is
+ external (asoview), same park as V101's 榮3丁目. Menu prices eyeballed
+ on screen: hot chocolate ¥800/¥1,200, sausage ¥1,500, turkey ¥1,000,
+ beer ¥1,200–1,300, クリスマスバウンス ¥500.
+ Frames for video 12 live in video12-Of77Y5hUjqI/frames/ (V12_new*/D12_new*);
+ eyeballed, every detail has its own frame (no sharing).
 Hidden column (2026-12-11): Venues and Details each carry a trailing `hidden`
   column ("是" = hidden by default, "" = shown). Venues read it via
   v.get("hidden","") so older entries default to shown; Details support an
@@ -216,6 +244,12 @@ VIDEO11_TITLE = "【2026年12月】愛知県イベント10選！クリスマス�
 CHANNEL11 = "Mai Travel Japan 🌸"
 VIDEO11_PUBLISHED = "2026-11-28"
 VIDEO11_DURATION = "0:06"
+
+VIDEO12_URL = "https://youtu.be/Of77Y5hUjqI"
+VIDEO12_TITLE = "【名古屋クリスマスマーケット2025】初日の夜に歩いてみた！"
+CHANNEL12 = "Nagoya Walking"
+VIDEO12_PUBLISHED = "2025-12-05"
+VIDEO12_DURATION = "6:08"
 
 VENUES = [
  dict(venue_id="V001", main_category="食店", name_ja="BUCYO COFFEE", name_zh="部長咖啡", category="喫茶店・早餐",
@@ -1063,6 +1097,14 @@ VENUES = [
   google_maps_url='https://www.google.com/maps/search/?api=1&query=%E5%A4%AA%E7%94%B0%E5%B7%9D%E9%A7%85%E5%89%8D%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E5%BA%83%E5%A0%B4%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E6%9D%B1%E6%B5%B7%E5%B8%82%E5%A4%A7%E7%94%B0%E7%94%BA%E5%BE%8C%E7%94%B0',
   note='唔喺名古屋市內，喺愛知縣東海市名鐵太田川站前。主題「Stardust Stellar Symphony」，大屋根広場有10米高象徵聖誕樹。全片6秒係一張靜態海報圖（愛知県12月イベント10選），冇旁白；活動詳情嚟自海報文字同影片描述欄，已上網核實官方／愛知縣觀光網站資料（2026-12-11查）。描述欄註明部分相片係過去舉辦時或演出イメージ，主持冇親身去。外部核實：Aichi Now／Walkerplusイルミガイド（2026-12-11查）。',
   source='Mai Travel Japan 🌸《愛知県イベント10選！クリスマスマーケット・絶景イルミ・冬花火！》（2026-11-28，0:06 Shorts）'),
+ dict(venue_id='V111', main_category='活動', name_ja='名古屋クリスマスマーケット2025（久屋大通公園 エディオン久屋広場・エンゼル広場）', name_zh='名古屋聖誕市集2025（久屋大通公園）', category='聖誕市集',
+  area='榮', address='愛知縣名古屋市中區榮3-65 久屋大通公園 エディオン久屋広場・エンゼル広場',
+  access='地下鐵榮站13・16號出口步行5分／矢場町站6號出口步行2分（片中地圖：名古屋站乘地下鐵去榮站，成人¥210）', hours='2025-12-05至12-25（21日間）；平日16:00–21:00、土日11:00–21:00、12/24–25 14:00–21:00', closed='期間內無休（雨天照常，惡劣天氣可能縮短／中止）',
+  phone='052-954-1195（事務局，會期中開催時間內，外部資料：ウォーカープラス）', price_range='入場無料（飲食・物販・遊具另計）', chapter_start='00:00', chapter_end='06:08',
+  video_url=VIDEO12_URL,
+  google_maps_url='https://www.google.com/maps/search/?api=1&query=%E4%B9%85%E5%B1%8B%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%20%E3%82%A8%E3%83%87%E3%82%A3%E3%82%AA%E3%83%B3%E4%B9%85%E5%B1%8B%E5%BA%83%E5%A0%B4%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%A0%843%E4%B8%81%E7%9B%AE',
+  note='再訪地點：同一活動2026年版已喺資料庫（V101 名古屋聖誕市集2026，片源係6秒Shorts海報），久屋大通公園本身亦有V026、V089；今次係2025年版，另立新卡。主持初日（2025-12-05星期五）夜晚親身行晒兩個會場：エディオン久屋広場（01:44–04:23）同エンゼル広場（04:23–06:08）；2025年起由一個會場擴大到兩個會場，第11屆，過去最大規模、過去最長21日間（外部核實：フカボリトウカイ／サカエ経済新聞，2026-12-11查）。主辦東海テレビ・中日新聞。期間限定活動，2025年已完結；每年12月舉行，去之前查當年官方資料。主持冇喺片中食嘢飲嘢，飲食細項全部標未試；價錢嚟自片中餐牌親眼核實。',
+  source='Nagoya Walking《【名古屋クリスマスマーケット2025】初日の夜に歩いてみた！》（2025-12-05，6:08）'),
 ]
 
 # detail: venue, dish_ja, dish_zh, type, price_jpy(int or ''), price_note, verdict, ts, quote, frame_src, note
@@ -1375,6 +1417,17 @@ DETAILS = [
  ('V109', 'ライトアップ時間（12月16:30～23:00）', '點燈時間（12月16:30–23:00）', '場次', '', '未提及（免費）', '清單式推介，主持冇親身去（全片係一張靜態海報圖加背景音樂，冇旁白）', '00:03', '描述欄：12月は16:30～23:00点灯', 'D11_new17', '花園本身11:00–23:00開放；11月點燈17:00起，12月提早16:30；荒天可能關閉。', '否'),
  ('V110', 'イルミネーション観覧（無料）・光と音のショー', '燈飾觀賞（免費）・光與音表演', '票價', '', '入場無料（描述欄同官方資料一致）', '清單式推介，主持冇親身去（全片係一張靜態海報圖加背景音樂，冇旁白）', '00:03', '海報⑩：星空の光と巨大ツリー！流れ星スイッチも登場 12/1(火)～2027/1/11(月・祝)；描述欄：音楽に合わせた光のショーも楽しめます', 'D11_new18', '點燈17:00–23:00，光與音表演每日17:00–21:00。', '否'),
  ('V110', '流れ星スイッチ', '流星開關（互動裝置）', '亮點', '', '未提及（免費體驗）', '清單式推介，主持冇親身去（全片係一張靜態海報圖加背景音樂，冇旁白）', '00:03', '海報⑩：流れ星スイッチも登場', 'D11_new19', '今年新裝置：㩒大屋根広場觸控面板，頭頂會有流星劃過（外部核實）。', '否'),
+ ('V111', '巨大クリスマスツリー（本物のモミの木）', '巨大聖誕樹（真冷杉木）', '亮點', '', '入場無料，會場中央（エディオン久屋広場）', '主持初日夜親身到場拍攝；字幕「夜空に輝くクリスマスツリー」', '00:20', '夜空に輝くクリスマスツリー（燒錄字幕）', 'D12_new0', '高約8米真モミの木（外部核實：サカエ経済新聞，2026-12-11查），オーナメント同燈飾裝飾，係會場象徵。', '是'),
+ ('V111', 'フォトドーム', 'Photo Dome 影相圓頂', '亮點', '', '未提及（影相位，片中冇講收費）', '主持親身到場；字幕「フォトドームは大人気の撮影スポット」「皆さんドームの中でも記念写真を撮ってました」', '02:15', 'フォトドームは大人気の撮影スポット（燒錄字幕）', 'D12_new1', 'エディオン久屋広場；燈飾圓頂入面有聖誕樹同聖誕老人裝飾，好多人入去影紀念相。', '是'),
+ ('V111', 'クリスマスリュージュ＆サンタさんとの記念撮影', '聖誕雪橇影相位＋聖誕老人合照', '體驗', '', '未提及（片中冇講收費）', '主持初日（星期五）到場時冇聖誕老人合照環節，只影咗雪橇影相位；字幕「週末はサンタさんと写真を撮れますよ」', '05:15', '週末はサンタさんと写真を撮れますよ（燒錄字幕）', 'D12_new2', 'エンゼル広場北側、クリスマスリュージュ前。聖誕老人登場：12/6、7、13、14、20、21（11:15／13:00／14:15／15:30／16:45）同12/24、25（14:15／15:30／16:45），每回30–40分、先着50組（影片描述欄，外部核實一致）。', '否'),
+ ('V111', 'クリスマスバウンス', '聖誕充氣彈床（聖誕老人屋）', '遊具', 500, '¥500／人（片中字幕確認）', '主持只係路過拍攝，冇玩', '04:50', 'クリスマスバウンス／1人500円です（燒錄字幕）', 'D12_new3', 'エンゼル広場，2025年新登場大型遊具，3歳以上（外部核實：サカエ経済新聞，2026-12-11查）。', '否'),
+ ('V111', 'キャンドル制作教室', '蠟燭製作教室', '體驗', 3850, '¥3,850起（外部核實：官方IG／東海テレビ官方頁，2026-12-11查；包ライトアップ付きグラス＋ガラス細工3點，追加配件另計；片中未提及價錢）', '主持只係路過拍攝，冇參加；字幕「キャンドル制作教室がありました」', '04:40', 'キャンドル制作教室がありました（燒錄字幕）', 'D12_new4', 'エンゼル広場。揀聖誕老人／馴鹿／雪人等玻璃細工砌自己嘅蠟燭，製作約20分＋交收約40分，未就學兒童須家長陪同（外部核實）。', '否'),
+ ('V111', 'ホットチョコレート（屋台）', '熱朱古力攤檔', '飲食', 800, 'ホットチョコレート¥800、ブラウニーホットチョコ¥1,200、ジンジャーマンミルクティー¥1,200（片中餐牌親眼核實）', '主持冇飲；字幕「ホットチョコなどが大人気です」', '03:15', 'ホットチョコなどが大人気です（燒錄字幕）；餐牌：ホットチョコレート¥800', 'D12_new5', 'エディオン久屋広場屋台。另有グリューワイン（香料熱紅酒）等，餐牌下排有¥700起嘅飲品（字太細未完全確認，唔估）。', '否'),
+ ('V111', 'ソーセージ・クリスマスターキー（屋台）', '香腸・聖誕火雞攤檔', '飲食', 1500, '炙りチーズソーセージ5本盛り¥1,500、クリスマスターキー¥1,000（片中餐牌親眼核實）', '主持冇食；字幕「多くの屋台でソーセージを食べれます」', '03:25', '多くの屋台でソーセージを食べれます（燒錄字幕）；餐牌：炙りチーズソーセージ5本盛り¥1,500', 'D12_new6', 'エディオン久屋広場。餐牌另有一項1個¥600，品名睇唔清，唔估。エンゼル広場亦有德國料理屋台（字幕「ドイツ料理を味わえる屋台」，05:00）。', '否'),
+ ('V111', 'ベルロ（ベルリンNO.1クラフトビア）', 'Berlo 柏林No.1手工啤酒攤檔', '飲食', 1200, '¥1,200–1,300／400ml（片中餐牌親眼核實）', '主持冇飲；字幕「ベルリンNo.1クラフトビアを飲むことができます」', '03:40', '会場限定上陸「ベルロ」ベルリンNO.1クラフトビア（餐牌）；ベルリンNo.1クラフトビアを飲むことができます（燒錄字幕）', 'D12_new7', 'エディオン久屋広場「ミュンヘンクラシック＆ベルロ」攤檔（外部核實店名），同時賣マイスターヴルスト4種盛り等德國菜。', '否'),
+ ('V111', 'スーベニアラーデン（お土産コーナー）', 'Souvenirladen 手信雜貨攤檔', '購物', '', '未提及', '主持路過拍攝，冇買嘢；字幕「クリスマス雑貨などのお土産コーナー」', '02:40', 'クリスマス雑貨などのお土産コーナー（燒錄字幕）', 'D12_new8', 'エディオン久屋広場，招牌寫「Souvenirladen 〜クリスマスギフトコレクション〜」；另有CHRISTMAS ANGEL等雜貨攤。歐洲入口聖誕雜貨、オーナメント、アドベントカレンダー等（外部核實）。', '否'),
+ ('V111', '大道芸（パフォーマンス）', '街頭表演', '表演', '', '未提及', '主持喺エンゼル広場睇到表演進行緊；字幕「盛り上がってました」', '05:30', '大道芸（會場告示牌，場次16:30–20:30／11:30–20:30）；盛り上がってました（燒錄字幕）', 'D12_new9', 'エンゼル広場。告示牌場次時間分平日／土日兩組，細字睇唔清邊組打邊組，唔估。', '是'),
+ ('V111', '飲食テント・スタンディングスペース', '飲食帳篷＋企位區', '設施', '', '入場無料（飲食另計）', '主持親身行過；字幕「テント内で飲食できますよ」「スタンディングスペースは比較的空いてました」', '03:50', 'テント内で飲食できますよ／スタンディングスペースは比較的空いてました（燒錄字幕）', 'D12_new10', '兩個會場都有座位同企位飲食區，2025年擴大會場後座位增加（外部核實）。初日夜晚唔算好迫（字幕「初日だからか空いてました」指エンゼル広場）。', '是'),
 ]
 
 FRAME_MAP = {
@@ -1634,6 +1687,18 @@ FRAME_MAP = {
  "D11_new17":3,
  "D11_new18":3,
  "D11_new19":3,
+ "V12_new0":0,
+ "D12_new0":20,
+ "D12_new1":135,
+ "D12_new2":315,
+ "D12_new3":290,
+ "D12_new4":280,
+ "D12_new5":195,
+ "D12_new6":205,
+ "D12_new7":220,
+ "D12_new8":160,
+ "D12_new9":330,
+ "D12_new10":230,
 }
 # detail_id -> frame file ; venue_id -> frame file
 DETAIL_FRAME = {}
@@ -1653,6 +1718,7 @@ VENUE_FRAME.update({"V069":"V8_new0","V070":"V8_new1","V071":"V8_new2","V072":"V
 VENUE_FRAME.update({"V081":"V9_new0","V082":"V9_new1"})
 VENUE_FRAME.update({"V083":"V10_new0","V084":"V10_new1","V085":"V10_new2","V086":"V10_new3","V087":"V10_new4","V088":"V10_new5","V089":"V10_new6","V090":"V10_new7","V091":"V10_new8","V092":"V10_new9","V093":"V10_new10","V094":"V10_new11","V095":"V10_new12","V096":"V10_new13","V097":"V10_new14","V098":"V10_new15","V099":"V10_new16","V100":"V10_new17"})
 VENUE_FRAME.update({"V101":"V11_new0","V102":"V11_new1","V103":"V11_new2","V104":"V11_new3","V105":"V11_new4","V106":"V11_new5","V107":"V11_new6","V108":"V11_new7","V109":"V11_new8","V110":"V11_new9"})
+VENUE_FRAME.update({"V111":"V12_new0"})
 # frame name -> source subdir under WORK (video 1: frames/, video 2: video2/frames2/, video 3: video3-c5BG1kABIXU/frames/)
 FRAME_DIR = {}
 for _f in ("V010_venue","V010_tamago","V010_hitsumabushi","V011_venue","V011_pudding","V011_milkpudding",
@@ -1688,6 +1754,8 @@ for _f in ("V10_new0", "V10_new1", "V10_new2", "V10_new3", "V10_new4", "V10_new5
     FRAME_DIR[_f] = "video10-KmC_ZPFgGkg/frames"
 for _f in ("V11_new0", "V11_new1", "V11_new2", "V11_new3", "V11_new4", "V11_new5", "V11_new6", "V11_new7", "V11_new8", "V11_new9", "D11_new0", "D11_new1", "D11_new2", "D11_new3", "D11_new4", "D11_new5", "D11_new6", "D11_new7", "D11_new8", "D11_new9", "D11_new10", "D11_new11", "D11_new12", "D11_new13", "D11_new14", "D11_new15", "D11_new16", "D11_new17", "D11_new18", "D11_new19"):
     FRAME_DIR[_f] = "video11-zpFJhkmfnAY/frames"
+for _f in ("V12_new0", "D12_new0", "D12_new1", "D12_new2", "D12_new3", "D12_new4", "D12_new5", "D12_new6", "D12_new7", "D12_new8", "D12_new9", "D12_new10"):
+    FRAME_DIR[_f] = "video12-Of77Y5hUjqI/frames"
 
 
 def maps_url(addr):
@@ -1761,7 +1829,9 @@ def main():
                        {"title": VIDEO10_TITLE, "url": VIDEO10_URL, "channel": CHANNEL10,
                         "published": VIDEO10_PUBLISHED, "duration": VIDEO10_DURATION, "video_id": "KmC_ZPFgGkg"},
                        {"title": VIDEO11_TITLE, "url": VIDEO11_URL, "channel": CHANNEL11,
-                        "published": VIDEO11_PUBLISHED, "duration": VIDEO11_DURATION, "video_id": "zpFJhkmfnAY"}],
+                        "published": VIDEO11_PUBLISHED, "duration": VIDEO11_DURATION, "video_id": "zpFJhkmfnAY"},
+                       {"title": VIDEO12_TITLE, "url": VIDEO12_URL, "channel": CHANNEL12,
+                        "published": VIDEO12_PUBLISHED, "duration": VIDEO12_DURATION, "video_id": "Of77Y5hUjqI"}],
             "venues": [{**v, "screenshot": f"media/{v['venue_id']}.jpg",
                         "google_maps_url": v.get("google_maps_url", maps_url(v["address"])), "hidden": v.get("hidden", ""),
                         "video_url": v.get("video_url", VIDEO_URL)} for v in VENUES],
