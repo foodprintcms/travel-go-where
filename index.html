@@ -23,6 +23,7 @@ h1{margin:0 0 6px;font-size:26px;line-height:1.3}h1 small{display:block;font-siz
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .chip[aria-pressed="true"]::before{content:"✓ "}
 .chip .n{opacity:.75;font-size:12px}
+.chip[disabled]{opacity:.45;cursor:not-allowed}
 .filter-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--muted)}
 #status{max-width:1060px;margin:0 auto;padding:6px 18px;color:var(--muted);font-size:14px}
 .list-tools{max-width:1060px;margin:0 auto;padding:0 18px;display:flex;gap:8px}
@@ -38,6 +39,8 @@ main{max-width:1060px;margin:0 auto;padding:8px 18px 60px}
 .kv{font-size:14px;color:#444;margin:4px 0}.kv b{color:var(--ink)}
 .toggle{padding:6px 14px;border-radius:999px;border:1px solid var(--accent);background:#fff;color:var(--accent);font-size:14px;cursor:pointer;margin-top:8px}
 .toggle[aria-expanded="true"]{background:var(--accent);color:#fff}
+.mini-btn{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer;color:var(--muted);margin-top:8px;margin-left:6px}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent)}
 .venue-detail{border-top:1px solid var(--line);padding:14px 18px}
 .links{margin-top:8px}.links a{margin-right:12px;font-size:14px;color:var(--accent)}
 .dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;padding:14px 0 4px}
@@ -60,7 +63,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 18px 40px;color:var(--muted);fon
 </header>
 <div class="toolbar">
 <input id="q" type="search" placeholder="搜尋地點／細項…">
-<a class="btn" href="data/travel-go-where.xlsx" download>下載 Excel（Venues + Details）</a>
+<button type="button" class="btn" id="downloadXlsx">下載 Excel（已排除隱藏項目）</button>
 </div>
 <div class="filters" id="filters" aria-label="篩選"></div>
 <p id="status">載入緊 Excel 資料…</p>
@@ -76,7 +79,32 @@ footer{max-width:1060px;margin:0 auto;padding:0 18px 40px;color:var(--muted);fon
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const MAIN_ORDER=["食店","景點","活動","酒店","零售","其他"];
-const state={venues:[],details:[],videos:[],q:"",main:new Set(),sub:new Set(),area:new Set(),expanded:new Set()};
+const state={venues:[],details:[],videos:[],q:"",main:new Set(),sub:new Set(),area:new Set(),expanded:new Set(),showHidden:false,statusBase:""};
+// --- hidden: Excel `hidden` 欄（"是" = 預設隱藏）+ 瀏覽器 localStorage 個人覆蓋 ---
+const HIDE_KEY="tgw-hidden-v1";
+function loadHidden(){
+  try{
+    const o=JSON.parse(localStorage.getItem(HIDE_KEY)||"{}");
+    return {v:new Set(o.v||[]),d:new Set(o.d||[]),uv:new Set(o.uv||[]),ud:new Set(o.ud||[])};
+  }catch(e){return {v:new Set(),d:new Set(),uv:new Set(),ud:new Set()};}
+}
+function saveHidden(){
+  try{localStorage.setItem(HIDE_KEY,JSON.stringify({v:[...hidden.v],d:[...hidden.d],uv:[...hidden.uv],ud:[...hidden.ud]}));}catch(e){}
+}
+const hidden=loadHidden();
+function isExcelHidden(x){return x.hidden==="是";}
+function venueHidden(v){return (isExcelHidden(v)&&!hidden.uv.has(v.venue_id))||hidden.v.has(v.venue_id);}
+function detailHidden(d){return (isExcelHidden(d)&&!hidden.ud.has(d.detail_id))||hidden.d.has(d.detail_id);}
+function hiddenCounts(){let hv=0,hd=0;for(const v of state.venues)if(venueHidden(v))hv++;for(const d of state.details)if(detailHidden(d))hd++;return {hv,hd};}
+function hiddenNote(){const {hv,hd}=hiddenCounts();const n=hv+hd;return n?` 另有 ${n} 個隱藏項目（地點 ${hv} 間、細項 ${hd} 項）。`:"";}
+function hideVenue(id){hidden.v.add(id);hidden.uv.delete(id);saveHidden();render();}
+function unhideVenue(id){hidden.v.delete(id);const v=state.venues.find(x=>x.venue_id===id);if(v&&isExcelHidden(v))hidden.uv.add(id);saveHidden();render();}
+function hideDetail(id){hidden.d.add(id);hidden.ud.delete(id);saveHidden();render();}
+function unhideDetail(id){hidden.d.delete(id);const d=state.details.find(x=>x.detail_id===id);if(d&&isExcelHidden(d))hidden.ud.add(id);saveHidden();render();}
+// 地點喺目前模式下係咪顯示：正常 view 要未隱藏兼有可見細項；睇隱藏 view 要本身隱藏或有隱藏細項
+function modeVenues(){return state.venues.filter(v=>state.showHidden?(venueHidden(v)||detailsOf(v).some(detailHidden)):(!venueHidden(v)&&detailsOf(v).some(d=>!detailHidden(d))));}
+// 地點喺目前模式下要考慮嘅細項：睇隱藏 view 內，地點本身隱藏就顯示全部細項，否則只顯示隱藏細項
+function modeDetails(v){return state.showHidden?(venueHidden(v)?detailsOf(v):detailsOf(v).filter(detailHidden)):detailsOf(v).filter(d=>!detailHidden(d));}
 function tsToSec(s){if(!s)return 0;const p=String(s).split(":");return p.length===2?+p[0]*60+ +p[1]:+p[0]*3600+ +p[1]*60+ +p[2];}
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function price(d){return d.price_jpy===""||d.price_jpy==null?"價錢未提及":"¥"+Number(d.price_jpy).toLocaleString();}
@@ -87,22 +115,24 @@ function chapterOf(v){return v.video_chapter||(v.chapter_start?v.chapter_start+"
 function mainCat(v){return v.main_category||"其他";}
 function areaTokens(v){return [...new Set(String(v.area||"").split(/[／、,\/]/).map(s=>s.replace(/[（(][^）)]*[）)]/g,"").trim()).filter(Boolean))];}
 function venueMatches(v){
+  if(state.showHidden){if(!venueHidden(v)&&!detailsOf(v).some(detailHidden))return false;}
+  else{if(venueHidden(v))return false;if(!detailsOf(v).some(d=>!detailHidden(d)))return false;}
   if(state.main.size&&!state.main.has(mainCat(v)))return false;
   if(state.area.size&&!areaTokens(v).some(t=>state.area.has(t)))return false;
   if(state.sub.size){
     const catOk=[...state.sub].some(s=>s===v.category);
-    const itemOk=detailsOf(v).some(d=>state.sub.has(d.item_type));
+    const itemOk=modeDetails(v).some(d=>state.sub.has(d.item_type));
     if(!catOk&&!itemOk)return false;
   }
   if(state.q){
     const q=state.q.toLowerCase();
     const hay=(v.name_ja+v.name_zh+v.address+v.area).toLowerCase();
-    if(!hay.includes(q)&&!detailsOf(v).some(d=>(d.item_ja+d.item_zh).toLowerCase().includes(q)))return false;
+    if(!hay.includes(q)&&!modeDetails(v).some(d=>(d.item_ja+d.item_zh).toLowerCase().includes(q)))return false;
   }
   return true;
 }
 function visibleDetails(v){
-  let ds=detailsOf(v);
+  let ds=modeDetails(v);
   if(state.sub.size&&![...state.sub].some(s=>s===v.category))ds=ds.filter(d=>state.sub.has(d.item_type));
   if(state.q){
     const q=state.q.toLowerCase();
@@ -117,24 +147,26 @@ function chipHTML(group,value,count,pressed){
 }
 function renderFilters(){
   const el=document.getElementById("filters");
-  const mainCounts={};state.venues.forEach(v=>{mainCounts[mainCat(v)]=(mainCounts[mainCat(v)]||0)+1;});
+  const mv=modeVenues();
+  const mainCounts={};mv.forEach(v=>{mainCounts[mainCat(v)]=(mainCounts[mainCat(v)]||0)+1;});
   const mainChips=MAIN_ORDER.filter(m=>mainCounts[m]).map(m=>chipHTML("main",m,mainCounts[m],state.main.has(m))).join("");
   const subCounts={};
-  state.venues.forEach(v=>{subCounts[v.category]=(subCounts[v.category]||0)+1;});
-  state.details.forEach(d=>{if(d.item_type)subCounts[d.item_type]=subCounts[d.item_type]||0;});
-  // sub count = number of venues matching that sub value
+  mv.forEach(v=>{subCounts[v.category]=(subCounts[v.category]||0)+1;});
+  mv.forEach(v=>{modeDetails(v).forEach(d=>{if(d.item_type)subCounts[d.item_type]=subCounts[d.item_type]||0;});});
+  // sub count = number of venues (in current mode) matching that sub value
   const subKeys=Object.keys(subCounts);
   const subChips=subKeys.map(k=>{
-    const c=state.venues.filter(v=>v.category===k||detailsOf(v).some(d=>d.item_type===k)).length;
+    const c=mv.filter(v=>v.category===k||modeDetails(v).some(d=>d.item_type===k)).length;
     return {k,c};
   }).sort((a,b)=>b.c-a.c||a.k.localeCompare(b.k,"zh-Hant")).map(x=>chipHTML("sub",x.k,x.c,state.sub.has(x.k))).join("");
-  const areaCounts={};state.venues.forEach(v=>{areaTokens(v).forEach(t=>{areaCounts[t]=(areaCounts[t]||0)+1;});});
+  const areaCounts={};mv.forEach(v=>{areaTokens(v).forEach(t=>{areaCounts[t]=(areaCounts[t]||0)+1;});});
   const areaChips=Object.keys(areaCounts).sort((a,b)=>areaCounts[b]-areaCounts[a]||a.localeCompare(b,"zh-Hant")).map(a=>chipHTML("area",a,areaCounts[a],state.area.has(a))).join("");
+  const {hv,hd}=hiddenCounts();const hn=hv+hd;
   el.innerHTML=
     `<div class="filter-group"><h3>主分類</h3><div class="chips">${mainChips||"—"}</div></div>`+
     `<div class="filter-group"><h3>副分類</h3><div class="chips">${subChips||"—"}</div></div>`+
     `<div class="filter-group"><h3>地區</h3><div class="chips">${areaChips||"—"}</div></div>`+
-    `<div class="filter-bar">${anyFilter()?`<button type="button" class="btn ghost" id="clearFilters">清除全部篩選</button>`:""}<span>顯示 <span id="shownCount"></span> / ${state.venues.length} 個地點</span></div>`;
+    `<div class="filter-bar"><button type="button" class="chip" id="toggleHidden" aria-pressed="${state.showHidden}" ${hn===0?"disabled":""}>睇隱藏（${hn}）</button>${anyFilter()?`<button type="button" class="btn ghost" id="clearFilters">清除全部篩選</button>`:""}<span>顯示 <span id="shownCount"></span> / ${mv.length} 個${state.showHidden?"隱藏":""}地點</span></div>`;
   const clear=document.getElementById("clearFilters");
   if(clear)clear.addEventListener("click",clearFilters);
 }
@@ -148,20 +180,19 @@ function renderSources(){
   el.innerHTML="片源（"+state.videos.length+" 條片）："+parts.join(" ｜ ");
 }
 async function load(){
-  const status=document.getElementById("status");
   try{
     const buf=await (await fetch("data/travel-go-where.xlsx")).arrayBuffer();
     const wb=XLSX.read(buf,{type:"array"});
     state.venues=XLSX.utils.sheet_to_json(wb.Sheets["Venues"]);
     state.details=XLSX.utils.sheet_to_json(wb.Sheets["Details"]);
     state.videos=[...new Set(state.venues.map(v=>v.video_url).filter(Boolean))].map(url=>({url}));
-    status.textContent="已直接讀取 Excel（data/travel-go-where.xlsx）："+state.venues.length+" 個地點、"+state.details.length+" 個細項。";
+    state.statusBase="已直接讀取 Excel（data/travel-go-where.xlsx）："+state.venues.length+" 個地點、"+state.details.length+" 個細項。";
   }catch(e){
     try{
       const j=await (await fetch("data.json")).json();
       state.venues=j.venues; state.details=j.details; state.videos=j.videos||[];
-      status.textContent="Excel 讀取唔到，已改用 data.json（內容同 Excel 一致）："+state.venues.length+" 個地點、"+state.details.length+" 個細項。";
-    }catch(e2){ status.textContent="載入失敗：Excel 同 data.json 都讀唔到。"; return; }
+      state.statusBase="Excel 讀取唔到，已改用 data.json（內容同 Excel 一致）："+state.venues.length+" 個地點、"+state.details.length+" 個細項。";
+    }catch(e2){ document.getElementById("status").textContent="載入失敗：Excel 同 data.json 都讀唔到。"; return; }
   }
   document.getElementById("count").textContent=state.details.length;
   document.getElementById("vcount").textContent=state.venues.length;
@@ -169,14 +200,19 @@ async function load(){
   render();
 }
 function render(){
+  const hc=hiddenCounts();
+  if(state.showHidden&&hc.hv+hc.hd===0)state.showHidden=false;
+  const st=document.getElementById("status");
+  if(st&&state.statusBase)st.textContent=state.statusBase+hiddenNote();
   renderFilters();
   const list=document.getElementById("list");
   const shown=state.venues.filter(venueMatches);
+  const mvLen=modeVenues().length;
   const shownEl=document.getElementById("shownCount");
   if(shownEl)shownEl.textContent=shown.length;
-  document.getElementById("resultCount").textContent="顯示 "+shown.length+" / "+state.venues.length+" 個地點";
+  document.getElementById("resultCount").textContent="顯示 "+shown.length+" / "+mvLen+" 個"+(state.showHidden?"隱藏":"")+"地點";
   list.innerHTML=shown.map(v=>{
-    const dsAll=detailsOf(v);
+    const dsCount=modeDetails(v).length;
     const open=state.expanded.has(v.venue_id)||!!state.q;
     const ds=open?visibleDetails(v):[];
     const detailHTML=open?`<div class="venue-detail">
@@ -185,7 +221,7 @@ function render(){
       <p class="kv"><b>營業：</b>${esc(v.hours)}${v.closed?" · 休："+esc(v.closed):""}</p>
       ${v.phone?`<p class="kv"><b>電話：</b>${esc(v.phone)}</p>`:""}
       <p class="kv"><b>預算：</b>${esc(v.price_range)}</p>
-      <p class="note">${esc(v.venue_note||"")}</p>
+      <p class="note">${esc(v.venue_note||v.note||"")}</p>
       <div class="links"><a href="${esc(v.google_maps_url)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="${esc(v.video_url)}" target="_blank" rel="noopener">睇原片 ↗</a><a href="${esc(v.video_url)}?t=${tsToSec(chapterOf(v).split("–")[0])}" target="_blank" rel="noopener">片中呢段 ↗</a></div>
       <div class="dishes">${ds.map(d=>`<article class="dish">
         <img src="${esc(imgOfDetail(d))}" alt="${esc(d.item_zh)}" loading="lazy">
@@ -196,18 +232,44 @@ function render(){
         <p class="quote">「${esc(d.evidence_quote)}」— 片中 ${esc(d.evidence_timestamp)}</p>
         <p class="note">${esc(d.note||"")}</p>
         <div class="note" style="color:#888">${esc(d.detail_id)} · 截圖 media/${esc(d.detail_id)}.jpg</div>
+        ${detailHidden(d)?`<button type="button" class="mini-btn" data-unhide-detail="${esc(d.detail_id)}">解除隱藏</button>`:`<button type="button" class="mini-btn" data-hide-detail="${esc(d.detail_id)}">隱藏</button>`}
         </div></article>`).join("")||"<p style='padding:0;color:#888'>無符合篩選的細項。</p>"}
       </div></div>`:"";
     return `<section class="venue"><div class="venue-head">
       <img src="${esc(imgOf(v))}" alt="${esc(v.name_zh)}" loading="lazy">
       <div class="venue-body"><h2>${esc(v.name_zh)} <span>${esc(v.name_ja)}</span></h2>
       <div><span class="tag main">${esc(mainCat(v))}</span><span class="tag">${esc(v.category)}</span><span class="tag">${esc(v.area)}</span><span class="tag">片中 ${esc(chapterOf(v))}</span></div>
-      <p class="kv">${dsAll.length} 個細項</p>
-      <button type="button" class="toggle" data-toggle="${esc(v.venue_id)}" aria-expanded="${open}">${open?"收起 ▴":"展開 ▾"}</button>
+      <p class="kv">${dsCount} 個細項</p>
+      <button type="button" class="toggle" data-toggle="${esc(v.venue_id)}" aria-expanded="${open}">${open?"收起 ▴":"展開 ▾"}</button>${venueHidden(v)?`<button type="button" class="mini-btn" data-unhide-venue="${esc(v.venue_id)}">解除隱藏</button>`:`<button type="button" class="mini-btn" data-hide-venue="${esc(v.venue_id)}">隱藏</button>`}
       </div></div>${detailHTML}</section>`;
   }).join("")||"<p>搵唔到符合的地點／細項。</p>";
 }
+// --- 下載 Excel：即場用 SheetJS 生成已排除隱藏項目嘅版本（原檔唔變） ---
+const VENUE_HEADERS=["venue_id","main_category","name_ja","name_zh","category","area","address","access","hours","closed","phone","price_range","video_chapter","video_url","screenshot_file","google_maps_url","venue_note","source","hidden"];
+const DETAIL_HEADERS=["detail_id","venue_id","item_ja","item_zh","item_type","price_jpy","price_note","tried_by_host","host_verdict","evidence_timestamp","evidence_quote","screenshot_file","note","hidden"];
+function buildFilteredWorkbook(){
+  const visVenues=state.venues.filter(v=>!venueHidden(v)&&detailsOf(v).some(d=>!detailHidden(d)));
+  const visIds=new Set(visVenues.map(v=>v.venue_id));
+  const visDetails=state.details.filter(d=>visIds.has(d.venue_id)&&!detailHidden(d));
+  const vRows=visVenues.map(v=>[v.venue_id,v.main_category||"",v.name_ja||"",v.name_zh||"",v.category||"",v.area||"",v.address||"",v.access||"",v.hours||"",v.closed||"",v.phone||"",v.price_range||"",chapterOf(v),v.video_url||"",imgOf(v),v.google_maps_url||"",v.venue_note||v.note||"",v.source||"",v.hidden||""]);
+  const dRows=visDetails.map(d=>[d.detail_id,d.venue_id,d.item_ja||"",d.item_zh||"",d.item_type||"",d.price_jpy==null?"":d.price_jpy,d.price_note||"",d.tried_by_host||"是",d.host_verdict||"",d.evidence_timestamp||"",d.evidence_quote||"",imgOfDetail(d),d.note||"",d.hidden||""]);
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([VENUE_HEADERS].concat(vRows)),"Venues");
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([DETAIL_HEADERS].concat(dRows)),"Details");
+  return wb;
+}
+function downloadFiltered(){
+  const wb=buildFilteredWorkbook();
+  const arr=XLSX.write(wb,{bookType:"xlsx",type:"array"});
+  const blob=new Blob([arr],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="travel-go-where.xlsx";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
 document.getElementById("filters").addEventListener("click",e=>{
+  const tgl=e.target.closest("#toggleHidden");
+  if(tgl){if(tgl.disabled)return;state.showHidden=!state.showHidden;render();return;}
   const chip=e.target.closest(".chip");if(!chip)return;
   const group=chip.dataset.group, value=chip.dataset.value;
   const set=state[group];
@@ -215,12 +277,17 @@ document.getElementById("filters").addEventListener("click",e=>{
   render();
 });
 document.getElementById("list").addEventListener("click",e=>{
+  const hv=e.target.closest("[data-hide-venue]");if(hv){hideVenue(hv.dataset.hideVenue);return;}
+  const uv=e.target.closest("[data-unhide-venue]");if(uv){unhideVenue(uv.dataset.unhideVenue);return;}
+  const hd=e.target.closest("[data-hide-detail]");if(hd){hideDetail(hd.dataset.hideDetail);return;}
+  const ud=e.target.closest("[data-unhide-detail]");if(ud){unhideDetail(ud.dataset.unhideDetail);return;}
   const btn=e.target.closest("[data-toggle]");if(!btn)return;
   const id=btn.dataset.toggle;
   if(state.expanded.has(id))state.expanded.delete(id);else state.expanded.add(id);
   render();
 });
 document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value.trim();render();});
+document.getElementById("downloadXlsx").addEventListener("click",downloadFiltered);
 document.getElementById("expandAll").addEventListener("click",()=>{
   state.venues.filter(venueMatches).forEach(v=>state.expanded.add(v.venue_id));render();
 });
