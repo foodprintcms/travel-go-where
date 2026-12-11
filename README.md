@@ -12,14 +12,16 @@
   https://youtu.be/_41VYoJwoGE
 - **網站**：https://foodprintcms.github.io/travel-go-where/ （GitHub Pages，網站直接讀 `data/travel-go-where.xlsx` 嚟顯示，讀唔到就用 `data.json` 做後備，兩者內容一致）
 - **Excel**：`data/travel-go-where.xlsx`，得 2 個 sheet：
-  - `Venues` — 31 個地點（venue_id V001–V031），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類
-  - `Details` — 83 個細項（detail_id D001–D083），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應
+  - `Venues` — 31 個地點（venue_id V001–V031），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
+  - `Details` — 83 個細項（detail_id D001–D083），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
 - **截圖**：`media/`，檔名即係項目編號（`V001.jpg`、`D001.jpg`…），全部係原片畫面截圖，版權屬原頻道所有，僅作資料整理參考。
 
 ## 網站用法
 
 - **篩選**：主分類、副分類、地區三組全部可以多選（撳 chip，撳中咗會有剔），同組內係 OR、唔同組之間係 AND；加埋搜尋框一齊用。地區會拆開嚟對（例如地區寫「鶴舞／名古屋站（本店）」嘅地點，撳「鶴舞」或者「名古屋站」都會出）。撳「清除全部篩選」可以一次過清走晒，結果數目會即時顯示（例如「顯示 3 / 18 個地點」）。
 - **卡片**：每張卡預設摺起，淨係見相、名、分類、地區同細項數目；撳「展開」先見地址、交通、營業時間、細項同證據，再撳「收起」摺返埋。上面有「展開全部／收起全部」；搜尋框有字時，符合嘅卡會自動展開。
+- **隱藏**：每張卡同每個細項都有「隱藏」掣，撳咗即刻唔顯示（唔會刪除）。隱藏咗嘅地點成張卡唔見，隱藏咗嘅細項嗰行唔見；一間地點啲細項全部隱藏晒，成張卡都唔顯示。隱藏咗嘅唔計入 filter 數目、結果數目，搜尋搵唔到，「展開全部」會跳過佢哋，狀態列會話你知「另有 n 個隱藏項目」。隱藏狀態有兩層：(1) Excel `hidden` 欄（"是"／空）係預設，所有人開都一樣，由 Muse 整理數據嗰陣設定；(2) 瀏覽器 localStorage（`tgw-hidden-v1`）記你自己撳嘅隱藏／解除隱藏，即撳即生效，淨係呢部機呢個瀏覽器記得。Filter 區有「睇隱藏（n）」開關，撳咗就只睇隱藏咗嘅地點同細項（地點本身隱藏嘅會顯示晒佢全部細項），每項有「解除隱藏」掣；主／副／地區 filter 同搜尋喺睇隱藏入面照樣用得。
+- **下載 Excel**：「下載 Excel（已排除隱藏項目）」掣會即場生成一個已過濾版（Venues／Details 兩 sheet，只包未隱藏嘅地點同細項，欄位順序同原檔一樣，包埋 `hidden` 欄），repo 入面嘅原檔唔會變。無論喺正常定睇隱藏 view 下載，都係同一套非隱藏內容。
 - **連結**：每張卡入面有 Google Maps、睇原片（嗰個地點出自邊條片）、片中呢段（跳去片中嗰段時間）。
 
 ## 內容一覽（現時 31 個地點）
