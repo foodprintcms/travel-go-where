@@ -22,10 +22,12 @@
   https://youtu.be/GXJAJeDhK7Q
 - **片源 10**：旅玩家 ZZ's Travel —《名古屋購物攻略 🛍️｜5 大必買熱點一次睇！Outlet・商場・藥妝全攻略》2025-12-29，6:37
   https://youtu.be/KmC_ZPFgGkg
+- **片源 11**：Mai Travel Japan 🌸 —《【2026年12月】愛知県イベント10選！クリスマスマーケット・絶景イルミ・冬花火！》2026-11-28，Shorts 0:06（10 個 2026-12 至 2027-01 期間限定活動，得 4 個喺名古屋市內）
+  https://youtu.be/zpFJhkmfnAY
 - **網站**：https://foodprintcms.github.io/travel-go-where/ （GitHub Pages，網站直接讀 `data/travel-go-where.xlsx` 嚟顯示，讀唔到就用 `data.json` 做後備，兩者內容一致）
 - **Excel**：`data/travel-go-where.xlsx`，得 2 個 sheet：
-  - `Venues` — 100 個地點（venue_id V001–V100），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
-  - `Details` — 282 個細項（detail_id D001–D282），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
+  - `Venues` — 110 個地點（venue_id V001–V110），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
+  - `Details` — 302 個細項（detail_id D001–D302），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
 - **截圖**：`media/`，檔名即係項目編號（`V001.jpg`、`D001.jpg`…），全部係原片畫面截圖，版權屬原頻道所有，僅作資料整理參考。
 
 ## 網站用法
@@ -36,7 +38,7 @@
 - **下載 Excel**：「下載 Excel（已排除隱藏項目）」掣會即場生成一個已過濾版（Venues／Details 兩 sheet，只包未隱藏嘅地點同細項，欄位順序同原檔一樣，包埋 `hidden` 欄），repo 入面嘅原檔唔會變。無論喺正常定睇隱藏 view 下載，都係同一套非隱藏內容。
 - **連結**：每張卡入面有 Google Maps、睇原片（嗰個地點出自邊條片）、片中呢段（跳去片中嗰段時間）。
 
-## 內容一覽（現時 100 個地點）
+## 內容一覽（現時 110 個地點）
 
 | 編號 | 地點 | 細項數 |
 |---|---|---|
@@ -140,6 +142,16 @@
 | V098 | Lalaport名古屋港AQULS（港區／港明，購物中心） | 4 |
 | V099 | 三井Outlet Park爵士之夢長島（長島／桑名市，Outlet，再訪） | 2 |
 | V100 | 長島溫泉度假村（長島／桑名市，溫泉度假村） | 2 |
+| V101 | 名古屋聖誕市集2026（久屋大通公園，榮，聖誕市集，再訪地點） | 2 |
+| V102 | Laguna燈飾「光與水的嘉年華」（蒲郡市，燈飾） | 2 |
+| V103 | ISOGAI花火劇場 in 名古屋港（名古屋港，煙花） | 2 |
+| V104 | Denpark冬日祭典（安城市，燈飾・煙花） | 2 |
+| V105 | 138冬日燈飾2026（一宮市，燈飾） | 2 |
+| V106 | Centrair聖誕2026（常滑市，聖誕燈飾） | 2 |
+| V107 | 名古屋港冬日燈飾（名古屋港，燈飾） | 2 |
+| V108 | 清須燈飾2026（清須市，燈飾） | 2 |
+| V109 | 大名古屋聖誕燈飾（名古屋站，燈飾） | 2 |
+| V110 | 太田川冬日燈飾2026（東海市，燈飾） | 2 |
 
 ## 誠實聲明
 
@@ -160,12 +172,14 @@
 - 第九條片（叔叔出行了）全片無字幕（手動及自動皆無），transcript 係 faster-whisper 轉錄並有錯字，引言按燒錄繁體字幕截圖親眼對照修正。有幾點未能確認，已喺 Excel 註明：(1) 蓬萊軒兩道菜價錢片中未提及，ひつまぶし外部參考 ¥4,950（已註明來源日期）；(2) 紅盒裝蒲燒鰻魚菜名未確認（主持冇講，唔估係長焼定食定鰻重）；(3) 里の湯主持冇親身去，截圖係官方網頁畫面，入浴費外部來源有出入（¥1,200 vs ¥1,300）；(4) 主題區名稱旁白轉錄唔清，靠網上核實 2025–26 季為「ジパング」；(5) 拍攝日期冇講明（上載日 2026-02-01，內容有紅葉，推測 2025 年 11 月底至 12 月，唔斷言）；(6) 名花之里營業時間、休園日隨日子變，出發前查官方日曆。主持評價如實記錄：水上燈光秀「光之大河」效果一般、秋海棠花園如果要另外付錢就唔睇都冇關係、華回廊大推。名花之里門票 ¥2,500–3,000 係片中官方票價頁畫面確認。再訪：V081 熱田蓬萊軒 本店（同 V073）、V082 名花之里（同 V023／V028，位於三重縣桑名市，唔係名古屋市內），已另立新卡並註明。12 個細項每個一張 D9 細項圖，冇共用。
 - 第十條片（旅玩家 ZZ's Travel）全片無字幕（手動及自動皆無），transcript 係 faster-whisper 轉錄並有錯字，引言按燒錄繁體字幕截圖親眼對照修正。⚠️ 名鐵百貨店本店（V094）同近鐵Pass'e（V096）已於 2026-02-28 同日結業（已核實），卡名已標「（已結業）」；影片 2025-12-29 上載、拍攝時仍在營業，現時去唔到。V034 名鐵商店原喺名鐵百貨メンズ館1F，亦隨之結業，venue_note 已加結業影響說明（其他欄位無改）。有幾點更正／未能確認，已喺 Excel 註明：(1) 主持介紹松坂屋嗰陣畫面影嘅其實係三越入口，冇影到松坂屋外觀；Pokemon Center 實際喺松坂屋本館5F（主持旁白將佢歸入 PARCO 店舖列舉），已更正並註明；(2) 榮地下街主持冇講名，靠畫面 tutuanna GRANDE 招牌對照官方樓層圖確認係サカエチカ（Sakaechika）東通路；(3) JR高島屋店舖位置更正：主持將 TOKYU HANDS、BIC CAMERA、UNIQLO、GU 全部歸入 JR高島屋，實際ハンズ喺 JRセントラルタワーズ（預定 2027-01 閉店），其餘三間喺相連嘅 JRゲートタワー，已逐項註明；(4) 綠洲21水之宇宙船 2026-11-04 至 2027-04-30 閉館維修，拍攝時開放；(5) Lalaport 嘅うんこミュージアム主持稱為展覽，實際係 2025 年 5 月開幕嘅常設設施，已註明更正，入場費未提及；(6) 拍攝日期冇講明（上載日 2025-12-29，畫面有短袖衣著同綠葉，推測 2025 年夏季前後，唔斷言）；(7) 名古屋驛麵通店舖名單（一風堂、なご家）為外部核實，主持冇逐間介紹，催事區店舖會定期更換。全片幾乎冇提價錢：只有中部電力MIRAI TOWER 展望台 ¥1,300 同 Sky-Boat ¥600 係外部參考（已註明來源日期），其餘一律標「未提及」。主持全程正面推薦、冇負評，多數店舖只列舉店名冇入內，主持冇試食／冇親身體驗嘅細項 `tried_by_host` 已按實際畫面標為「否」（50 個細項入面 32 個）。再訪：V085 名古屋PARCO（同 V044）、V087 綠洲21（同 V040／V074）、V089 久屋大通公園（同 V026）、V092 大須商店街（同 V050／V069）、V093 大須觀音（同 V051）、V096 近鐵Pass'e（同 V056）、V099 三井Outlet Park爵士之夢長島（同 V021／V030／V038）、V100 長島溫泉度假村（同 V029 同一度假區），已另立新卡並註明。50 個細項每個一張 D10 細項圖，冇共用。
 
+- 第十一條片（Mai Travel Japan 🌸）係 6 秒 Shorts，全片係一張靜態海報圖（愛知県12月イベント10選）加背景音樂，冇旁白、冇字幕、冇主持出鏡介紹任何一個活動；10 個活動嘅詳情嚟自海報文字同影片描述欄，全部已上網核實官方／愛知縣觀光網站資料（2026-12-11 查）。主持冇親身去任何一個活動，20 個細項 `tried_by_host` 全部記為「否」；描述欄註明部分相片係過去舉辦時或演出イメージ，海報啲相可能係往年或示意圖，唔代表 2026 年實景。10 個活動入面得 4 個喺名古屋市內（V101 名古屋聖誕市集、V103 ISOGAI花火、V107 名古屋港冬日燈飾、V109 大名古屋聖誕燈飾），其餘 6 個喺愛知縣其他城市（蒲郡、安城、一宮、常滑、清須、東海），已逐個喺 venue_note 註明唔係名古屋市內。全部係 2026 年 12 月至 2027 年 1 月期間限定活動（個別燈飾去到 2027 年 2 月／4 月，見各卡 hours），過期就冇，天氣亦可能令活動改期或中止，出發前查官方頁。價錢方面：描述欄有寫金額嘅（入場無料、ISOGAI協賛席¥5,890起／ペア席¥50,000、清洲城天主閣¥400）已同官方資料對過一致；描述欄冇寫金額嘅（Lagunasia入園¥2,300起、Denpark入園¥700、138展望塔¥500、旋轉木馬¥500）已標明係外部參考並註明來源日期。兩點要留意：V107 名古屋港冬日燈飾今年會場改咗去 JETTY 廣場同水族館入口樓梯，唔好去舊會場つどいの広場（12/4 點燈式 18:00，約 18:20 先正式點燈）；V103 ISOGAI花火外部資料指ペアシート、G席、展望Cエリア已售罄，會場冇免費觀賞區，買飛前查官方售票頁。V101 名古屋聖誕市集喺久屋大通公園，係再訪地點（同 V026／V089），已另立新卡並註明。截圖係由海報原圖裁出：每張 venue 圖係海報一格，每個活動兩個細項共用同一張相裁圖（byte-identical），係有意嘅。
+
 ## 更新流程（Branch → PR → Preview → Merge）
 
 Master data（Excel）係最重要，每次有新 YouTube 片就跟呢個流程 update，唔會直接改 `main`：
 
 1. **開 branch**：branch 名用該 YouTube 片嘅 video ID（例如 `TXcEgVk4Hto`）。同一條片第二次 update 要加後綴，例如 `TXcEgVk4Hto-2`。
-2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V100、D001–D282，下一條片由 V101、D283 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
+2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V110、D001–D302，下一條片由 V111、D303 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
 3. **開 PR 去 `main`**：開 PR 嗰陣會自動出一個預覽站，Action 會喺 PR 留言貼 link，格式係 `https://foodprintcms.github.io/travel-go-where/pr-preview/pr-<PR編號>/`，入面係嗰個 branch 嘅真版，可以撳、可以試搜尋同篩選。PR close 或者 merge 之後預覽會自動清走。
 4. **PR 前 test 清楚**：核實 Excel 同 `data.json` 數目一致、venue 同 detail 對得上、每張圖存在同有效、啲 link 啱、再上預覽站親身睇一次。
 5. **Merge 去 `main`**：merge 後 Deploy workflow 會自動將 `main` 嘅內容發佈去 `gh-pages` 分支，GitHub Pages 隨之更新，唔駛人手 update。
