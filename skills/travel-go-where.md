@@ -7,7 +7,7 @@
 - **項目**：名古屋旅遊資料庫。由多條 YouTube 旅遊片提取食店、景點、活動、酒店、零售店資料，每項附片中截圖。
 - **Repo**：https://github.com/foodprintcms/travel-go-where（GitHub 帳戶 foodprintcms，公開）
 - **網站**：https://foodprintcms.github.io/travel-go-where/（GitHub Pages，直接讀 Excel，`data.json` 做後備）
-- **現況（2026-12-11）**：33 個地點（V001–V033）、94 個細項（D001–D094）、127 張圖、5 條片源。**下一條片由 V034、D095 開始。**
+- **現況（2026-12-11）**：59 個地點（V001–V059）、164 個細項（D001–D164）、223 張圖、6 條片源。**下一條片由 V060、D165 開始。**
 - **Master data 係 Excel**（`data/travel-go-where.xlsx`），係最重要；`data.json` 係同一份資料嘅 mirror，每次同 Excel 一齊重新生成。
 - **建造 script 唔喺呢個 repo 入面**：權威建造 script 係本地工作目錄 `travel-go-where-work/` 入面嘅 `build_data.py`（venv 入面有 openpyxl）。改 `build_data.py` 入面嘅 `VENUES`／`DETAILS`／frame mapping 再跑一次，**唔好人手改 Excel**。跑完要核實數目同 `data.json` 一致。
 - **工作目錄**：`travel-go-where-work/` 入面每條片有自己嘅 folder（例如 `video5-lBW2-g8X1Tw/`），入面有 `extract.json`、截圖 `frames/`、transcript。呢啲係提取過程嘅歷史記錄，唔係 repo 一部分。
@@ -16,7 +16,7 @@
 
 1. 用 yt-dlp 攞 metadata／chapters，zh-Hant 自動字幕 parse 做有時間碼嘅 transcript；下載 360p 片，用 ffmpeg 逐格抽 frame。
 2. **每張截圖要親眼對過先用**——對返片中畫面、價錢牌、店招，唔好齋信檔名。
-3. 每個地點、每道主持試過／推薦嘅菜式都要有相關截圖。唔只食店：景點、活動、酒店、零售店都要提取。
+3. 每個地點、每道主持試過／推薦嘅菜式都要有相關截圖。唔只食店：景點、活動、酒店、零售店都要提取。**範圍規則（2026-12-11，用戶要求）：公園、寺廟、商店街（通常叫 xx通）、溫泉都要納入，唔好因為太普通就 ignore，要用旅客角度去睇件事。**
 4. 每個地點要定 `main_category`：食店／景點／活動／酒店／零售（唔屬於呢五類就填「其他」）。
 5. 地址、營業時間、價錢要上網核實（Tabelog、HotPepper、官方網站等），唔好齋信字幕。景點門票、活動票價、酒店房價一樣要核實，唔好估。
 6. 用戶有機會只要求提取某幾間（例如第五條片只抽兩間 Chikawa 店）：照用戶講嘅範圍做，片中其他地點一律唔要，並喺提取記錄註明範圍。
