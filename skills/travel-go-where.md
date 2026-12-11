@@ -7,7 +7,7 @@
 - **項目**：名古屋旅遊資料庫。由多條 YouTube 旅遊片提取食店、景點、活動、酒店、零售店資料，每項附片中截圖。
 - **Repo**：https://github.com/foodprintcms/travel-go-where（GitHub 帳戶 foodprintcms，公開）
 - **網站**：https://foodprintcms.github.io/travel-go-where/（GitHub Pages，直接讀 Excel，`data.json` 做後備）
-- **現況（2026-12-11）**：68 個地點（V001–V068）、192 個細項（D001–D192）、260 張圖、7 條片源。**下一條片由 V069、D193 開始。**
+- **現況（2026-12-11）**：80 個地點（V001–V080）、220 個細項（D001–D220）、300 張圖、8 條片源。**下一條片由 V081、D221 開始。**
 - **Master data 係 Excel**（`data/travel-go-where.xlsx`），係最重要；`data.json` 係同一份資料嘅 mirror，每次同 Excel 一齊重新生成。
 - **建造 script 唔喺呢個 repo 入面**：權威建造 script 係本地工作目錄 `travel-go-where-work/` 入面嘅 `build_data.py`（venv 入面有 openpyxl）。改 `build_data.py` 入面嘅 `VENUES`／`DETAILS`／frame mapping 再跑一次，**唔好人手改 Excel**。跑完要核實數目同 `data.json` 一致。
 - **工作目錄**：`travel-go-where-work/` 入面每條片有自己嘅 folder（例如 `video5-lBW2-g8X1Tw/`），入面有 `extract.json`、截圖 `frames/`、transcript。呢啲係提取過程嘅歷史記錄，唔係 repo 一部分。
