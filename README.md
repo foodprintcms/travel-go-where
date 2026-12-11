@@ -89,3 +89,7 @@ Master data（Excel）係最重要，每次有新 YouTube 片就跟呢個流程 
 5. **Merge 去 `main`**：merge 後 Deploy workflow 會自動將 `main` 嘅內容發佈去 `gh-pages` 分支，GitHub Pages 隨之更新，唔駛人手 update。
 
 `gh-pages` 係發佈用分支，由 Action 自動管理，唔好人手直接改。網站本身係靜態站，直接讀 Excel，唔經 build step。
+
+## For agents（給 AI 助手）
+
+如果你係新接手呢個 repo 嘅 AI 助手，唔好齋睇上面呢份 README——上面係 user-facing 摘要，唔係執行指示。請先讀 `skills/README.md`，再跟住佢講嘅次序讀 `skills/travel-go-where.md`（完整工作手冊：提取、資料格式、隱藏功能、Branch → PR → Preview → Merge 流程、驗證清單、已知限制）。Google Maps bookmark sync 嗰陣先再讀 `skills/google-maps-sync.md`。有衝突嗰陣，以 `skills/travel-go-where.md` 為準。
