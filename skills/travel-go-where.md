@@ -7,7 +7,7 @@
 - **項目**：名古屋旅遊資料庫。由多條 YouTube 旅遊片提取食店、景點、活動、酒店、零售店資料，每項附片中截圖。
 - **Repo**：https://github.com/foodprintcms/travel-go-where（GitHub 帳戶 foodprintcms，公開）
 - **網站**：https://foodprintcms.github.io/travel-go-where/（GitHub Pages，直接讀 Excel，`data.json` 做後備）
-- **現況（2026-12-11）**：100 個地點（V001–V100）、282 個細項（D001–D282）、382 張圖、10 條片源。**下一條片由 V101、D283 開始。**
+- **現況（2026-12-11）**：110 個地點（V001–V110）、302 個細項（D001–D302）、412 張圖、11 條片源。**下一條片由 V111、D303 開始。**
 - **Master data 係 Excel**（`data/travel-go-where.xlsx`），係最重要；`data.json` 係同一份資料嘅 mirror，每次同 Excel 一齊重新生成。
 - **建造 script 喺 repo 嘅 `scripts/` 入面**（2026-12-11 放入，`scripts/build_data.py`；唯一外部依賴係 openpyxl）：改入面嘅 `VENUES`／`DETAILS`／frame mapping 再跑一次，**唔好人手改 Excel**。跑完要核實數目同 `data.json` 一致。留意：script 讀截圖靠本地各 video 資料夾嘅 `frames/`，嗰啲 frame 唔喺 repo 入面，所以放入 repo 係保住權威數據，唔係令新 agent 單靠 repo 就重建到全部 media；Excel 仍然係後備。本地工作目錄 `travel-go-where-work/` 嘅 `build_data.py` 同 repo 版要保持同步。
 - **工作目錄**：`travel-go-where-work/` 入面每條片有自己嘅 folder（例如 `video5-lBW2-g8X1Tw/`），入面有 `extract.json`、截圖 `frames/`、transcript。呢啲係提取過程嘅歷史記錄，唔係 repo 一部分。
