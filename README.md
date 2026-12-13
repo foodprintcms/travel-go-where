@@ -26,10 +26,12 @@
   https://youtu.be/zpFJhkmfnAY
 - **片源 12**：Nagoya Walking —《【名古屋クリスマスマーケット2025】初日の夜に歩いてみた！》2025-12-05，6:08（名古屋聖誕市集2025 初日夜步行片，2025 年版已完結）
   https://youtu.be/Of77Y5hUjqI
+- **片源 13**：to-do chris —《8間市區必吃餐廳！巨型拖羅Omakase 🍣 時令限定活毛蟹宴 🦀 特產松阪牛燒肉 🥩 必吃米芝蓮兩星西餐 🍽️ 昭和特色雞翼居酒屋 🍗 人氣極上青鰻魚飯 🍱》2026-08-17，61:35（按用戶範圍只提取 4 間：雞翼項目必納入，其他人均 HK$500 以內先納入；其餘 4 間人均超 HK$500 剔除）
+  https://youtu.be/YMK3Y6eZvIs
 - **網站**：https://foodprintcms.github.io/travel-go-where/ （GitHub Pages，網站直接讀 `data/travel-go-where.xlsx` 嚟顯示，讀唔到就用 `data.json` 做後備，兩者內容一致）
 - **Excel**：`data/travel-go-where.xlsx`，得 2 個 sheet：
-  - `Venues` — 111 個地點（venue_id V001–V111），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
-  - `Details` — 313 個細項（detail_id D001–D313），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
+  - `Venues` — 115 個地點（venue_id V001–V115），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
+  - `Details` — 329 個細項（detail_id D001–D329），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
 - **截圖**：`media/`，檔名即係項目編號（`V001.jpg`、`D001.jpg`…），全部係原片畫面截圖，版權屬原頻道所有，僅作資料整理參考。
 
 ## 網站用法
@@ -40,7 +42,7 @@
 - **下載 Excel**：「下載 Excel（已排除隱藏項目）」掣會即場生成一個已過濾版（Venues／Details 兩 sheet，只包未隱藏嘅地點同細項，欄位順序同原檔一樣，包埋 `hidden` 欄），repo 入面嘅原檔唔會變。無論喺正常定睇隱藏 view 下載，都係同一套非隱藏內容。
 - **連結**：每張卡入面有 Google Maps、睇原片（嗰個地點出自邊條片）、片中呢段（跳去片中嗰段時間）。
 
-## 內容一覽（現時 111 個地點）
+## 內容一覽（現時 115 個地點）
 
 | 編號 | 地點 | 細項數 |
 |---|---|---|
@@ -155,6 +157,10 @@
 | V109 | 大名古屋聖誕燈飾（名古屋站，燈飾） | 2 |
 | V110 | 太田川冬日燈飾2026（東海市，燈飾） | 2 |
 | V111 | 名古屋聖誕市集2025（久屋大通公園，榮，聖誕市集，再訪地點） | 11 |
+| V112 | 手羽先睦（雞翼居酒屋）本店（榮，雞翼／居酒屋） | 4 |
+| V113 | Tonkatsu Johnny 炸豬扒（名古屋站，炸豬扒） | 4 |
+| V114 | TAKANO 水果專門店 JR名古屋高島屋店（名古屋站，甜品／水果） | 4 |
+| V115 | 炭燒富士鰻魚 本店（昭和區白金，鰻魚飯，再訪） | 4 |
 
 ## 誠實聲明
 
@@ -179,12 +185,14 @@
 
 - 第十二條片（Nagoya Walking）全片無字幕（手動及自動皆無）、無旁白，係環境聲加背景音樂嘅步行片；引言全部靠燒錄日英字幕截圖親眼對照。名古屋聖誕市集2025 已完結（2025-12-05 至 12-25），每年 12 月舉行，同一活動 2026 年版已喺資料庫 V101，久屋大通公園本身有 V026／V089，已另立新卡並註明；價錢同內容係 2025 年嘅，去之前查當年官方資料。主持初日夜親身行晒兩個會場（エディオン久屋広場、エンゼル広場），但冇食嘢、冇飲嘢、冇玩遊具、冇參加工作坊，飲食／體驗細項 `tried_by_host` 標為「否」；聖誕樹、Photo Dome、飲食區、大道芸係親身到場見到，標為「是」。Photo Dome 同雪橇／聖誕老人合照收費片中未提及，唔估係免費。餐牌價錢親眼核實：熱朱古力 ¥800／¥1,200、香腸 ¥1,500、火雞 ¥1,000、啤酒 ¥1,200–1,300、クリスマスバウンス ¥500；熱朱古力餐牌下排飲品（¥700 起）同香腸餐牌 1 個 ¥600 嗰項品名睇唔清，唔估。蠟燭教室 ¥3,850 起係外部核實（官方 IG／東海テレビ官方頁，2026-12-11 查），片中未提及。大道芸告示牌場次分兩組時間（16:30–20:30／11:30–20:30），邊組係平日邊組係土日細字睇唔清，唔估。電話 052-954-1195 係外部資料（ウォーカープラス，會期中開催時間內），地址中區榮3-65 嚟自外部資料（asoview），同 V101 嘅榮3丁目指同一公園範圍。11 個細項每個一張 D12 細項圖，冇共用。
 
+- 第十三條片（to-do chris）按用戶範圍提取：雞翼項目（手羽先醬油味／黑炸雞翼、甜酸醬雞錘）必納入，其他地點人均消費 HK$500 以內先納入。8 間入面納入 4 間（V112 手羽先睦本店、V113 Tonkatsu Johnny、V114 TAKANO 水果專門店、V115 炭燒富士鰻魚本店），剔除 4 間人均超 HK$500（雪月花たなかさとる、Reminiscence、活蟹市、鮨功）。換算用片中價錢卡匯率約 ¥20.3=HK$1（例：¥1,360=$67hkd），HK$500≈¥10,150，每間嘅人均判斷已寫入 venue_note。全片無手動字幕，自動字幕多次 HTTP 429 攞唔到，納入嘅四段用 faster-whisper 轉錄，引言按燒錄繁體字幕截圖親眼校正；剔除嗰四段冇轉錄，剔除判斷靠外部餐牌／Tabelog 預算。有幾點未能確認，已喺 Excel 註明：(1) 用戶講「甜酸醬雞錘」，片中主持形容嗰款紅ぼんぼん係甜辣（似韓式甜辣醬），唔係甜酸，已註明出入；(2) V112 營業時間片中簡介寫 17:00–24:00（舊時間），外部 Tabelog／HotPepper（2026-11 更新）15:00 開，金土祝前收翌 1:00 定翌 2:00 兩個來源唔一致，用 Tabelog 版並註明；(3) V113 開門時間片中字卡 11:30、簡介同外部 11:00，金華豚同鹿兒島黑豚片中冇確實價錢（金華豚只講「百幾蚊港幣」），唔估；(4) V114 電話未確認留空，士多啤梨芭菲片中冇價錢、品名未講明；(5) V115 青鰻嗰碗確實品名片中未講明，ひつまぶし片中冇價錢，外部參考價已註明來源日期。鮨功午餐套餐 ¥10,000 起（外部）貼近界線，但 Tabelog 預算午 ¥10,000–14,999／晚 ¥20,000–29,999，判斷為超 HK$500 剔除。V115 炭燒富士鰻魚本店係再訪（同 V006、V010），已另立新卡並註明。主持負評如實記錄：V112 味噌葱雞錘四款之中最唔喜歡、V113 豬柳炸豬扒最唔喜歡（比較乾），唔當推薦。16 個細項每個一張 D13 細項圖，冇共用。
+
 ## 更新流程（Branch → PR → Preview → Merge）
 
 Master data（Excel）係最重要，每次有新 YouTube 片就跟呢個流程 update，唔會直接改 `main`：
 
 1. **開 branch**：branch 名用該 YouTube 片嘅 video ID（例如 `TXcEgVk4Hto`）。同一條片第二次 update 要加後綴，例如 `TXcEgVk4Hto-2`。
-2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V111、D001–D313，下一條片由 V112、D314 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
+2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V115、D001–D329，下一條片由 V116、D330 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
 3. **開 PR 去 `main`**：開 PR 嗰陣會自動出一個預覽站，Action 會喺 PR 留言貼 link，格式係 `https://foodprintcms.github.io/travel-go-where/pr-preview/pr-<PR編號>/`，入面係嗰個 branch 嘅真版，可以撳、可以試搜尋同篩選。PR close 或者 merge 之後預覽會自動清走。
 4. **PR 前 test 清楚**：核實 Excel 同 `data.json` 數目一致、venue 同 detail 對得上、每張圖存在同有效、啲 link 啱、再上預覽站親身睇一次。
 5. **Merge 去 `main`**：merge 後 Deploy workflow 會自動將 `main` 嘅內容發佈去 `gh-pages` 分支，GitHub Pages 隨之更新，唔駛人手 update。
