@@ -168,6 +168,38 @@ Source video 12: https://youtu.be/Of77Y5hUjqI
  beer ¥1,200–1,300, クリスマスバウンス ¥500.
  Frames for video 12 live in video12-Of77Y5hUjqI/frames/ (V12_new*/D12_new*);
  eyeballed, every detail has its own frame (no sharing).
+Source video 13: https://youtu.be/YMK3Y6eZvIs
+ to-do chris《8間市區必吃餐廳！巨型拖羅Omakase 🍣 時令限定活毛蟹宴 🦀
+ 特產松阪牛燒肉 🥩 必吃米芝蓮兩星西餐 🍽️ 昭和特色雞翼居酒屋 🍗
+ 人氣極上青鰻魚飯 🍱》2026-08-17, 61:35
+ User scope: chicken-wing items mandatory (手羽先醬油味／黑炸雞翼／甜酸醬雞錘);
+ other places only if per-person spend within HK$500. Of 8 restaurants, 4 kept
+ (手羽先むつみ本店 V112, とんかつジョニー V113, タカノフルーツパーラー
+ JR名古屋タカシマヤ店 V114, 炭焼うな富士本店 V115), 4 excluded as over
+ HK$500 per person (雪月花たなかさとる、Reminiscence、活蟹市、鮨功).
+ Conversion uses the video's own price cards ~¥20.3=HK$1 (e.g. ¥1,360=$67hkd),
+ so HK$500≈¥10,150; per-venue judgement recorded in each venue_note.
+ 4 venues V112-V115, 16 details D314-D329. Revisit kept as a separate card:
+ 炭焼うな富士本店 V115 is the same shop as V006 and V010.
+ Transcript: no manual subtitles; auto subtitles hit HTTP 429 repeatedly, so
+ faster-whisper (small, language=zh) transcribed the four kept segments
+ (00:30-06:50, 34:10-43:20, 55:00-61:35); quotes corrected against eyeballed
+ burned-in Traditional Chinese subtitle screenshots. Excluded segments were
+ not transcribed; exclusion judged from external menus / Tabelog budgets.
+ Uncertainties (kept in venue_note / detail notes, not guessed): user said
+ 甜酸醬雞錘 but host describes the red ぼんぼん as sweet-spicy (Korean-style),
+ recorded as such; 手羽先むつみ hours differ between video description
+ (17:00-24:00, old) and Tabelog/HotPepper (15:00 open; Fri/Sat/holiday-eve
+ close 1:00 vs 2:00 sources disagree) - Tabelog version used and noted;
+ とんかつジョニー opening 11:30 on video card vs 11:00 in description/external;
+ 金華豚 and 鹿児島黒豚 exact prices not stated in video (金華豚 only
+ "百幾蚊港幣"); TAKANO phone unconfirmed, left blank; strawberry parfait
+ price/name not stated; 青鰻 bowl exact item name not stated; ひつまぶし
+ price not stated. External reference prices carry source + date.
+ 鮨功 lunch set from ¥10,000 (external) is near the HK$500 line but Tabelog
+ budget lunch ¥10,000-14,999 / dinner ¥20,000-29,999, judged over and excluded.
+ Frames for video 13 live in video13-YMK3Y6eZvIs/frames/ (V13_new*/D13_new*);
+ eyeballed, every venue/detail has its own frame (no sharing).
 Hidden column (2026-12-11): Venues and Details each carry a trailing `hidden`
   column ("是" = hidden by default, "" = shown). Venues read it via
   v.get("hidden","") so older entries default to shown; Details support an
@@ -250,6 +282,12 @@ VIDEO12_TITLE = "【名古屋クリスマスマーケット2025】初日の夜�
 CHANNEL12 = "Nagoya Walking"
 VIDEO12_PUBLISHED = "2025-12-05"
 VIDEO12_DURATION = "6:08"
+
+VIDEO13_URL = "https://youtu.be/YMK3Y6eZvIs"
+VIDEO13_TITLE = "8間市區必吃餐廳！巨型拖羅Omakase 🍣 時令限定活毛蟹宴 🦀 特產松阪牛燒肉 🥩 必吃米芝蓮兩星西餐 🍽️ 昭和特色雞翼居酒屋 🍗 人氣極上青鰻魚飯 🍱"
+CHANNEL13 = "to-do chris"
+VIDEO13_PUBLISHED = "2026-08-17"
+VIDEO13_DURATION = "61:35"
 
 VENUES = [
  dict(venue_id="V001", main_category="食店", name_ja="BUCYO COFFEE", name_zh="部長咖啡", category="喫茶店・早餐",
@@ -1105,6 +1143,38 @@ VENUES = [
   google_maps_url='https://www.google.com/maps/search/?api=1&query=%E4%B9%85%E5%B1%8B%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%20%E3%82%A8%E3%83%87%E3%82%A3%E3%82%AA%E3%83%B3%E4%B9%85%E5%B1%8B%E5%BA%83%E5%A0%B4%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%A0%843%E4%B8%81%E7%9B%AE',
   note='再訪地點：同一活動2026年版已喺資料庫（V101 名古屋聖誕市集2026，片源係6秒Shorts海報），久屋大通公園本身亦有V026、V089；今次係2025年版，另立新卡。主持初日（2025-12-05星期五）夜晚親身行晒兩個會場：エディオン久屋広場（01:44–04:23）同エンゼル広場（04:23–06:08）；2025年起由一個會場擴大到兩個會場，第11屆，過去最大規模、過去最長21日間（外部核實：フカボリトウカイ／サカエ経済新聞，2026-12-11查）。主辦東海テレビ・中日新聞。期間限定活動，2025年已完結；每年12月舉行，去之前查當年官方資料。主持冇喺片中食嘢飲嘢，飲食細項全部標未試；價錢嚟自片中餐牌親眼核實。',
   source='Nagoya Walking《【名古屋クリスマスマーケット2025】初日の夜に歩いてみた！》（2025-12-05，6:08）'),
+ dict(venue_id='V112', main_category='食店', name_ja='手羽先むつみ 本店', name_zh='手羽先睦（雞翼居酒屋）本店', category='雞翼／居酒屋',
+  area='榮', address='愛知縣名古屋市中區榮3-8-125',
+  access='地下鐵榮站步行約5分（外部資料）', hours='15:00–翌0:00（金・土・祝前日15:00–翌1:00；外部核實Tabelog/HotPepper，2026-12-13查。片中簡介寫17:00–24:00，係舊時間）', closed='無休（外部資料）',
+  phone='052-684-5577（外部資料：Tabelog/HotPepper）', price_range='手羽先3本¥580／5本¥890／8本¥1,360；ぼんぼん4本¥690（外部餐牌2026-07；片中白・黒8本¥1,360、ぼんぼん黒¥690）', chapter_start='00:36', chapter_end='06:42',
+  video_url=VIDEO13_URL,
+  google_maps_url='https://www.google.com/maps/search/?api=1&query=%E6%89%8B%E7%BE%BD%E5%85%88%E3%82%80%E3%81%A4%E3%81%BF%20%E6%9C%AC%E5%BA%97%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%A0%843-8-125',
+  note='用戶指定雞翼項目所在店。昭和風小店，店面好窄、樓梯陡，主持話開門半小時（17:30）已爆滿，建議預約。Google評分4.7／Tabelog 3.58（片中字卡）。主持Chris同Anson各俾8.5分，話「超級推薦」，首選黑炸雞翼（醬油味）。人均判斷（用戶範圍：HK$500以內）：換算用片中價錢卡匯率約¥20.3=HK$1（例：¥1,360=$67hkd），HK$500≈¥10,150。片中四款雞翼合共約¥4,100（兩個人分），人均遠低於HK$500；外部預算¥2,001–3,000（HotPepper）。納入。',
+  source='to-do chris《8間市區必吃餐廳！巨型拖羅Omakase 🍣 時令限定活毛蟹宴 🦀 特產松阪牛燒肉 🥩 必吃米芝蓮兩星西餐 🍽️ 昭和特色雞翼居酒屋 🍗 人氣極上青鰻魚飯 🍱》（2026-08-17，61:35）'),
+ dict(venue_id='V113', main_category='食店', name_ja='とんかつジョニー', name_zh='Tonkatsu Johnny 炸豬扒', category='炸豬扒',
+  area='名古屋站', address='愛知縣名古屋市中村區名駅3-25-9 堀内ビルB1F（AJI MICHI美食街）',
+  access='名古屋站步行約5分（外部資料）', hours='11:00–15:00（L.O.14:30）／17:00–21:00（L.O.20:30）（外部核實Tabelog，2026-12-13查；片中字卡寫11:30–15:00，簡介寫11:00起）', closed='星期三（外部資料；片中字卡亦註明星期三定休）',
+  phone='052-446-5329（外部資料：Tabelog）', price_range='ロース¥1,800起；飯（連漬物）同味噌汁另計各約¥330（外部資料）', chapter_start='34:14', chapter_end='39:54',
+  video_url=VIDEO13_URL,
+  google_maps_url='https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E3%82%B8%E3%83%A7%E3%83%8B%E3%83%BC%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%853-25-9',
+  note='雪月花集團2024-11-02開業（主持話去年10/11月開，同外部資料吻合），唔接受訂位要排隊；主持14:00幾到、15:00落場前最後一輪，唔使排。Google 4.2／Tabelog 3.75（片中字卡）。Chris同Anson各俾8.5分，話性價比高。人均判斷（用戶範圍：HK$500以內）：換算用片中價錢卡匯率約¥20.3=HK$1（例：¥1,360=$67hkd），HK$500≈¥10,150。片中最平¥1,800／$88hkd，最貴金華豚主持話「百幾蚊港幣」；外部Tabelog預算¥2,000–2,999，人均遠低於HK$500。納入。',
+  source='to-do chris《8間市區必吃餐廳！巨型拖羅Omakase 🍣 時令限定活毛蟹宴 🦀 特產松阪牛燒肉 🥩 必吃米芝蓮兩星西餐 🍽️ 昭和特色雞翼居酒屋 🍗 人氣極上青鰻魚飯 🍱》（2026-08-17，61:35）'),
+ dict(venue_id='V114', main_category='食店', name_ja='タカノフルーツパーラー JR名古屋タカシマヤ店', name_zh='TAKANO 水果專門店（JR名古屋高島屋店）', category='甜品／水果',
+  area='名古屋站', address='愛知縣名古屋市中村區名駅1-1-4 JR名古屋タカシマヤ4F',
+  access='名古屋站直結（JR名古屋高島屋4樓）', hours='10:00–20:00（L.O.19:30）（外部核實Tabelog，2026-12-13查）', closed='不定休（跟百貨公司，外部資料）',
+  phone='', price_range='水果三文治¥1,500、芭菲¥1,900起（片中價錢卡）', chapter_start='39:54', chapter_end='43:18',
+  video_url=VIDEO13_URL,
+  google_maps_url='https://www.google.com/maps/search/?api=1&query=%E3%82%BF%E3%82%AB%E3%83%8E%E3%83%95%E3%83%AB%E3%83%BC%E3%83%84%E3%83%91%E3%83%BC%E3%83%A9%E3%83%BC%20JR%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%82%BF%E3%82%AB%E3%82%B7%E3%83%9E%E3%83%A4%E5%BA%97',
+  note='日本高級水果品牌Takano嘅咖啡店，片中唯一甜品。主持俾8分，最喜歡水果三文治。電話片中同外部搜尋未確認，留空唔估。人均判斷（用戶範圍：HK$500以內）：換算用片中價錢卡匯率約¥20.3=HK$1（例：¥1,360=$67hkd），HK$500≈¥10,150。片中四款¥1,500–1,900（$74–94hkd），外部Tabelog預算¥1,000–1,999，人均遠低於HK$500。納入。',
+  source='to-do chris《8間市區必吃餐廳！巨型拖羅Omakase 🍣 時令限定活毛蟹宴 🦀 特產松阪牛燒肉 🥩 必吃米芝蓮兩星西餐 🍽️ 昭和特色雞翼居酒屋 🍗 人氣極上青鰻魚飯 🍱》（2026-08-17，61:35）'),
+ dict(venue_id='V115', main_category='食店', name_ja='炭焼うな富士 本店', name_zh='炭燒富士鰻魚 本店', category='鰻魚飯',
+  area='昭和區（白金）', address='愛知縣名古屋市昭和區白金1-1-4 プレザント白金1F',
+  access='地下鐵鶴舞線／櫻通線御器所站步行約10分（外部資料）', hours='11:00–14:30（L.O.14:00）／17:00–20:30（L.O.20:00）（外部核實Tabelog，2026-12-13查）', closed='不定休（外部資料）',
+  phone='052-881-0067（外部資料：Tabelog）', price_range='鰻魚丼¥4,910起，青鰻¥8,140（片中價錢）', chapter_start='55:05', chapter_end='61:35',
+  video_url=VIDEO13_URL,
+  google_maps_url='https://www.google.com/maps/search/?api=1&query=%E7%82%AD%E7%84%BC%E3%81%86%E3%81%AA%E5%AF%8C%E5%A3%AB%20%E6%9C%AC%E5%BA%97%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E6%98%AD%E5%92%8C%E5%8C%BA%E7%99%BD%E9%87%911-1-4',
+  note='再訪地點：炭燒鰻魚富士已喺資料庫出現兩次（V006、V010），今次係本店，另立新卡。主持上網訂位11:30食，話冇預約要排好耐（門口綠色帳篷等候區）。Chris同Anson各俾8.5分，好食但未去到要山長水遠／排長龍嘅程度，有預約就啱啱好。人均判斷（用戶範圍：HK$500以內）：換算用片中價錢卡匯率約¥20.3=HK$1（例：¥1,360=$67hkd），HK$500≈¥10,150。片中四款¥4,910–8,140（$242–400hkd），最貴嗰碗都喺HK$500以內；外部Tabelog預算¥5,000–5,999。納入。',
+  source='to-do chris《8間市區必吃餐廳！巨型拖羅Omakase 🍣 時令限定活毛蟹宴 🦀 特產松阪牛燒肉 🥩 必吃米芝蓮兩星西餐 🍽️ 昭和特色雞翼居酒屋 🍗 人氣極上青鰻魚飯 🍱》（2026-08-17，61:35）'),
 ]
 
 # detail: venue, dish_ja, dish_zh, type, price_jpy(int or ''), price_note, verdict, ts, quote, frame_src, note
@@ -1428,6 +1498,22 @@ DETAILS = [
  ('V111', 'スーベニアラーデン（お土産コーナー）', 'Souvenirladen 手信雜貨攤檔', '購物', '', '未提及', '主持路過拍攝，冇買嘢；字幕「クリスマス雑貨などのお土産コーナー」', '02:40', 'クリスマス雑貨などのお土産コーナー（燒錄字幕）', 'D12_new8', 'エディオン久屋広場，招牌寫「Souvenirladen 〜クリスマスギフトコレクション〜」；另有CHRISTMAS ANGEL等雜貨攤。歐洲入口聖誕雜貨、オーナメント、アドベントカレンダー等（外部核實）。', '否'),
  ('V111', '大道芸（パフォーマンス）', '街頭表演', '表演', '', '未提及', '主持喺エンゼル広場睇到表演進行緊；字幕「盛り上がってました」', '05:30', '大道芸（會場告示牌，場次16:30–20:30／11:30–20:30）；盛り上がってました（燒錄字幕）', 'D12_new9', 'エンゼル広場。告示牌場次時間分平日／土日兩組，細字睇唔清邊組打邊組，唔估。', '是'),
  ('V111', '飲食テント・スタンディングスペース', '飲食帳篷＋企位區', '設施', '', '入場無料（飲食另計）', '主持親身行過；字幕「テント内で飲食できますよ」「スタンディングスペースは比較的空いてました」', '03:50', 'テント内で飲食できますよ／スタンディングスペースは比較的空いてました（燒錄字幕）', 'D12_new10', '兩個會場都有座位同企位飲食區，2025年擴大會場後座位增加（外部核實）。初日夜晚唔算好迫（字幕「初日だからか空いてました」指エンゼル広場）。', '是'),
+ ('V112', '名物手羽先 白', '招牌手羽先－白（鹽胡椒麻油生炸雞翼）', '雞翼', 1360, '片中價錢卡¥1,360／$67hkd（8本份量，外部餐牌8本¥1,360）', '生炸雞翼，鹽同胡椒加麻油香，皮香脆、肉保持滑溜；主持話「這些其實很難不好吃」', '02:30', '白色是鹽和胡椒（02:04）；聞起來有更多麻油味（02:40，燒錄字幕校正）', 'D13_new0', '三種味道：黑=醬油、白=鹽胡椒、紅=辣椒（02:00–02:07）。', '是'),
+ ('V112', '名物手羽先 黒', '招牌手羽先－黑（自家醬油味黑炸雞翼）', '雞翼', 1360, '片中價錢卡¥1,360／$67hkd（8本份量）', '用戶指定項目（醬油味＋黑炸雞翼係同一款）。自家醬油醬汁薄薄包住雞皮，唔會過多醬；主持話醬汁將成隻炸雞翼升華，係全店首選', '03:40', '黑色就是它用這間店的自家醬油（燒錄字幕）；如果要選擇，一定是首選黑炸雞（06:36）', 'D13_new1', '外部資料：黒係甘辛秘製醬（2026-07餐牌）。', '是'),
+ ('V112', 'ぼんぼん 紅', '棒棒雞－紅（甜辣醬雞錘）', '雞錘', 690, '片中未提及價錢；外部參考ぼんぼん4本¥690（2026-07餐牌，三色同價）', '用戶指定項目（用戶講甜酸醬，片中主持形容係甜辣、似韓式甜辣醬）。雞錘比雞翼更多汁，咬落有雞汁同雞油', '04:25', '普通生炸的只有鹹辣，這是甜辣（04:29）；好像韓式炸雞的甜辣醬（04:35）', 'D13_new2', 'ぼんぼん即雞錘部位，有黑白紅三色（02:09–02:13）。', '是'),
+ ('V112', 'ぼんぼん 黒', '棒棒雞－黑（味噌葱雞錘）', '雞錘', 690, '片中價錢卡¥690／$34hkd', '味噌偏甜唔偏鹹；四款之中主持最唔喜歡呢款，話嗰種醬汁味道唔啱佢，如實記錄唔係推薦', '05:10', '因為這款用味噌和蔥（燒錄字幕）；四款來說我最不喜歡這個（05:29）', 'D13_new3', '同黑手羽先唔同：呢款係味噌，黑手羽先係醬油（05:13）。', '是'),
+ ('V113', '金華豚ロースかつ', '金華豚炸豬扒（最貴、最肥）', '炸豬扒', '', '片中未提及確實價錢，主持只話「百幾蚊港幣」；外部餐牌未查到金華豚價，唔估', '全店最貴、最肥，豬味香濃，炸粉超薄；主持首選，話鍾意肥膏嘅直接點金華豚唔使揀', '35:11', '就是它最貴的金華豚（燒錄字幕）；我覺得也是首選金華豚（39:24）', 'D13_new4', '四個人叫四款唔同豬／部位分嚟試（35:02）。', '是'),
+ ('V113', '純粋鹿児島黒豚ロースかつ', '鹿兒島黑豚炸豬扒', '炸豬扒', '', '片中未提及價錢；外部參考純粋鹿児島黒豚ロース¥2,600（note.com食評，2026查）', '精選餐牌項目，肉質結實有咬口但唔韌；豬味冇金華豚咁濃', '36:19', '這就是鹿兒島黑豚，這也是精選菜單（36:19–36:22，燒錄字幕校正）', 'D13_new5', '另一款精選豬當日賣晒，冇試到（36:24）。', '是'),
+ ('V113', 'ロースかつ', '炸豬扒（最平嗰款）', '炸豬扒', 1800, '片中價錢卡¥1,800／$88hkd', '最抵食，肉質軟熟，已經好食過香港好多；主持話金華豚覺得貴就直接點最平呢款', '37:05', '這款是最抵食的（燒錄字幕）；只有1800日圓，很便宜（39:34）', 'D13_new6', '豬種片中未講明，唔估。', '是'),
+ ('V113', 'ヒレかつ', '豬柳炸豬扒（最瘦）', '炸豬扒', '', '片中未提及價錢；外部參考ヒレ¥2,000+稅（2024-11開業餐牌）', '最瘦但肉味最濃，保持軟熟；主持話佢最唔喜歡呢款，覺得比較乾，如實記錄', '38:37', '這應該是豬柳的部位（38:37）；我最不喜歡，因為我覺得是比較乾（38:52）', 'D13_new7', '椰菜沙律醬係主持最驚喜：蒜香帶甜酸，可以買走（38:04–39:48）。截圖係主持講沙律醬嗰陣。', '是'),
+ ('V114', 'マスクメロンジュース', '鮮榨蜜瓜汁', '飲品', 1800, '片中價錢卡¥1,800／$88hkd', '新鮮蜜瓜打成，冇添加，口感豐富', '40:38', '一來到當然要先喝它的鮮榨蜜瓜汁（燒錄字幕）', 'D13_new8', '', '是'),
+ ('V114', 'フルーツサンドイッチ', '水果三文治', '甜品', 1500, '片中價錢卡¥1,500／74hkd', 'Takano最出名，主持最喜歡呢款：麵包軟濕潤帶鹹香，cream綿滑入口即溶，咸甜交錯', '41:06', 'Takano最出名的都是它的水果三文治（燒錄字幕）；最喜歡是三文治（42:58）', 'D13_new9', '', '是'),
+ ('V114', '苺のパフェ', '士多啤梨芭菲', '甜品', '', '片中未提及價錢；外部參考季節士多啤梨芭菲約¥2,860（2026-12 PR Times，唔係同一款，僅供參考）', '賣相超靚有雕花，士多啤梨雪糕包住雲呢拿雪糕，口感複雜；4月士多啤梨唔算最甜嗰陣', '41:43', '超漂亮 有雕花（燒錄字幕）；好神奇 口感很複雜（42:01）', 'D13_new10', '品名片中未講明，士多啤梨芭菲係按內容描述。', '是'),
+ ('V114', 'フルーツパフェ', '水果芭菲', '甜品', 1900, '片中價錢卡¥1,900／$94hkd', '所有配料都唔一樣，有熱情果、蜜糖味；主持推薦行到攰嚟食', '42:28', '它所有配料都不一樣（燒錄字幕）；推薦大家來吃（42:49）', 'D13_new11', '', '是'),
+ ('V115', '青うなぎ丼（愛知県産）', '愛知縣產青鰻鰻魚飯（最貴）', '鰻魚飯', 8140, '片中字幕「這一個要¥8140日圓」，主持話約HK$400', '最貴最出名，醬汁唔太鹹唔太甜，有日本醬燒香，外脆內軟、肉質幼細；主持話最貴嗰個最好食，貴得有道理', '56:12', '愛知縣產的青鰻（燒錄字幕）；因為這一個要¥8140日圓（56:18）', 'D13_new12', '第二層仲有鰻魚（57:42）。確實品名片中未講明，青鰻丼係按內容描述。', '是'),
+ ('V115', 'うなぎ丼', '鰻魚丼（最便宜）', '鰻魚飯', 4910, '片中價錢卡¥4,910／$242hkd', '最便宜嗰款已經好好食，但肉質散啲、骨多啲，香港都可能食到呢個質素', '57:55', '當然要吃最便宜的（燒錄字幕）；便宜的其實已經很好吃（58:15）', 'D13_new13', '', '是'),
+ ('V115', '一本うなぎ丼', '一本鰻丼（原條）', '鰻魚飯', 5840, '片中價錢卡¥5,840／$288hkd', '原條上，炭燒味重啲、邊位脆；肉冇青鰻咁厚', '58:32', '我們還點了這款原條的（燒錄字幕）；這隻炭燒味重很多（58:49）', 'D13_new14', '', '是'),
+ ('V115', 'ひつまぶし', '鰻魚茶漬飯（ひつまぶし）', '鰻魚飯', '', '片中未提及價錢；外部參考上ひつまぶし¥5,640（JR東海ツアーズ，2025-12）', '鰻魚切到一絲絲方便茶漬，湯底偏濃；主持鍾意湯泡飯感覺，但個人都係鍾意傳統食法多啲', '59:12', '茶漬飯真的是整個鰻魚 切成一絲絲（燒錄字幕）；我還是喜歡傳統的吃法（59:56）', 'D13_new15', '', '是'),
 ]
 
 FRAME_MAP = {
@@ -1699,6 +1785,26 @@ FRAME_MAP = {
  "D12_new8":160,
  "D12_new9":330,
  "D12_new10":230,
+ "V13_new0":36,
+ "V13_new1":2054,
+ "V13_new2":2394,
+ "V13_new3":3305,
+ "D13_new0":150,
+ "D13_new1":220,
+ "D13_new2":265,
+ "D13_new3":310,
+ "D13_new4":2111,
+ "D13_new5":2179,
+ "D13_new6":2225,
+ "D13_new7":2317,
+ "D13_new8":2438,
+ "D13_new9":2466,
+ "D13_new10":2503,
+ "D13_new11":2548,
+ "D13_new12":3372,
+ "D13_new13":3475,
+ "D13_new14":3512,
+ "D13_new15":3552,
 }
 # detail_id -> frame file ; venue_id -> frame file
 DETAIL_FRAME = {}
@@ -1719,6 +1825,7 @@ VENUE_FRAME.update({"V081":"V9_new0","V082":"V9_new1"})
 VENUE_FRAME.update({"V083":"V10_new0","V084":"V10_new1","V085":"V10_new2","V086":"V10_new3","V087":"V10_new4","V088":"V10_new5","V089":"V10_new6","V090":"V10_new7","V091":"V10_new8","V092":"V10_new9","V093":"V10_new10","V094":"V10_new11","V095":"V10_new12","V096":"V10_new13","V097":"V10_new14","V098":"V10_new15","V099":"V10_new16","V100":"V10_new17"})
 VENUE_FRAME.update({"V101":"V11_new0","V102":"V11_new1","V103":"V11_new2","V104":"V11_new3","V105":"V11_new4","V106":"V11_new5","V107":"V11_new6","V108":"V11_new7","V109":"V11_new8","V110":"V11_new9"})
 VENUE_FRAME.update({"V111":"V12_new0"})
+VENUE_FRAME.update({"V112":"V13_new0","V113":"V13_new1","V114":"V13_new2","V115":"V13_new3"})
 # frame name -> source subdir under WORK (video 1: frames/, video 2: video2/frames2/, video 3: video3-c5BG1kABIXU/frames/)
 FRAME_DIR = {}
 for _f in ("V010_venue","V010_tamago","V010_hitsumabushi","V011_venue","V011_pudding","V011_milkpudding",
@@ -1756,6 +1863,8 @@ for _f in ("V11_new0", "V11_new1", "V11_new2", "V11_new3", "V11_new4", "V11_new5
     FRAME_DIR[_f] = "video11-zpFJhkmfnAY/frames"
 for _f in ("V12_new0", "D12_new0", "D12_new1", "D12_new2", "D12_new3", "D12_new4", "D12_new5", "D12_new6", "D12_new7", "D12_new8", "D12_new9", "D12_new10"):
     FRAME_DIR[_f] = "video12-Of77Y5hUjqI/frames"
+for _f in ("V13_new0", "V13_new1", "V13_new2", "V13_new3", "D13_new0", "D13_new1", "D13_new2", "D13_new3", "D13_new4", "D13_new5", "D13_new6", "D13_new7", "D13_new8", "D13_new9", "D13_new10", "D13_new11", "D13_new12", "D13_new13", "D13_new14", "D13_new15"):
+    FRAME_DIR[_f] = "video13-YMK3Y6eZvIs/frames"
 
 
 def maps_url(addr):
@@ -1831,7 +1940,9 @@ def main():
                        {"title": VIDEO11_TITLE, "url": VIDEO11_URL, "channel": CHANNEL11,
                         "published": VIDEO11_PUBLISHED, "duration": VIDEO11_DURATION, "video_id": "zpFJhkmfnAY"},
                        {"title": VIDEO12_TITLE, "url": VIDEO12_URL, "channel": CHANNEL12,
-                        "published": VIDEO12_PUBLISHED, "duration": VIDEO12_DURATION, "video_id": "Of77Y5hUjqI"}],
+                        "published": VIDEO12_PUBLISHED, "duration": VIDEO12_DURATION, "video_id": "Of77Y5hUjqI"},
+                       {"title": VIDEO13_TITLE, "url": VIDEO13_URL, "channel": CHANNEL13,
+                        "published": VIDEO13_PUBLISHED, "duration": VIDEO13_DURATION, "video_id": "YMK3Y6eZvIs"}],
             "venues": [{**v, "screenshot": f"media/{v['venue_id']}.jpg",
                         "google_maps_url": v.get("google_maps_url", maps_url(v["address"])), "hidden": v.get("hidden", ""),
                         "video_url": v.get("video_url", VIDEO_URL)} for v in VENUES],
