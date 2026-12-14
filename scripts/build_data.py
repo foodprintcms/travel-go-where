@@ -200,6 +200,15 @@ Source video 13: https://youtu.be/YMK3Y6eZvIs
  budget lunch ¥10,000-14,999 / dinner ¥20,000-29,999, judged over and excluded.
  Frames for video 13 live in video13-YMK3Y6eZvIs/frames/ (V13_new*/D13_new*);
  eyeballed, every venue/detail has its own frame (no sharing).
+Source video 14: https://www.instagram.com/reel/DgbisOBxGnn/ (Instagram Reel, NOT YouTube)
+  tiffanylhyx (李珝溰 Tiffany)《日本必試 GODIVA朱古力沙冰（FamilyMart期間限定）》
+  2026-12-02, 0:17. No subtitle track; Cantonese narration transcribed with
+  faster-whisper (small, language=zh), quotes from eyeballed burned-in subtitle
+  screenshots + caption text. 1 venue V116 (FamilyMart 全日本, retail), 2 details
+  D330-D331. Branch/city in the reel unconfirmed, product sold nationwide, NOT a
+  Nagoya exclusive; limited-time/quantity, end date not announced, current stock
+  unconfirmed (warnings kept in venue_note). Different chain from V025 7-11, not
+  a revisit. Frames in video14-DgbisOBxGnn/frames/ (V14_new0/D14_new0-1); eyeballed.
 Hidden column (2026-12-11): Venues and Details each carry a trailing `hidden`
   column ("是" = hidden by default, "" = shown). Venues read it via
   v.get("hidden","") so older entries default to shown; Details support an
@@ -288,6 +297,12 @@ VIDEO13_TITLE = "8間市區必吃餐廳！巨型拖羅Omakase 🍣 時令限定�
 CHANNEL13 = "to-do chris"
 VIDEO13_PUBLISHED = "2026-08-17"
 VIDEO13_DURATION = "61:35"
+
+VIDEO14_URL = "https://www.instagram.com/reel/DgbisOBxGnn/"
+VIDEO14_TITLE = "日本必試 GODIVA朱古力沙冰（FamilyMart期間限定）"
+CHANNEL14 = "@tiffanylhyx（李珝溰 Tiffany）"
+VIDEO14_PUBLISHED = "2026-12-02"
+VIDEO14_DURATION = "0:17"
 
 VENUES = [
  dict(venue_id="V001", main_category="食店", name_ja="BUCYO COFFEE", name_zh="部長咖啡", category="喫茶店・早餐",
@@ -1175,6 +1190,14 @@ VENUES = [
   google_maps_url='https://www.google.com/maps/search/?api=1&query=%E7%82%AD%E7%84%BC%E3%81%86%E3%81%AA%E5%AF%8C%E5%A3%AB%20%E6%9C%AC%E5%BA%97%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E6%98%AD%E5%92%8C%E5%8C%BA%E7%99%BD%E9%87%911-1-4',
   note='再訪地點：炭燒鰻魚富士已喺資料庫出現兩次（V006、V010），今次係本店，另立新卡。主持上網訂位11:30食，話冇預約要排好耐（門口綠色帳篷等候區）。Chris同Anson各俾8.5分，好食但未去到要山長水遠／排長龍嘅程度，有預約就啱啱好。人均判斷（用戶範圍：HK$500以內）：換算用片中價錢卡匯率約¥20.3=HK$1（例：¥1,360=$67hkd），HK$500≈¥10,150。片中四款¥4,910–8,140（$242–400hkd），最貴嗰碗都喺HK$500以內；外部Tabelog預算¥5,000–5,999。納入。',
   source='to-do chris《8間市區必吃餐廳！巨型拖羅Omakase 🍣 時令限定活毛蟹宴 🦀 特產松阪牛燒肉 🥩 必吃米芝蓮兩星西餐 🍽️ 昭和特色雞翼居酒屋 🍗 人氣極上青鰻魚飯 🍱》（2026-08-17，61:35）'),
+ dict(venue_id='V116', main_category='零售', name_ja='ファミリーマート（全日本）', name_zh='FamilyMart 便利店（全日本）', category='便利店',
+  area='全日本', address='全日本 FamilyMart 便利店（約16,500間，名古屋市內亦有；片中分店未確認，唔係名古屋限定）',
+  access='入店去冰櫃攞沙冰杯，付款後去 FAMIMA CAFE 自助咖啡機注入牛奶製作', hours='各店不同（片中未提及；多數24小時營業，外部常識，未逐店核實）', closed='各店不同',
+  phone='', price_range='GODIVA沙冰 ¥460（含稅）', chapter_start='00:00', chapter_end='00:17',
+  video_url=VIDEO14_URL,
+  google_maps_url='https://www.google.com/maps/search/?api=1&query=FamilyMart+%E5%90%8D%E5%8F%A4%E5%B1%8B',
+  note='Instagram Reel 來源（唔係 YouTube），主持 tiffanylhyx 親身喺日本一間 FamilyMart 買同試飲，片中冇講邊間分店、邊個城市，唔好當名古屋限定；產品係全日本發售（官方新聞稿：2026-09-01 起全國約16,500間，數量限定，2026-12-13 查 PR TIMES／毎日新聞）。期間／數量限定：官方冇公佈結束日期，主持 2026-12-02 出片時仲買到，但賣晒就冇，去之前要有心理準備可能已經完咗／缺貨。資料庫已有 V025 7-11便利店（generic 分店未確認），今次係 FamilyMart，唔同連鎖，唔係再訪。',
+  source='Instagram @tiffanylhyx《日本必試 GODIVA朱古力沙冰》（2026-12-02，0:17）'),
 ]
 
 # detail: venue, dish_ja, dish_zh, type, price_jpy(int or ''), price_note, verdict, ts, quote, frame_src, note
@@ -1514,6 +1537,8 @@ DETAILS = [
  ('V115', 'うなぎ丼', '鰻魚丼（最便宜）', '鰻魚飯', 4910, '片中價錢卡¥4,910／$242hkd', '最便宜嗰款已經好好食，但肉質散啲、骨多啲，香港都可能食到呢個質素', '57:55', '當然要吃最便宜的（燒錄字幕）；便宜的其實已經很好吃（58:15）', 'D13_new13', '', '是'),
  ('V115', '一本うなぎ丼', '一本鰻丼（原條）', '鰻魚飯', 5840, '片中價錢卡¥5,840／$288hkd', '原條上，炭燒味重啲、邊位脆；肉冇青鰻咁厚', '58:32', '我們還點了這款原條的（燒錄字幕）；這隻炭燒味重很多（58:49）', 'D13_new14', '', '是'),
  ('V115', 'ひつまぶし', '鰻魚茶漬飯（ひつまぶし）', '鰻魚飯', '', '片中未提及價錢；外部參考上ひつまぶし¥5,640（JR東海ツアーズ，2025-12）', '鰻魚切到一絲絲方便茶漬，湯底偏濃；主持鍾意湯泡飯感覺，但個人都係鍾意傳統食法多啲', '59:12', '茶漬飯真的是整個鰻魚 切成一絲絲（燒錄字幕）；我還是喜歡傳統的吃法（59:56）', 'D13_new15', '', '是'),
+ ('V116', 'ゴディバ監修 オペラチョコレートフラッペ', 'GODIVA監修 Opera朱古力沙冰（歌劇院蛋糕風味）', '飲品／沙冰', 460, '含稅¥460（未稅¥426）；片中燒錄字幕「連稅460日圓 這個價太犯規！」＋caption 售價460日圓，官方新聞稿核實一致（2026-12-13查）', '主持親身試飲，大讚：朱古力味濃郁又唔特別甜，有食高級朱古力甜品嘅感覺，exactly GODIVA軟雪糕嘅味道（一模一樣），仲有雪糕質感，便利店飲到呢個水準超正，¥460 呢個價太犯規', '00:15', '連稅460日圓 這個價太犯規！（燒錄字幕）；旁白：最近在日本的朋友一定要試試這杯GODIVA的朱古力沙冰', 'D14_new0', 'FamilyMart 45周年「ファミマとコラボ祭」聯乘商品，GODIVA Japan 監修，以法式 Opera Cake 為靈感三層構造：天面朱古力脆面淋醬、朱古力×杏仁冰沙（雪糕）、底層微苦 Espresso 醬（官方新聞稿＋caption 核實一致）。2026-09-01 起全日本發售，數量限定，結束日期未公佈。', '是'),
+ ('V116', 'FAMIMA CAFE フラッペの作り方（揉んでからミルク注入）', '製作方法：先捏鬆杯身，再用咖啡機注入牛奶', '體驗／貼士', '', '已包喺沙冰售價¥460入面，唔使另外俾錢', '主持親身示範：記得一定要先捏鬆杯冰，越捏越綿密，注入牛奶攪拌後沙冰質感更加綿密順滑', '00:07', '記得一定要先捏鬆杯冰！越捏越綿密（燒錄字幕）；caption：從冰櫃拿去付款後，放入咖啡機前切記要先將杯身「捏鬆」', 'D14_new1', '步驟：冰櫃攞杯→收銀付款→揭蓋捏鬆杯身冰沙→放入 FAMIMA CAFE 機揀「フラッペ」注入牛奶→攪勻飲。機身畫面亦有日文提示「必ず蓋を開けて揉んでからお入れください」（一定要開蓋捏鬆先放入），截圖親眼核實。', '是'),
 ]
 
 FRAME_MAP = {
@@ -1826,6 +1851,7 @@ VENUE_FRAME.update({"V083":"V10_new0","V084":"V10_new1","V085":"V10_new2","V086"
 VENUE_FRAME.update({"V101":"V11_new0","V102":"V11_new1","V103":"V11_new2","V104":"V11_new3","V105":"V11_new4","V106":"V11_new5","V107":"V11_new6","V108":"V11_new7","V109":"V11_new8","V110":"V11_new9"})
 VENUE_FRAME.update({"V111":"V12_new0"})
 VENUE_FRAME.update({"V112":"V13_new0","V113":"V13_new1","V114":"V13_new2","V115":"V13_new3"})
+VENUE_FRAME.update({"V116":"V14_new0"})
 # frame name -> source subdir under WORK (video 1: frames/, video 2: video2/frames2/, video 3: video3-c5BG1kABIXU/frames/)
 FRAME_DIR = {}
 for _f in ("V010_venue","V010_tamago","V010_hitsumabushi","V011_venue","V011_pudding","V011_milkpudding",
@@ -1865,6 +1891,8 @@ for _f in ("V12_new0", "D12_new0", "D12_new1", "D12_new2", "D12_new3", "D12_new4
     FRAME_DIR[_f] = "video12-Of77Y5hUjqI/frames"
 for _f in ("V13_new0", "V13_new1", "V13_new2", "V13_new3", "D13_new0", "D13_new1", "D13_new2", "D13_new3", "D13_new4", "D13_new5", "D13_new6", "D13_new7", "D13_new8", "D13_new9", "D13_new10", "D13_new11", "D13_new12", "D13_new13", "D13_new14", "D13_new15"):
     FRAME_DIR[_f] = "video13-YMK3Y6eZvIs/frames"
+for _f in ("V14_new0", "D14_new0", "D14_new1"):
+    FRAME_DIR[_f] = "video14-DgbisOBxGnn/frames"
 
 
 def maps_url(addr):
@@ -1942,7 +1970,9 @@ def main():
                        {"title": VIDEO12_TITLE, "url": VIDEO12_URL, "channel": CHANNEL12,
                         "published": VIDEO12_PUBLISHED, "duration": VIDEO12_DURATION, "video_id": "Of77Y5hUjqI"},
                        {"title": VIDEO13_TITLE, "url": VIDEO13_URL, "channel": CHANNEL13,
-                        "published": VIDEO13_PUBLISHED, "duration": VIDEO13_DURATION, "video_id": "YMK3Y6eZvIs"}],
+                        "published": VIDEO13_PUBLISHED, "duration": VIDEO13_DURATION, "video_id": "YMK3Y6eZvIs"},
+                       {"title": VIDEO14_TITLE, "url": VIDEO14_URL, "channel": CHANNEL14,
+                        "published": VIDEO14_PUBLISHED, "duration": VIDEO14_DURATION, "video_id": "DgbisOBxGnn"}],
             "venues": [{**v, "screenshot": f"media/{v['venue_id']}.jpg",
                         "google_maps_url": v.get("google_maps_url", maps_url(v["address"])), "hidden": v.get("hidden", ""),
                         "video_url": v.get("video_url", VIDEO_URL)} for v in VENUES],
