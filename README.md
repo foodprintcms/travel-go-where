@@ -1,6 +1,6 @@
 # travel-go-where
 
-名古屋旅遊資料庫：收集自多條 YouTube 旅遊片嘅食店、景點、活動、酒店同零售店資料，全部附片中截圖。
+名古屋旅遊資料庫：收集自多條 YouTube 旅遊片及 Instagram Reel嘅食店、景點、活動、酒店同零售店資料，全部附片中截圖。
 
 - **片源 1**：吉田社長 Japan TV（樂吃購！日本 Chii & Yui）—《名古屋9間美食新選擇！早餐吃紅豆、關東煮加紅味噌｜鰻魚飯三吃・味噌豬排・手羽先・台灣拉麵》2026-10-02，35:37
   https://youtu.be/TXcEgVk4Hto
@@ -28,10 +28,12 @@
   https://youtu.be/Of77Y5hUjqI
 - **片源 13**：to-do chris —《8間市區必吃餐廳！巨型拖羅Omakase 🍣 時令限定活毛蟹宴 🦀 特產松阪牛燒肉 🥩 必吃米芝蓮兩星西餐 🍽️ 昭和特色雞翼居酒屋 🍗 人氣極上青鰻魚飯 🍱》2026-08-17，61:35（按用戶範圍只提取 4 間：雞翼項目必納入，其他人均 HK$500 以內先納入；其餘 4 間人均超 HK$500 剔除）
   https://youtu.be/YMK3Y6eZvIs
+- **片源 14**：@tiffanylhyx（李珝溰 Tiffany）—《日本必試 GODIVA朱古力沙冰（FamilyMart期間限定）》2026-12-02，Instagram Reel 0:17（全日本 FamilyMart 期間限定，片中分店未確認，唔係名古屋限定）
+  https://www.instagram.com/reel/DgbisOBxGnn/
 - **網站**：https://foodprintcms.github.io/travel-go-where/ （GitHub Pages，網站直接讀 `data/travel-go-where.xlsx` 嚟顯示，讀唔到就用 `data.json` 做後備，兩者內容一致）
 - **Excel**：`data/travel-go-where.xlsx`，得 2 個 sheet：
-  - `Venues` — 115 個地點（venue_id V001–V115），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
-  - `Details` — 329 個細項（detail_id D001–D329），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
+  - `Venues` — 116 個地點（venue_id V001–V116），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
+  - `Details` — 331 個細項（detail_id D001–D331），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
 - **截圖**：`media/`，檔名即係項目編號（`V001.jpg`、`D001.jpg`…），全部係原片畫面截圖，版權屬原頻道所有，僅作資料整理參考。
 
 ## 網站用法
@@ -42,7 +44,7 @@
 - **下載 Excel**：「下載 Excel（已排除隱藏項目）」掣會即場生成一個已過濾版（Venues／Details 兩 sheet，只包未隱藏嘅地點同細項，欄位順序同原檔一樣，包埋 `hidden` 欄），repo 入面嘅原檔唔會變。無論喺正常定睇隱藏 view 下載，都係同一套非隱藏內容。
 - **連結**：每張卡入面有 Google Maps、睇原片（嗰個地點出自邊條片）、片中呢段（跳去片中嗰段時間）。
 
-## 內容一覽（現時 115 個地點）
+## 內容一覽（現時 116 個地點）
 
 | 編號 | 地點 | 細項數 |
 |---|---|---|
@@ -161,6 +163,7 @@
 | V113 | Tonkatsu Johnny 炸豬扒（名古屋站，炸豬扒） | 4 |
 | V114 | TAKANO 水果專門店 JR名古屋高島屋店（名古屋站，甜品／水果） | 4 |
 | V115 | 炭燒富士鰻魚 本店（昭和區白金，鰻魚飯，再訪） | 4 |
+| V116 | FamilyMart 便利店（全日本，零售／便利店） | 2 |
 
 ## 誠實聲明
 
@@ -187,12 +190,14 @@
 
 - 第十三條片（to-do chris）按用戶範圍提取：雞翼項目（手羽先醬油味／黑炸雞翼、甜酸醬雞錘）必納入，其他地點人均消費 HK$500 以內先納入。8 間入面納入 4 間（V112 手羽先睦本店、V113 Tonkatsu Johnny、V114 TAKANO 水果專門店、V115 炭燒富士鰻魚本店），剔除 4 間人均超 HK$500（雪月花たなかさとる、Reminiscence、活蟹市、鮨功）。換算用片中價錢卡匯率約 ¥20.3=HK$1（例：¥1,360=$67hkd），HK$500≈¥10,150，每間嘅人均判斷已寫入 venue_note。全片無手動字幕，自動字幕多次 HTTP 429 攞唔到，納入嘅四段用 faster-whisper 轉錄，引言按燒錄繁體字幕截圖親眼校正；剔除嗰四段冇轉錄，剔除判斷靠外部餐牌／Tabelog 預算。有幾點未能確認，已喺 Excel 註明：(1) 用戶講「甜酸醬雞錘」，片中主持形容嗰款紅ぼんぼん係甜辣（似韓式甜辣醬），唔係甜酸，已註明出入；(2) V112 營業時間片中簡介寫 17:00–24:00（舊時間），外部 Tabelog／HotPepper（2026-11 更新）15:00 開，金土祝前收翌 1:00 定翌 2:00 兩個來源唔一致，用 Tabelog 版並註明；(3) V113 開門時間片中字卡 11:30、簡介同外部 11:00，金華豚同鹿兒島黑豚片中冇確實價錢（金華豚只講「百幾蚊港幣」），唔估；(4) V114 電話未確認留空，士多啤梨芭菲片中冇價錢、品名未講明；(5) V115 青鰻嗰碗確實品名片中未講明，ひつまぶし片中冇價錢，外部參考價已註明來源日期。鮨功午餐套餐 ¥10,000 起（外部）貼近界線，但 Tabelog 預算午 ¥10,000–14,999／晚 ¥20,000–29,999，判斷為超 HK$500 剔除。V115 炭燒富士鰻魚本店係再訪（同 V006、V010），已另立新卡並註明。主持負評如實記錄：V112 味噌葱雞錘四款之中最唔喜歡、V113 豬柳炸豬扒最唔喜歡（比較乾），唔當推薦。16 個細項每個一張 D13 細項圖，冇共用。
 
+- 第十四條片（@tiffanylhyx）係 Instagram Reel（唔係 YouTube），17 秒，冇字幕軌；廣東話旁白用 faster-whisper 轉錄，引言嚟自燒錄字幕截圖親眼對照＋caption 原文。只提取 1 個地點（V116 FamilyMart 便利店，全日本）、2 個細項（GODIVA 監修 Opera 朱古力沙冰 ¥460 含稅、捏鬆杯身再入機嘅製作方法）。有幾點未能確認，已喺 Excel 註明：(1) 片中 FamilyMart 分店同城市未確認（主持冇講、畫面冇招牌地址），產品係全日本發售（官方新聞稿：2026-09-01 起全國約 16,500 間，數量限定，2026-12-13 查 PR TIMES／毎日新聞），唔係名古屋限定，Google Maps 連結指向名古屋 FamilyMart 搜尋；(2) 期間／數量限定，官方冇公佈結束日期，主持 2026-12-02 出片時仲買到，之後可能賣晒／落架，現時有冇貨未能確認，去之前要有心理準備；(3) 各店營業時間片中未提及、未逐店核實（多數 24 小時營業係外部常識）。同 V025 7-11 便利店係唔同連鎖，唔係再訪。2 個細項每個一張 D14 細項圖，冇共用。
+
 ## 更新流程（Branch → PR → Preview → Merge）
 
 Master data（Excel）係最重要，每次有新 YouTube 片就跟呢個流程 update，唔會直接改 `main`：
 
 1. **開 branch**：branch 名用該 YouTube 片嘅 video ID（例如 `TXcEgVk4Hto`）。同一條片第二次 update 要加後綴，例如 `TXcEgVk4Hto-2`。
-2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V115、D001–D329，下一條片由 V116、D330 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
+2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V116、D001–D331，下一條片由 V117、D332 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
 3. **開 PR 去 `main`**：開 PR 嗰陣會自動出一個預覽站，Action 會喺 PR 留言貼 link，格式係 `https://foodprintcms.github.io/travel-go-where/pr-preview/pr-<PR編號>/`，入面係嗰個 branch 嘅真版，可以撳、可以試搜尋同篩選。PR close 或者 merge 之後預覽會自動清走。
 4. **PR 前 test 清楚**：核實 Excel 同 `data.json` 數目一致、venue 同 detail 對得上、每張圖存在同有效、啲 link 啱、再上預覽站親身睇一次。
 5. **Merge 去 `main`**：merge 後 Deploy workflow 會自動將 `main` 嘅內容發佈去 `gh-pages` 分支，GitHub Pages 隨之更新，唔駛人手 update。
