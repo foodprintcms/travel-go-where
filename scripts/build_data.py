@@ -225,6 +225,14 @@ Source 15b (NON-VIDEO): alternative MUJI shops added 2026-12-14 at user
   no skincare (would mislead). V117 note gains verified-open line +
   alternative shop addresses. Venue frames in source15b-muji-alt/frames/
   (V15b_new0-2), official shop-page photos via CDN cache, eyeballed.
+Source 16 (NON-VIDEO): user Dior lipstick list 2026-12-14 + official/
+  department-store verification. V121 JR Nagoya Takashimaya 3F (first
+  choice), V122 Matsuzakaya Nagoya 1F, V123 Nagoya Sakae Mitsukoshi 1F
+  beauty counters; same 4 lipsticks duplicated per counter D364-D375
+  (999V ¥6,270, Addict 720 ¥5,940, Addict 524 Diorette ¥5,940 --
+  list said 765, corrected to 524 -- Lip Glow 012 ¥4,950), tried=否,
+  no personal details. Frames in source16-dior/frames/ (V16_new0-2,
+  D16_new0-3), eyeballed; see extract.json for provenance/caveats.
 Hidden column (2026-12-11): Venues and Details each carry a trailing `hidden`
   column ("是" = hidden by default, "" = shown). Venues read it via
   v.get("hidden","") so older entries default to shown; Details support an
@@ -1221,6 +1229,9 @@ VENUES = [
  dict(venue_id='V118', main_category='零售', name_ja='無印良品 則武新町', name_zh='無印良品 MUJI 則武新町店', category='生活雜貨／護膚品', area='則武新町', address='愛知県名古屋市西区則武新町3-1-17 イオンモール Nagoya Noritake Garden', access='地下鉄亀島駅徒歩約400m', hours='10:00–21:00', closed='未核實（去前查官網）', phone='052-756-4560', price_range='護膚品¥750–¥2,490；退稅未稅¥5,000以上', chapter_start='', chapter_end='', video_url='https://www.muji.com/jp/ja/shop/detail/046650', google_maps_url='https://www.google.com/maps/search/?api=1&query=%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81%20%E5%89%87%E6%AD%A6%E6%96%B0%E7%94%BA%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%89%87%E6%AD%A6%E6%96%B0%E7%94%BA3-1-17', note='後備店（首選V117無印良品マルエイガレリア買唔齊先嚟呢間）：同V117同一張必買清單，產品細項同價錢同V117（2026-12-14官方資料核實），呢間店各產品存貨未逐件核實，去到先知有冇貨。退稅規則同V117：同一店同一日未稅¥5,000以上先合資格；新制先俾含稅全價，出境時海關確認後先退款，可能扣手續費，記得帶護照（確實手續費同程序未核實）。來源係用戶2026-12-14要求加後備店＋官方店舖頁核實，唔係影片提取；個人購買數量唔入卡。', source='用戶2026-12-14要求加後備店＋無印良品官方店舖頁核實（非影片來源）'),
  dict(venue_id='V119', main_category='零售', name_ja='無印良品 星ヶ丘三越', name_zh='無印良品 MUJI 星ヶ丘三越店', category='生活雜貨／護膚品', area='星ヶ丘', address='愛知県名古屋市千種区星が丘元町14-14 星ヶ丘三越7F', access='地下鉄星ヶ丘駅徒歩約130m', hours='10:00–19:00', closed='未核實（去前查官網）', phone='052-781-6401', price_range='護膚品¥750–¥2,490；退稅未稅¥5,000以上', chapter_start='', chapter_end='', video_url='https://www.muji.com/jp/ja/shop/detail/061764', google_maps_url='https://www.google.com/maps/search/?api=1&query=%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81%20%E6%98%9F%E3%83%B6%E4%B8%98%E4%B8%89%E8%B6%8A%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E5%8D%83%E7%A8%AE%E5%8C%BA%E6%98%9F%E3%81%8C%E4%B8%98%E5%85%83%E7%94%BA14-14', note='後備店（首選V117無印良品マルエイガレリア買唔齊先嚟呢間）：同V117同一張必買清單，產品細項同價錢同V117（2026-12-14官方資料核實），呢間店各產品存貨未逐件核實。⚠️舊星が丘テラス店已於2022-08-15撤退，搬到星ヶ丘三越7F，唔好去錯テラス。收19:00，早過其他店，唔好夜晚先去。退稅規則同V117：同一店同一日未稅¥5,000以上先合資格；新制先俾含稅全價，出境時海關確認後先退款，可能扣手續費，記得帶護照（確實手續費同程序未核實）。來源係用戶2026-12-14要求加後備店＋官方店舖頁核實，唔係影片提取；個人購買數量唔入卡。', source='用戶2026-12-14要求加後備店＋無印良品官方店舖頁核實（非影片來源）'),
  dict(venue_id='V120', main_category='零售', name_ja='無印良品500 エスカ', name_zh='無印良品 MUJI 500 エスカ店', category='生活雜貨', area='名古屋站', address='愛知県名古屋市中村区椿町6-9 エスカ地下街', access='名古屋駅新幹線口旁邊，約92m（エスカ地下街內）', hours='10:00–20:30', closed='未核實（去前查官網）', phone='052-459-3515', price_range='¥500以下商品為主', chapter_start='', chapter_end='', video_url='https://www.muji.com/jp/ja/shop/detail/045769', google_maps_url='https://www.google.com/maps/search/?api=1&query=%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81500%20%E3%82%A8%E3%82%B9%E3%82%AB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E6%A4%BF%E7%94%BA6-9', note='⚠️¥500價位為主嘅細店，護膚必買清單唔好靠呢間，所以只列旅行分裝瓶／壓縮面膜紙同咖喱包／即食湯包兩項；產品種類同存貨未核實，有冇呢啲貨都未確認，唔好專程去買清單，順路經過名古屋站先睇下。買護膚清單去首選V117無印良品マルエイガレリア，後備V118則武新町／V119星ヶ丘三越。來源係用戶2026-12-14要求加後備店＋官方店舖頁核實，唔係影片提取；個人購買數量唔入卡。', source='用戶2026-12-14要求加後備店＋無印良品官方店舖頁核實（非影片來源）'),
+ dict(venue_id='V121', main_category='零售', name_ja='ディオール ジェイアール名古屋タカシマヤ店', name_zh='Dior 迪奧 JR名古屋高島屋店', category='化妝品／唇膏', area='名古屋站', address='愛知県名古屋市中村区名駅1-1-4 ジェイアール名古屋タカシマヤ3階 化粧品売場', access='名古屋駅直結', hours='10:00–20:00', closed='未核實（去前查官網）', phone='052-566-8372', price_range='唇膏¥4,950–¥6,270', chapter_start='', chapter_end='', video_url='https://www.jr-takashimaya.co.jp/floor/03/', google_maps_url='https://www.google.com/maps/search/?api=1&query=%E3%83%87%E3%82%A3%E3%82%AA%E3%83%BC%E3%83%AB%20%E3%82%B8%E3%82%A7%E3%82%A4%E3%82%A2%E3%83%BC%E3%83%AB%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%82%BF%E3%82%AB%E3%82%B7%E3%83%9E%E3%83%A4%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%851-1-4', note='首選專櫃：名古屋站直結，聖誕期間有Dior holiday活動。試色貼士（清單講法）：999同720要試上嘴，唔好只試上手臂；搽之前薄搽潤唇膏等1分鐘，唇邊輕印少少粉底／遮瑕中和唇色，第一層用紙巾印一印再搽第二層。呢個專櫃逐色存貨未核實，熱門色聖誕前後有機會缺貨，去到先知有冇貨。後備專櫃：V122 Dior松坂屋名古屋店（中区栄3-16-1 本館1階，10:00–20:00）、V123 Dior名古屋栄三越（中区栄3-5-1 1階化粧品売場，10:00–20:00）。來源係用戶2026-12-14文字清單＋官方／百貨店資料核實，唔係影片提取；個人資料唔入卡。', source='用戶2026-12-14文字清單＋官方／百貨店資料核實（非影片來源）'),
+ dict(venue_id='V122', main_category='零售', name_ja='ディオール ビューティー 松坂屋名古屋店', name_zh='Dior 迪奧 松坂屋名古屋店', category='化妝品／唇膏', area='栄', address='愛知県名古屋市中区栄3-16-1 松坂屋名古屋店 本館1階', access='地下鉄矢場町駅徒歩約1分', hours='10:00–20:00', closed='未核實（去前查官網）', phone='', price_range='唇膏¥4,950–¥6,270', chapter_start='', chapter_end='', video_url='https://depaco.daimaru-matsuzakaya.jp/shop/pages/store-brandlist.aspx', google_maps_url='https://www.google.com/maps/search/?api=1&query=%E3%83%87%E3%82%A3%E3%82%AA%E3%83%BC%E3%83%AB%20%E3%83%93%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC%20%E6%9D%BE%E5%9D%82%E5%B1%8B%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%BA%97%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%A0%843-16-1', note='後備專櫃（首選V121 JR名古屋高島屋買唔齊先嚟呢間）：同V121同一張唇膏清單，產品細項同價錢同V121（2026-12-14官方資料核實）。呢個專櫃逐色存貨未核實，熱門色聖誕前後有機會缺貨，去到先知有冇貨。來源係用戶2026-12-14文字清單＋官方／百貨店資料核實，唔係影片提取；個人資料唔入卡。', source='用戶2026-12-14文字清單＋官方／百貨店資料核實（非影片來源）'),
+ dict(venue_id='V123', main_category='零售', name_ja='ディオール 名古屋栄三越', name_zh='Dior 迪奧 名古屋栄三越店', category='化妝品／唇膏', area='栄', address='愛知県名古屋市中区栄3-5-1 名古屋栄三越 1階 化粧品売場', access='地下鉄栄駅徒歩約3分', hours='10:00–20:00', closed='未核實（去前查官網）', phone='052-252-1725', price_range='唇膏¥4,950–¥6,270', chapter_start='', chapter_end='', video_url='https://www.mitsukoshi.mistore.jp/nagoya/access.html', google_maps_url='https://www.google.com/maps/search/?api=1&query=%E3%83%87%E3%82%A3%E3%82%AA%E3%83%BC%E3%83%AB%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E6%A0%84%E4%B8%89%E8%B6%8A%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%A0%843-5-1', note='後備專櫃（首選V121 JR名古屋高島屋買唔齊先嚟呢間）：同V121同一張唇膏清單，產品細項同價錢同V121（2026-12-14官方資料核實）。營業時間跟三越地下2階～3階10:00–20:00（2026-12-14查）。呢個專櫃逐色存貨未核實，熱門色聖誕前後有機會缺貨，去到先知有冇貨。來源係用戶2026-12-14文字清單＋官方／百貨店資料核實，唔係影片提取；個人資料唔入卡。', source='用戶2026-12-14文字清單＋官方／百貨店資料核實（非影片來源）'),
 ]
 
 # detail: venue, dish_ja, dish_zh, type, price_jpy(int or ''), price_note, verdict, ts, quote, frame_src, note
@@ -1594,6 +1605,18 @@ DETAILS = [
  ('V119', '旅行用ボトル・圧縮フェイスマスク', '旅行分裝瓶／壓縮面膜紙', '商品', '', '未提及（清單冇指定款）', '清單推薦（未親身試）', '非影片・2026-12-14', '清單講法：旅行分裝瓶／壓縮面膜紙；話香港成日斷貨（未核實）', 'D15_new9', '相片係官方店員文章嘅面膜紙示例，分裝瓶冇入鏡；清單冇指定款，去到自己揀。（後備店：呢間店存貨未核實。）', '否'),
  ('V120', '旅行用ボトル・圧縮フェイスマスク', '旅行分裝瓶／壓縮面膜紙', '商品', '', '未提及（清單冇指定款）', '清單推薦（未親身試）', '非影片・2026-12-14', '清單講法：旅行分裝瓶／壓縮面膜紙；話香港成日斷貨（未核實）', 'D15_new9', '相片係官方店員文章嘅面膜紙示例，分裝瓶冇入鏡；清單冇指定款，去到自己揀。（細店：有冇呢啲貨未核實，唔好專程去買清單。）', '否'),
  ('V120', 'レトルトカレー・スープ', '無印咖喱包／即食湯包', '商品', '', '未提及（清單冇指定口味／數量）', '清單推薦（未親身試）：買幾包試下／做手信', '非影片・2026-12-14', '清單講法：無印咖喱包／即食湯包，買幾包試下或者送人', 'D15_new8', '相片係官方店員文章嘅湯咖喱（スープカレー）示例，清單冇指定口味，唔代表要買呢款。（細店：有冇呢啲貨未核實，唔好專程去買清單。）', '否'),
+ ('V121', 'ルージュ ディオール 999V ベルベット', 'Rouge Dior 999 Velvet 正紅唇膏', '商品', 6270, '含稅¥6,270（2026-12-14查）', '清單推薦（未親身試）：首選，顯色度高嘅正紅，聖誕約會／食飯都啱', '非影片・2026-12-14', '清單講法：首選 Rouge Dior 999 Velvet，正紅色，顯色度最高', 'D16_new0', 'ベルベット係啞緻（matte）版，另有サテン光澤版，認住999V。試色要試上嘴，唔好只試手臂。（首選專櫃：逐色存貨未核實。）', '否'),
+ ('V121', 'ディオール アディクト リップスティック 720 アイコン', 'Dior Addict 720 Icône 深玫瑰紅唇膏', '商品', 5940, '含稅¥5,940；refill ¥4,730（2026-12-14查）', '清單推薦（未親身試）：日常用，深玫瑰紅，唔會太誇張', '非影片・2026-12-14', '清單講法：日常用 Dior Addict 720 Icône，深玫瑰紅', 'D16_new1', 'Addict系列係光澤（shine）質地，同999V啞緻版唔同。試色要試上嘴，唔好只試手臂。（首選專櫃：逐色存貨未核實。）', '否'),
+ ('V121', 'ディオール アディクト リップスティック 524 ディオレット', 'Dior Addict 524 Diorette 磚紅豆沙唇膏', '商品', 5940, '含稅¥5,940；refill ¥4,730（2026-12-14查）', '清單推薦（未親身試）：日常用，磚紅豆沙色', '非影片・2026-12-14', '清單原寫765 Diorette；核實後Addict系列Diorette係524（2026-12-14查）', 'D16_new2', '⚠️色號修正：Diorette喺Addict系列係524，唔係清單寫嘅765，去到講765會搵唔到，認住524 ディオレット。（首選專櫃：逐色存貨未核實。）', '否'),
+ ('V121', 'ディオール アディクト リップ グロウ 012 ローズウッド', 'Dior Lip Glow 012 Rosewood 潤唇膏', '商品', 4950, '含稅¥4,950（官方商品頁核實，2026-12-14查）', '清單推薦（未親身試）：潤唇打底，玫瑰木色', '非影片・2026-12-14', '清單講法：潤唇打底買012 Rosewood，唔好買001', 'D16_new3', '係有色潤唇膏（tint balm），唔係Lip Glow Oil唇油，唔好拎錯。搽唇膏前薄搽一層等1分鐘打底。（首選專櫃：逐色存貨未核實。）', '否'),
+ ('V122', 'ルージュ ディオール 999V ベルベット', 'Rouge Dior 999 Velvet 正紅唇膏', '商品', 6270, '含稅¥6,270（2026-12-14查）', '清單推薦（未親身試）：首選，顯色度高嘅正紅，聖誕約會／食飯都啱', '非影片・2026-12-14', '清單講法：首選 Rouge Dior 999 Velvet，正紅色，顯色度最高', 'D16_new0', 'ベルベット係啞緻（matte）版，另有サテン光澤版，認住999V。試色要試上嘴，唔好只試手臂。（後備專櫃：逐色存貨未核實。）', '否'),
+ ('V122', 'ディオール アディクト リップスティック 720 アイコン', 'Dior Addict 720 Icône 深玫瑰紅唇膏', '商品', 5940, '含稅¥5,940；refill ¥4,730（2026-12-14查）', '清單推薦（未親身試）：日常用，深玫瑰紅，唔會太誇張', '非影片・2026-12-14', '清單講法：日常用 Dior Addict 720 Icône，深玫瑰紅', 'D16_new1', 'Addict系列係光澤（shine）質地，同999V啞緻版唔同。試色要試上嘴，唔好只試手臂。（後備專櫃：逐色存貨未核實。）', '否'),
+ ('V122', 'ディオール アディクト リップスティック 524 ディオレット', 'Dior Addict 524 Diorette 磚紅豆沙唇膏', '商品', 5940, '含稅¥5,940；refill ¥4,730（2026-12-14查）', '清單推薦（未親身試）：日常用，磚紅豆沙色', '非影片・2026-12-14', '清單原寫765 Diorette；核實後Addict系列Diorette係524（2026-12-14查）', 'D16_new2', '⚠️色號修正：Diorette喺Addict系列係524，唔係清單寫嘅765，去到講765會搵唔到，認住524 ディオレット。（後備專櫃：逐色存貨未核實。）', '否'),
+ ('V122', 'ディオール アディクト リップ グロウ 012 ローズウッド', 'Dior Lip Glow 012 Rosewood 潤唇膏', '商品', 4950, '含稅¥4,950（官方商品頁核實，2026-12-14查）', '清單推薦（未親身試）：潤唇打底，玫瑰木色', '非影片・2026-12-14', '清單講法：潤唇打底買012 Rosewood，唔好買001', 'D16_new3', '係有色潤唇膏（tint balm），唔係Lip Glow Oil唇油，唔好拎錯。搽唇膏前薄搽一層等1分鐘打底。（後備專櫃：逐色存貨未核實。）', '否'),
+ ('V123', 'ルージュ ディオール 999V ベルベット', 'Rouge Dior 999 Velvet 正紅唇膏', '商品', 6270, '含稅¥6,270（2026-12-14查）', '清單推薦（未親身試）：首選，顯色度高嘅正紅，聖誕約會／食飯都啱', '非影片・2026-12-14', '清單講法：首選 Rouge Dior 999 Velvet，正紅色，顯色度最高', 'D16_new0', 'ベルベット係啞緻（matte）版，另有サテン光澤版，認住999V。試色要試上嘴，唔好只試手臂。（後備專櫃：逐色存貨未核實。）', '否'),
+ ('V123', 'ディオール アディクト リップスティック 720 アイコン', 'Dior Addict 720 Icône 深玫瑰紅唇膏', '商品', 5940, '含稅¥5,940；refill ¥4,730（2026-12-14查）', '清單推薦（未親身試）：日常用，深玫瑰紅，唔會太誇張', '非影片・2026-12-14', '清單講法：日常用 Dior Addict 720 Icône，深玫瑰紅', 'D16_new1', 'Addict系列係光澤（shine）質地，同999V啞緻版唔同。試色要試上嘴，唔好只試手臂。（後備專櫃：逐色存貨未核實。）', '否'),
+ ('V123', 'ディオール アディクト リップスティック 524 ディオレット', 'Dior Addict 524 Diorette 磚紅豆沙唇膏', '商品', 5940, '含稅¥5,940；refill ¥4,730（2026-12-14查）', '清單推薦（未親身試）：日常用，磚紅豆沙色', '非影片・2026-12-14', '清單原寫765 Diorette；核實後Addict系列Diorette係524（2026-12-14查）', 'D16_new2', '⚠️色號修正：Diorette喺Addict系列係524，唔係清單寫嘅765，去到講765會搵唔到，認住524 ディオレット。（後備專櫃：逐色存貨未核實。）', '否'),
+ ('V123', 'ディオール アディクト リップ グロウ 012 ローズウッド', 'Dior Lip Glow 012 Rosewood 潤唇膏', '商品', 4950, '含稅¥4,950（官方商品頁核實，2026-12-14查）', '清單推薦（未親身試）：潤唇打底，玫瑰木色', '非影片・2026-12-14', '清單講法：潤唇打底買012 Rosewood，唔好買001', 'D16_new3', '係有色潤唇膏（tint balm），唔係Lip Glow Oil唇油，唔好拎錯。搽唇膏前薄搽一層等1分鐘打底。（後備專櫃：逐色存貨未核實。）', '否'),
 ]
 
 FRAME_MAP = {
@@ -1909,6 +1932,7 @@ VENUE_FRAME.update({"V112":"V13_new0","V113":"V13_new1","V114":"V13_new2","V115"
 VENUE_FRAME.update({"V116":"V14_new0"})
 VENUE_FRAME.update({"V117":"V15_new0"})
 VENUE_FRAME.update({"V118":"V15b_new0","V119":"V15b_new1","V120":"V15b_new2"})
+VENUE_FRAME.update({"V121":"V16_new0","V122":"V16_new1","V123":"V16_new2"})
 # frame name -> source subdir under WORK (video 1: frames/, video 2: video2/frames2/, video 3: video3-c5BG1kABIXU/frames/)
 FRAME_DIR = {}
 for _f in ("V010_venue","V010_tamago","V010_hitsumabushi","V011_venue","V011_pudding","V011_milkpudding",
@@ -1954,6 +1978,8 @@ for _f in ("V15_new0", "D15_new0", "D15_new1", "D15_new2", "D15_new3", "D15_new4
     FRAME_DIR[_f] = "source15-muji-maruei/frames"
 for _f in ("V15b_new0", "V15b_new1", "V15b_new2"):
     FRAME_DIR[_f] = "source15b-muji-alt/frames"
+for _f in ("V16_new0", "V16_new1", "V16_new2", "D16_new0", "D16_new1", "D16_new2", "D16_new3"):
+    FRAME_DIR[_f] = "source16-dior/frames"
 
 
 def maps_url(addr):
