@@ -209,6 +209,14 @@ Source video 14: https://www.instagram.com/reel/DgbisOBxGnn/ (Instagram Reel, NO
   Nagoya exclusive; limited-time/quantity, end date not announced, current stock
   unconfirmed (warnings kept in venue_note). Different chain from V025 7-11, not
   a revisit. Frames in video14-DgbisOBxGnn/frames/ (V14_new0/D14_new0-1); eyeballed.
+Source 15 (NON-VIDEO): user text MUJI shopping list 2026-12-14 + official
+  MUJI website/Instagram/Threads verification. Original list named Nagoya
+  Parco store, closed 2026-05-24; user chose Maruei Galleria replacement.
+  1 venue V117 (retail), 10 details D332-D341, tried_by_host=否, no personal
+  quantities/age/skin type. video_url = official shop page, chapter blank
+  (not a video; videos list stays 14). Frames in source15-muji-maruei/frames/
+  (V15_new0/D15_new0-9), official product/store photos, eyeballed; muji.com
+  direct downloads 403 so most are CDN-cache copies (see extract.json).
 Hidden column (2026-12-11): Venues and Details each carry a trailing `hidden`
   column ("是" = hidden by default, "" = shown). Venues read it via
   v.get("hidden","") so older entries default to shown; Details support an
@@ -303,6 +311,9 @@ VIDEO14_TITLE = "日本必試 GODIVA朱古力沙冰（FamilyMart期間限定）"
 CHANNEL14 = "@tiffanylhyx（李珝溰 Tiffany）"
 VIDEO14_PUBLISHED = "2026-12-02"
 VIDEO14_DURATION = "0:17"
+
+# Source 15: non-video (user list + official MUJI verification)
+SOURCE15_SHOP_URL = "https://www.muji.com/jp/ja/shop/detail/046710"
 
 VENUES = [
  dict(venue_id="V001", main_category="食店", name_ja="BUCYO COFFEE", name_zh="部長咖啡", category="喫茶店・早餐",
@@ -1198,6 +1209,7 @@ VENUES = [
   google_maps_url='https://www.google.com/maps/search/?api=1&query=FamilyMart+%E5%90%8D%E5%8F%A4%E5%B1%8B',
   note='Instagram Reel 來源（唔係 YouTube），主持 tiffanylhyx 親身喺日本一間 FamilyMart 買同試飲，片中冇講邊間分店、邊個城市，唔好當名古屋限定；產品係全日本發售（官方新聞稿：2026-09-01 起全國約16,500間，數量限定，2026-12-13 查 PR TIMES／毎日新聞）。期間／數量限定：官方冇公佈結束日期，主持 2026-12-02 出片時仲買到，但賣晒就冇，去之前要有心理準備可能已經完咗／缺貨。資料庫已有 V025 7-11便利店（generic 分店未確認），今次係 FamilyMart，唔同連鎖，唔係再訪。',
   source='Instagram @tiffanylhyx《日本必試 GODIVA朱古力沙冰》（2026-12-02，0:17）'),
+ dict(venue_id='V117', main_category='零售', name_ja='無印良品 マルエイガレリア', name_zh='無印良品 Maruei Galleria店', category='生活雜貨／護膚品', area='栄', address='愛知県名古屋市中区栄3-3-1 Maruei Galleria 2F', access='地下鉄栄駅徒歩約1分（S8出口附近）', hours='10:00–21:00', closed='未核實（去前查官網）', phone='052-211-8756', price_range='護膚品¥750–¥2,490；退稅未稅¥5,000以上', chapter_start='', chapter_end='', video_url=SOURCE15_SHOP_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81%20%E3%83%9E%E3%83%AB%E3%82%A8%E3%82%A4%E3%82%AC%E3%83%AC%E3%83%AA%E3%82%A2%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%A0%84', note='⚠️原清單寫嘅無印良品名古屋パルコ店（名古屋パルコ西館B1F）已於2026-05-24閉店，唔好去西館B1F搵MUJI；呢間マルエイガレリア店係栄附近嘅替代店，據2026-12-14查到嘅資料係名古屋市內最大面積嘅無印良品。店內各產品存貨未逐件核實，去到先知有冇貨。退稅：同一店同一日未稅¥5,000以上先合資格；新制先俾含稅全價，出境時海關確認後先退款，可能扣手續費，記得帶護照（確實手續費同程序未核實）。來源係用戶2026-12-14文字必買清單＋官方網站／官方social media核實，唔係影片提取；個人購買數量唔入卡。', source='用戶2026-12-14文字清單＋無印良品官方網站／官方Instagram・Threads核實（非影片來源）'),
 ]
 
 # detail: venue, dish_ja, dish_zh, type, price_jpy(int or ''), price_note, verdict, ts, quote, frame_src, note
@@ -1539,6 +1551,16 @@ DETAILS = [
  ('V115', 'ひつまぶし', '鰻魚茶漬飯（ひつまぶし）', '鰻魚飯', '', '片中未提及價錢；外部參考上ひつまぶし¥5,640（JR東海ツアーズ，2025-12）', '鰻魚切到一絲絲方便茶漬，湯底偏濃；主持鍾意湯泡飯感覺，但個人都係鍾意傳統食法多啲', '59:12', '茶漬飯真的是整個鰻魚 切成一絲絲（燒錄字幕）；我還是喜歡傳統的吃法（59:56）', 'D13_new15', '', '是'),
  ('V116', 'ゴディバ監修 オペラチョコレートフラッペ', 'GODIVA監修 Opera朱古力沙冰（歌劇院蛋糕風味）', '飲品／沙冰', 460, '含稅¥460（未稅¥426）；片中燒錄字幕「連稅460日圓 這個價太犯規！」＋caption 售價460日圓，官方新聞稿核實一致（2026-12-13查）', '主持親身試飲，大讚：朱古力味濃郁又唔特別甜，有食高級朱古力甜品嘅感覺，exactly GODIVA軟雪糕嘅味道（一模一樣），仲有雪糕質感，便利店飲到呢個水準超正，¥460 呢個價太犯規', '00:15', '連稅460日圓 這個價太犯規！（燒錄字幕）；旁白：最近在日本的朋友一定要試試這杯GODIVA的朱古力沙冰', 'D14_new0', 'FamilyMart 45周年「ファミマとコラボ祭」聯乘商品，GODIVA Japan 監修，以法式 Opera Cake 為靈感三層構造：天面朱古力脆面淋醬、朱古力×杏仁冰沙（雪糕）、底層微苦 Espresso 醬（官方新聞稿＋caption 核實一致）。2026-09-01 起全日本發售，數量限定，結束日期未公佈。', '是'),
  ('V116', 'FAMIMA CAFE フラッペの作り方（揉んでからミルク注入）', '製作方法：先捏鬆杯身，再用咖啡機注入牛奶', '體驗／貼士', '', '已包喺沙冰售價¥460入面，唔使另外俾錢', '主持親身示範：記得一定要先捏鬆杯冰，越捏越綿密，注入牛奶攪拌後沙冰質感更加綿密順滑', '00:07', '記得一定要先捏鬆杯冰！越捏越綿密（燒錄字幕）；caption：從冰櫃拿去付款後，放入咖啡機前切記要先將杯身「捏鬆」', 'D14_new1', '步驟：冰櫃攞杯→收銀付款→揭蓋捏鬆杯身冰沙→放入 FAMIMA CAFE 機揀「フラッペ」注入牛奶→攪勻飲。機身畫面亦有日文提示「必ず蓋を開けて揉んでからお入れください」（一定要開蓋捏鬆先放入），截圖親眼核實。', '是'),
+ ('V117', '薬用リンクルスムースアイクリーム', '藥用撫紋眼霜 20g', '商品', 2490, '含稅¥2,490（官方Instagram 2026-11-27帖文核實，2026-12-14查）', '清單推薦（未親身試）：菸鹼醯胺，撫紋＋淡斑預防', '非影片・2026-12-14', '官方IG帖文（2026-11-27）：薬用リンクルスムースアイクリーム 20g 消費税込2,490円', 'D15_new0', '清單原名「薬用リンクルケア アイクリーム」係舊／錯名，現行名係薬用リンクルスムースアイクリーム。清單話香港冇得賣，未核實。', '否'),
+ ('V117', 'ローズヒップオイル', '玫瑰果油 50ml', '商品', '', '未提及（現行官方商品頁未搵到，售價同是否仍在售未核實，唔估價）', '清單推薦（未親身試）：夜晚用', '非影片・2026-12-14', '清單講法：夜晚 retinol 後搽面頰＋頸（未親身試，效果未核實）', 'D15_new1', '舊資料曾見約¥1,490–¥1,500，但唔夠新，唔當現行價。去到店內先確認仲有冇得賣同價錢。', '否'),
+ ('V117', 'エイジングケア化粧水', 'Aging Care 抗老化妝水 300mL', '商品', 2290, '¥2,290（官方商品頁核實，2026-12-14查）', '清單推薦（未親身試）：冬天夜晚用，話夠潤', '非影片・2026-12-14', '官方商品頁：エイジングケア化粧水 300mL ¥2,290', 'D15_new2', '清單原名「エイジングケアプレミアム化粧液」，現行名已變做エイジングケア化粧水，認住新名。', '否'),
+ ('V117', '発酵導入美容液', '發酵導入美容液 50mL', '商品', 1990, '¥1,990／50mL（官方Threads 2026-12-13帖文核實，2026-12-14查）', '清單推薦（未親身試）：化妝水前用，話幫吸收', '非影片・2026-12-14', '官方Threads帖文（2026-12-13）：発酵導入美容液 50mL ¥1,990；官方產品說明：米糠發酵液65%以上', 'D15_new3', '另有100mL裝¥3,490。化妝水之前用。官方帖文提過網店訂購暫停、各店存貨不同，呢間店存貨未核實。', '否'),
+ ('V117', '高濃度美容液 セラミド配合', '高濃度美容液－神經醯胺 30mL', '商品', 2490, '¥2,490（官方商品頁核實，2026-12-14查；清單寫¥1,490係錯）', '清單推薦（未親身試）：冬天保濕', '非影片・2026-12-14', '官方商品頁：高濃度美容液 セラミド配合 30mL ¥2,490（セラミド2%配合）', 'D15_new4', '認住「セラミド配合」，唔好同菸鹼醯胺款撈亂。', '否'),
+ ('V117', '高濃度美容液 ナイアシンアミド配合', '高濃度美容液－菸鹼醯胺 30mL', '商品', 2490, '¥2,490（官方商品頁核實，2026-12-14查；清單寫¥1,490係錯）', '清單推薦（未親身試）：提亮／淡斑方向（清單講法，效果未核實）', '非影片・2026-12-14', '官方商品頁：高濃度美容液 ナイアシンアミド配合 30mL ¥2,490', 'D15_new5', '認住「ナイアシンアミド配合」，唔好同神經醯胺款撈亂。', '否'),
+ ('V117', '3種の植物オイル ハンドクリーム', '3種植物油護手霜 50g', '商品', 750, '¥750（官方核實，2026-12-14查；清單寫¥1,490係錯，¥1,490係另一款Aging Care護手霜）', '清單推薦（未親身試）：話唔笠，冬天必備', '非影片・2026-12-14', '官方資料：3種の植物オイル ハンドクリーム 50g ¥750', 'D15_new6', '平過清單寫嘅價，唔好拎錯¥1,490嗰款Aging Care護手霜。', '否'),
+ ('V117', 'エイジングケアリップエッセンス', 'Aging Care 唇部精華 10g', '商品', '', '未核實（清單寫¥1,290；官方網店曾顯示減價¥990且缺貨，店內價同存貨未核實，唔估價）', '清單推薦（未親身試）', '非影片・2026-12-14', '清單講法：10g／¥1,290，對應エイジングケアリップエッセンス', 'D15_new7', '普通リップエッセンス10.5g ¥890係另一款，唔好撈亂；呢款係深紫色管身「エイジングケア」版。', '否'),
+ ('V117', 'レトルトカレー・スープ', '無印咖喱包／即食湯包', '商品', '', '未提及（清單冇指定口味／數量）', '清單推薦（未親身試）：買幾包試下／做手信', '非影片・2026-12-14', '清單講法：無印咖喱包／即食湯包，買幾包試下或者送人', 'D15_new8', '相片係官方店員文章嘅湯咖喱（スープカレー）示例，清單冇指定口味，唔代表要買呢款。', '否'),
+ ('V117', '旅行用ボトル・圧縮フェイスマスク', '旅行分裝瓶／壓縮面膜紙', '商品', '', '未提及（清單冇指定款）', '清單推薦（未親身試）', '非影片・2026-12-14', '清單講法：旅行分裝瓶／壓縮面膜紙；話香港成日斷貨（未核實）', 'D15_new9', '相片係官方店員文章嘅面膜紙示例，分裝瓶冇入鏡；清單冇指定款，去到自己揀。', '否'),
 ]
 
 FRAME_MAP = {
@@ -1852,6 +1874,7 @@ VENUE_FRAME.update({"V101":"V11_new0","V102":"V11_new1","V103":"V11_new2","V104"
 VENUE_FRAME.update({"V111":"V12_new0"})
 VENUE_FRAME.update({"V112":"V13_new0","V113":"V13_new1","V114":"V13_new2","V115":"V13_new3"})
 VENUE_FRAME.update({"V116":"V14_new0"})
+VENUE_FRAME.update({"V117":"V15_new0"})
 # frame name -> source subdir under WORK (video 1: frames/, video 2: video2/frames2/, video 3: video3-c5BG1kABIXU/frames/)
 FRAME_DIR = {}
 for _f in ("V010_venue","V010_tamago","V010_hitsumabushi","V011_venue","V011_pudding","V011_milkpudding",
@@ -1893,6 +1916,8 @@ for _f in ("V13_new0", "V13_new1", "V13_new2", "V13_new3", "D13_new0", "D13_new1
     FRAME_DIR[_f] = "video13-YMK3Y6eZvIs/frames"
 for _f in ("V14_new0", "D14_new0", "D14_new1"):
     FRAME_DIR[_f] = "video14-DgbisOBxGnn/frames"
+for _f in ("V15_new0", "D15_new0", "D15_new1", "D15_new2", "D15_new3", "D15_new4", "D15_new5", "D15_new6", "D15_new7", "D15_new8", "D15_new9"):
+    FRAME_DIR[_f] = "source15-muji-maruei/frames"
 
 
 def maps_url(addr):
