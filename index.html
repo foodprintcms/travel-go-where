@@ -59,7 +59,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 18px 40px;color:var(--muted);fon
 <header>
 <h1>Travel Go Where — 名古屋旅遊資料庫<small>收集自多條 YouTube 旅遊片嘅食店、景點、活動、酒店同零售店資料，全部附片中截圖。</small></h1>
 <p class="sources" id="sources"></p>
-<p class="meta"><span id="vcount">—</span> 個地點 · <span id="count">—</span> 個細項 · 全部截圖來自原片，檔名即係項目編號（media/V001.jpg、media/D001.jpg…）。價錢凡片中無提及，一律標明「未提及」或註明外部參考來源，唔會估。</p>
+<p class="meta"><span id="vcount">—</span> 個地點 · <span id="count">—</span> 個細項 · 圖片來自原片截圖或官方來源，檔名即係項目編號（media/V001.jpg、media/D001.jpg…）。價錢凡片中無提及，一律標明「未提及」或註明外部參考來源，唔會估。</p>
 </header>
 <div class="toolbar">
 <input id="q" type="search" placeholder="搜尋地點／細項…">
@@ -111,7 +111,8 @@ function price(d){return d.price_jpy===""||d.price_jpy==null?"價錢未提及":"
 function detailsOf(v){return state.details.filter(d=>d.venue_id===v.venue_id);}
 function imgOf(v){return v.screenshot_file||v.screenshot||"";}
 function imgOfDetail(d){return d.screenshot_file||d.screenshot||"";}
-function chapterOf(v){return v.video_chapter||(v.chapter_start?v.chapter_start+"–"+(v.chapter_end||""):"");}
+function chapterOf(v){const c=v.video_chapter||(v.chapter_start?v.chapter_start+"–"+(v.chapter_end||""):"");return /^[–-]$/.test(String(c).trim())?"":c;}
+function isVideoUrl(u){return /youtube\.com|youtu\.be|instagram\.com\/reel\//.test(String(u||""));}
 function mainCat(v){return v.main_category||"其他";}
 function areaTokens(v){return [...new Set(String(v.area||"").split(/[／、,\/]/).map(s=>s.replace(/[（(][^）)]*[）)]/g,"").trim()).filter(Boolean))];}
 function venueMatches(v){
@@ -185,7 +186,7 @@ async function load(){
     const wb=XLSX.read(buf,{type:"array"});
     state.venues=XLSX.utils.sheet_to_json(wb.Sheets["Venues"]);
     state.details=XLSX.utils.sheet_to_json(wb.Sheets["Details"]);
-    state.videos=[...new Set(state.venues.map(v=>v.video_url).filter(Boolean))].map(url=>({url}));
+    state.videos=[...new Set(state.venues.map(v=>v.video_url).filter(isVideoUrl))].map(url=>({url}));
     state.statusBase="已直接讀取 Excel（data/travel-go-where.xlsx）："+state.venues.length+" 個地點、"+state.details.length+" 個細項。";
   }catch(e){
     try{
@@ -222,23 +223,23 @@ function render(){
       ${v.phone?`<p class="kv"><b>電話：</b>${esc(v.phone)}</p>`:""}
       <p class="kv"><b>預算：</b>${esc(v.price_range)}</p>
       <p class="note">${esc(v.venue_note||v.note||"")}</p>
-      <div class="links"><a href="${esc(v.google_maps_url)}" target="_blank" rel="noopener">Google Maps ↗</a><a href="${esc(v.video_url)}" target="_blank" rel="noopener">睇原片 ↗</a><a href="${esc(v.video_url)}?t=${tsToSec(chapterOf(v).split("–")[0])}" target="_blank" rel="noopener">片中呢段 ↗</a></div>
+      <div class="links"><a href="${esc(v.google_maps_url)}" target="_blank" rel="noopener">Google Maps ↗</a>${isVideoUrl(v.video_url)?`<a href="${esc(v.video_url)}" target="_blank" rel="noopener">睇原片 ↗</a><a href="${esc(v.video_url)}?t=${tsToSec(chapterOf(v).split("–")[0])}" target="_blank" rel="noopener">片中呢段 ↗</a>`:`<a href="${esc(v.video_url)}" target="_blank" rel="noopener">官方來源 ↗</a>`}</div>
       <div class="dishes">${ds.map(d=>`<article class="dish">
         <img src="${esc(imgOfDetail(d))}" alt="${esc(d.item_zh)}" loading="lazy">
         <div class="dish-body"><h3>${esc(d.item_zh)}<span class="verdict ${/不會|不推薦/.test(d.host_verdict)?"warn":""}">${esc(d.host_verdict)}</span></h3>
         <div>${esc(d.item_ja)} · ${esc(d.item_type)}</div>
         <div class="price">${price(d)}</div>
         <div class="note">${esc(d.price_note||"")}</div>
-        <p class="quote">「${esc(d.evidence_quote)}」— 片中 ${esc(d.evidence_timestamp)}</p>
+        <p class="quote">「${esc(d.evidence_quote)}」— ${/^非影片/.test(String(d.evidence_timestamp||""))?esc(d.evidence_timestamp):"片中 "+esc(d.evidence_timestamp)}</p>
         <p class="note">${esc(d.note||"")}</p>
-        <div class="note" style="color:#888">${esc(d.detail_id)} · 截圖 media/${esc(d.detail_id)}.jpg</div>
+        <div class="note" style="color:#888">${esc(d.detail_id)} · 圖片 media/${esc(d.detail_id)}.jpg</div>
         ${detailHidden(d)?`<button type="button" class="mini-btn" data-unhide-detail="${esc(d.detail_id)}">解除隱藏</button>`:`<button type="button" class="mini-btn" data-hide-detail="${esc(d.detail_id)}">隱藏</button>`}
         </div></article>`).join("")||"<p style='padding:0;color:#888'>無符合篩選的細項。</p>"}
       </div></div>`:"";
     return `<section class="venue"><div class="venue-head">
       <img src="${esc(imgOf(v))}" alt="${esc(v.name_zh)}" loading="lazy">
       <div class="venue-body"><h2>${esc(v.name_zh)} <span>${esc(v.name_ja)}</span></h2>
-      <div><span class="tag main">${esc(mainCat(v))}</span><span class="tag">${esc(v.category)}</span><span class="tag">${esc(v.area)}</span><span class="tag">片中 ${esc(chapterOf(v))}</span></div>
+      <div><span class="tag main">${esc(mainCat(v))}</span><span class="tag">${esc(v.category)}</span><span class="tag">${esc(v.area)}</span>${chapterOf(v)?`<span class="tag">片中 ${esc(chapterOf(v))}</span>`:`<span class="tag">非影片來源</span>`}</div>
       <p class="kv">${dsCount} 個細項</p>
       <button type="button" class="toggle" data-toggle="${esc(v.venue_id)}" aria-expanded="${open}">${open?"收起 ▴":"展開 ▾"}</button>${venueHidden(v)?`<button type="button" class="mini-btn" data-unhide-venue="${esc(v.venue_id)}">解除隱藏</button>`:`<button type="button" class="mini-btn" data-hide-venue="${esc(v.venue_id)}">隱藏</button>`}
       </div></div>${detailHTML}</section>`;
