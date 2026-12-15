@@ -266,6 +266,18 @@ Source video 16: https://youtu.be/52TqBJdVEAg Double Xu
   over HK$500/person. Frames V18_new*/D18_new* in
   video16-52TqBJdVEAg/frames/ (V16/D16 taken by source16 Dior);
   D450 reuses venue frame V18_new3; eyeballed by extractor.
+Source video 17: https://youtu.be/nQWyUkJpKdw Ivan Siu
+  Nagoya 55 must-go spots list (EP6), 2024-10-26, 10:53. List-style
+  mentions only: NO revisit cards for places already in database;
+  only 9 venues without existing cards added (V167-V175, incl. subway
+  pass card), 22 details D467-D488. Excluded list summarised in
+  README honesty notes (closed Boston Museum, long-closed Nagoya
+  City Museum, Legoland, Takayama/Shirakawa-go, ad segment, etc.).
+  Warnings kept: Tokugawa Museum closed 2026-12-14 to 2027-01-04;
+  Yanagibashi Market closed Sundays; Bakuroichidai dinner courses
+  over HK$500 threshold (lunch within); branch inferred, noted.
+  Frames V19_new0-8 + D19_extra_* in video17-nQWyUkJpKdw/frames/;
+  detail images partly reuse venue frames byte-identical by design.
 Hidden column (2026-12-11): Venues and Details each carry a trailing `hidden`
   column ("是" = hidden by default, "" = shown). Venues read it via
   v.get("hidden","") so older entries default to shown; Details support an
@@ -372,6 +384,12 @@ VIDEO16_TITLE = '【日本名古屋自由行Day4】犬山城好玩嗎？32種串
 CHANNEL16 = "雙人徐 Double Xu"
 VIDEO16_PUBLISHED = "2024-01-25"
 VIDEO16_DURATION = "15:15"
+
+VIDEO17_URL = "https://youtu.be/nQWyUkJpKdw"
+VIDEO17_TITLE = '名古屋極限懶人包🤩｜玩轉55個必去景點 🚇｜超簡單自由行攻略 📍｜玩盡人氣打卡點✨｜【名古屋自由行 EP6】'
+CHANNEL17 = "Ivan Siu 蕭文諾"
+VIDEO17_PUBLISHED = "2024-10-26"
+VIDEO17_DURATION = "10:53"
 
 # Source 15: non-video (user list + official MUJI verification)
 SOURCE15_SHOP_URL = "https://www.muji.com/jp/ja/shop/detail/046710"
@@ -1320,6 +1338,15 @@ VENUES = [
  dict(venue_id='V164', main_category='食店', name_ja='伊勢屋砂おろし', name_zh='伊勢屋砂卸', category='串物／蒟蒻', area='犬山', address='愛知縣犬山市犬山東古券58', access='犬山城下町內', hours='10:00–17:00', closed='未確認', phone='0568-61-5502', price_range='未提及價錢，人均HK$500內', chapter_start='10:16', chapter_end='11:06', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/YX4Goq2vEikeMibb8', note='老爺爺熱情招待。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
  dict(venue_id='V165', main_category='食店', name_ja='ひつまぶし花岡', name_zh='鰻魚飯花岡', category='鰻魚飯', area='榮', address='愛知縣名古屋市中區榮3-8-115 サンリツノースビル2F', access='榮站步行約5分鐘；MARUZEN旁巷入到中段左邊上2樓（片中指路）', hours='11:00–16:00（L.O.15:00）、18:00–22:00（L.O.21:00）', closed='無休', phone='052-252-2733', price_range='人均¥3,000–5,000（約HK$150–250，HK$500內）；現金付款（食評提及）', chapter_start='11:06', chapter_end='13:34', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/miNXWz1kYGs9UeSAA', note='開店前已多人排，主持等咗1小時；有食評等2.5小時。建議提早登記。菜單有中文。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
  dict(venue_id='V166', main_category='景點', name_ja='ミッドランドスクエア スカイプロムナード', name_zh='Sky Promenade空中展望台', category='展望台／夜景', area='名古屋站', address='愛知縣名古屋市中村區名駅4-7-1 ミッドランドスクエア オフィス棟44–46F（42F入場）', access='名古屋站旁，Midland Square Office Tower電梯上42樓買票', hours='11:00–22:00（最後入場21:30）；8月至22:30；12月31日11:00–18:00', closed='年中無休（惡劣天氣可能關閉）', phone='未確認', price_range='大人平日¥1,000、週末假日¥1,200（2026-04改價；片中2023年¥1,000）', chapter_start='13:34', chapter_end='14:33', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/F36f6aZ6rar4GT1M6', note='中部最高樓（247m）半露天兩層迴廊展望台，45樓有吧台座位區。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V167', main_category='其他', name_ja='名古屋市営地下鉄 一日乗車券・24時間券', name_zh='名古屋地鐵一日券／24小時券', category='交通票券', area='名古屋市', address='名古屋市營地下鐵各站自動售票機／站長室', access='地下鐵全線（東山・名城・名港・鶴舞・櫻通・上飯田線）', hours='始發至終發（24時間券由首次入閘起計24小時）', closed='無', phone='未提及', price_range='大人¥620–870（視券種）', chapter_start='02:05', chapter_end='02:27', video_url=VIDEO17_URL, note='主持推介買地鐵一日券（片中¥760）。現行價2026-12-15名古屋市交通局官方核實：地下鐵全線24時間券大人¥760／小童¥380；巴士・地下鐵全線一日券¥870／¥430；ドニチエコきっぷ（週六日・假日・每月8日）¥620／¥310。單程¥210–340，搭3程以上大致回本；出示票券部分景點門票有折扣。2026-12-26（六）・27（日）可用ドニチエコきっぷ最平。', source='Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）'),
+ dict(venue_id='V168', main_category='零售', name_ja='柳橋中央市場', name_zh='柳橋中央市場', category='市場／美食', area='名古屋站', address='愛知縣名古屋市中村區名駅4-15-2（另有來源寫名駅4-11-3）', access='名古屋站步行約5分鐘；國際中心站步行約3分鐘', hours='物販早朝–10:00頃；飲食店各店不同（早朝–22:00頃）', closed='日曜・祝日休市，水曜不定休', phone='未提及', price_range='入場免費；飲食各店不同', chapter_start='04:41', chapter_end='04:46', video_url=VIDEO17_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E6%9F%B3%E6%A9%8B%E4%B8%AD%E5%A4%AE%E5%B8%82%E5%A0%B4%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%854-15-2', note='主持稱「全日本最大的中央市場」（誇張講法，實際係名古屋站旁民間食品批發市場，百年歷史）。片中只有地圖無實景。V016地魚食堂喺呢度。2026-12-27（日）休市，12-24至26朝早去較好。地址門牌來源有出入已註明。', source='Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）'),
+ dict(venue_id='V169', main_category='景點', name_ja='コニカミノルタプラネタリウム満天 NAGOYA', name_zh='Konica Minolta天文館 滿天NAGOYA', category='天文館', area='龜島／則武新町', address='愛知縣名古屋市西區則武新町3-1-17 AEON Mall Nagoya Noritake Garden 3F', access='龜島站2號出口步行約6分鐘；名古屋站步行約12分鐘', hours='10:00–21:00', closed='無定休（作品更換・維修臨時休館有）', phone='052-526-1780', price_range='一般席大人¥1,600起（網上價）', chapter_start='04:49', chapter_end='04:55', video_url=VIDEO17_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%8B%E3%82%AB%E3%83%9F%E3%83%8E%E3%83%AB%E3%82%BF%E3%83%97%E3%83%A9%E3%83%8D%E3%82%BF%E3%83%AA%E3%82%A6%E3%83%A0%E6%BA%80%E5%A4%A9NAGOYA', note='主持話龜島站有「躺著也可以享受日本星空」嘅天文館。片中只有地圖無實景。2026-11-12至12-25有Illumination Welcome Dome，啱聖誕行程。AEON Mall本身已有V080卡，呢張係天文館。', source='Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）'),
+ dict(venue_id='V170', main_category='景點', name_ja='白川公園（名古屋市科学館・名古屋市美術館）', name_zh='白川公園（名古屋市科學館・美術館）', category='公園／博物館', area='伏見', address='愛知縣名古屋市中區榮2-17-1（科學館）／榮2-17-25（美術館），白川公園內', access='伏見站步行約5分鐘', hours='科學館9:30–17:00（最後入館16:30）；美術館9:30–17:00（週五至20:00）', closed='週一休（假日順延）；科學館每月第3週五休；12/29–1/3休', phone='未提及', price_range='公園免費；科學館展示+天象儀¥1,000；美術館常設¥450', chapter_start='04:55', chapter_end='05:08', video_url=VIDEO17_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E5%B7%9D%E5%85%AC%E5%9C%92%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E7%A7%91%E5%AD%A6%E9%A4%A8', note='近伏見酒店，散步順路。科學館有全球最大級天象儀（主持講法）。2026-10-01起改價：展示+天象儀大人¥1,000、展示のみ¥500。2026-12-28（週一）兩館休，12-24至27開。', source='Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）'),
+ dict(venue_id='V171', main_category='景點', name_ja='東山動植物園・東山スカイタワー', name_zh='東山動植物園・東山天空塔', category='動物園／植物園／展望台', area='東山公園', address='愛知縣名古屋市千種區東山元町3-70', access='東山公園站步行約3分鐘', hours='動植物園9:00–16:50（入園至16:30）；天空塔9:00–21:30（入館至21:00）', closed='週一休（假日順延）；12/29–1/1休', phone='未提及', price_range='動植物園大人¥800；天空塔¥300；共通券¥880', chapter_start='05:22', chapter_end='05:39', video_url=VIDEO17_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E5%B1%B1%E5%8B%95%E6%A4%8D%E7%89%A9%E5%9C%92%20%E5%90%8D%E5%8F%A4%E5%B1%8B', note='主持：450種動物、植物園1000棵櫻花迴廊（12月無櫻花）、天空塔日本夜景100選。2026-10-01起入園¥500改¥800。2026-12-28週一休。', source='Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）'),
+ dict(venue_id='V172', main_category='食店', name_ja='飛騨牛一頭家 馬喰一代 名古屋 栄', name_zh='馬喰一代 名古屋榮店（飛驒牛）', category='飛驒牛／燒肉', area='榮', address='愛知縣名古屋市中區錦3-24-17 BINO榮5F', access='榮站步行約3分鐘', hours='午市11:30–15:00；晚市15:00–23:00（L.O.22:00）', closed='12/31・1/1休（其餘無休）', phone='未提及', price_range='午市約¥3,000–3,500；晚市套餐¥7,000–13,200（部分超HK$500）', chapter_start='06:29', chapter_end='06:38', video_url=VIDEO17_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E9%A3%9B%E9%A8%A8%E7%89%9B%E4%B8%80%E9%A0%AD%E5%AE%B6%20%E9%A6%AC%E5%96%B0%E4%B8%80%E4%BB%A3%20%E5%90%8D%E5%8F%A4%E5%B1%8B%20%E6%A0%84', note='主持喺榮商圈提及「飛驒牛專門店馬喰一代」，無講邊間分店；按榮商圈語境入榮店（特選雌牛專門店），分店屬推斷。另有名駅WEST（しゃぶすき）同EAST。午市人均HK$500內，晚市高級套餐可超門檻，訂位時留意。', source='Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）'),
+ dict(venue_id='V173', main_category='景點', name_ja='徳川園・徳川美術館', name_zh='德川園・德川美術館', category='庭園／美術館', area='大曾根', address='愛知縣名古屋市東區德川町1001', access='大曾根站步行約10–15分鐘；巴士「德川園・德川美術館・蓬左文庫」站步行約1分鐘', hours='庭園9:30–17:30（入園至17:00）；美術館10:00–17:00（入館至16:30）', closed='週一休（假日順延）；庭園12/29–1/1休；美術館2026-12-14至2027-01-04休館', phone='未提及', price_range='庭園¥300；美術館¥1,600–2,000', chapter_start='06:48', chapter_end='06:59', video_url=VIDEO17_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E5%BE%B3%E5%B7%9D%E5%9C%92%20%E5%BE%B3%E5%B7%9D%E7%BE%8E%E8%A1%93%E9%A4%A8%20%E5%90%8D%E5%8F%A4%E5%B1%8B', note='江戶大名庭園，有花有景。⚠️德川美術館2026-12-14至2027-01-04休館，聖誕行程去唔到美術館，只去到庭園；庭園12-28週一休、12-29起休，即12-24至27先開。', source='Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）'),
+ dict(venue_id='V174', main_category='景點', name_ja='名古屋港水族館', name_zh='名古屋港水族館', category='水族館', area='名古屋港', address='愛知縣名古屋市港區港町1-3', access='名古屋港站步行約5分鐘', hours='9:30–17:30；冬季（12月–3月中）9:30–17:00，入館至閉館前1小時', closed='週一休（假日順延；年末年始・春假等期間開館）', phone='未提及', price_range='大人・高校生¥2,030；小中學生¥1,010', chapter_start='07:50', chapter_end='08:10', video_url=VIDEO17_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E6%B8%AF%E6%B0%B4%E6%97%8F%E9%A4%A8', note='主持稱超大型水族館，適合一家大細。2026-12-22至2027-01-11期間每日開館。持當日一日券／ドニチエコ出示大人¥1,830。附近有港口塔展望室・海洋博物館・南極觀測船富士號（2026-08-01至11-30休館，12-01重開）。', source='Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）'),
+ dict(venue_id='V175', main_category='景點', name_ja='リニア・鉄道館', name_zh='磁浮・鐵道館', category='鐵道博物館', area='金城埠頭', address='愛知縣名古屋市港區金城埠頭3-2-2', access='青波線金城埠頭站步行約2分鐘（名古屋站約24分鐘）', hours='10:00–17:30（最後入館17:00）', closed='週二休（假日順延）；12/28–1/1休', phone='052-389-6100', price_range='大人¥1,200；小中高生¥500', chapter_start='09:33', chapter_end='09:49', video_url=VIDEO17_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E3%83%AA%E3%83%8B%E3%82%A2%E3%83%BB%E9%89%84%E9%81%93%E9%A4%A8%20%E5%90%8D%E5%8F%A4%E5%B1%8B', note='JR東海鐵道博物館，實物車輛同大型鐵道模型。2026-12-28起年末休館，12-24至27開（12-22週二休已過）。同區Legoland未入卡（見剔除清單）。', source='Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）'),
 ]
 
 # detail: venue, dish_ja, dish_zh, type, price_jpy(int or ''), price_note, verdict, ts, quote, frame_src, note
@@ -1796,6 +1823,28 @@ DETAILS = [
  ('V165', '梅茶漬け（四膳目）', '梅子紫蘇茶泡飯（第四吃）', '菜式', '', '未提及；五膳其中一吃', '據說梅子助消化解膩，但主持覺得冇乜梅子味；茶泡飯飯變濕，主持較唔鍾意嗰種食法', '12:48–13:02', '我自己覺得沒有什麼梅子味了', 'D18_new28', '', '是'),
  ('V166', '入場券', '展望台入場券', '門票', 1000, '片中2023年¥1,000；2026現行大人平日¥1,000、週末假日¥1,200', '42樓售票機買票，長扶梯上46樓', '13:44–14:02', '每個人是1000日元', 'D18_new29', '', '是'),
  ('V166', '夜景・45F吧台區', '百萬夜景＋45樓吧台座位', '亮點', '', '未提及；包入場', '半露天兩層迴廊一覽無遺，真的很漂亮；唔趕時間可坐吧台區放鬆', '14:02–14:33', '真的是可以看到一覽無遺的景色，真的很漂亮', 'D18_new30', '', '是'),
+ ('V167', '地下鉄全線24時間券', '地下鐵全線24小時券', '交通票券', 760, '大人¥760／小童¥380（2026-12-15交通局官方核實）', '清單式提及，主持無實食／實玩評價', '02:12', '最好就是買一張名古屋地鐵一日券760日圓左右，讓你可以24小時內無限次乘搭地鐵', 'V19_new0', '首次入閘起24小時，跨兩日可用。', '否'),
+ ('V167', 'バス・地下鉄全線一日乗車券', '巴士・地下鐵全線一日券', '交通票券', 870, '大人¥870／小童¥430（官方核實；片中未提及）', '清單式提及，主持無實食／實玩評價', '02:12', '（片中只提¥760券，此為官方核實補充）', 'V19_new0', '始發至終發，市巴士+地下鐵全線。', '否'),
+ ('V167', 'ドニチエコきっぷ', 'Donichi Eco週末假日券', '交通票券', 620, '大人¥620／小童¥310（官方核實；片中未提及）', '清單式提及，主持無實食／實玩評價', '02:12', '（片中未提及，官方核實補充）', 'V19_new0', '只限週六日・假日・每月8日。2026-12-26・27適用，最平。', '否'),
+ ('V168', '早朝の市場', '清晨批發市場', '亮點', '', '未提及；入場免費', '清單式提及，主持無實食／實玩評價', '04:44', '再走五分鐘就是全日本最大的中央市場柳橋中央市場', 'V19_new1', '物販早朝至10:00頃，8–10點一般客較好行。', '否'),
+ ('V168', '市場グルメ', '市場美食店', '美食', '', '未提及；各店不同', '清單式提及，主持無實食／實玩評價', '04:44', '（主持只提市場名，無介紹個別店）', 'V19_new1', 'V016地魚食堂喺市場內；飲食店營業時間各異。', '否'),
+ ('V169', '一般シート', '一般席', '門票', 1600, '大人¥1,600起／小童¥1,000起（網上價，2026-12-15核實）', '清單式提及，主持無實食／實玩評價', '04:53', '這裡是有你躺著也可以享受日本星空的柯尼卡美能達天文館', 'V19_new2', 'LED圓頂，娛樂性作品為主。', '否'),
+ ('V169', 'オーロラシート／イルミネーションウェルカムドーム', '極光席／聖誕燈飾圓頂', '體驗', 4200, '極光席¥4,200起／席（2人）', '清單式提及，主持無實食／實玩評價', '04:53', '（片中未提及，網上核實補充）', 'V19_new2', 'Illumination Welcome Dome 2026-11-12至12-25，啱聖誕。', '否'),
+ ('V170', '名古屋市科学館プラネタリウム', '名古屋市科學館天象儀', '門票', 1000, '展示+天象儀大人¥1,000；展示のみ¥500（2026-10-01改價）', '清單式提及，主持無實食／實玩評價', '05:04', '擁有全球最大天像儀的名古屋市科學館', 'D19_extra_art', '12月每日6場，座席要預約留意。', '否'),
+ ('V170', '名古屋市美術館', '名古屋市美術館常設展', '門票', 450, '大人¥450；科學館共通券¥750（不包天象儀）', '清單式提及，主持無實食／實玩評價', '05:06', '名古屋市美術館', 'D19_extra_art', '週五開至20:00。', '否'),
+ ('V170', '白川公園散策', '白川公園散步', '亮點', '', '未提及；免費', '清單式提及，主持無實食／實玩評價', '04:58', '適合休閒散步的白川公園', 'V19_new3', '伏見酒店附近，雕塑同綠地。', '否'),
+ ('V171', '東山動植物園入園', '東山動植物園入園', '門票', 800, '大人¥800（2026-10-01改價）；中學生以下免費', '清單式提及，主持無實食／實玩評價', '05:26', '除了有東山動植物園有450種動物睇之外', 'V19_new4', '9:00–16:50，入園至16:30。', '否'),
+ ('V171', '桜の回廊', '櫻花迴廊', '亮點', '', '未提及；包入園料', '清單式提及，主持無實食／實玩評價', '05:31', '它旁邊的植物園還有一個有1000棵櫻花的櫻花迴廊', 'D19_extra_skytower', '12月無櫻花，植物園照行。', '否'),
+ ('V171', '東山スカイタワー', '東山天空塔夜景', '門票', 300, '大人¥300；動植物園共通券¥880', '清單式提及，主持無實食／實玩評價', '05:36', '被選為日本夜景100選的東山天空塔', 'D19_extra_skytower', '開至21:30，夜景時段去得。', '否'),
+ ('V172', '馬喰ランチ', '馬喰午市套餐', '菜式', 3000, '午市約¥3,000；榮限定Premium午市¥3,500（未稅，網上核實）', '清單式提及，主持無實食／實玩評價', '06:36', '和我介紹過的飛驒牛專門店馬喰一代', 'V19_new5', '主持無實食呢間分店；價錢網上核實。', '否'),
+ ('V172', '最とび炭火焼コース', '最飛驒牛炭火燒晚市套餐', '菜式', 13200, '¥13,200（超HK$500門檻，留意）', '清單式提及，主持無實食／實玩評價', '06:36', '（片中未提價，網上核實補充）', 'V19_new5', '晚市高級套餐超人均門檻，午市先抵。', '否'),
+ ('V173', '徳川園入園', '德川園入園', '門票', 300, '大人¥300；中學生以下免費', '清單式提及，主持無實食／實玩評價', '06:51', '大曾根站就有呈現出江戶時代主要大名庭園的德川園', 'V19_new6', '9:30–17:30；12-28起休。', '否'),
+ ('V173', '徳川美術館', '德川美術館（聖誕期間休館）', '門票', 2000, '大人¥1,600–2,000（視展覽）', '清單式提及，主持無實食／實玩評價', '06:56', '和以收藏德川家康遺物聞名的德川美術館', 'D19_extra_tokugawa_museum', '⚠️2026-12-14至2027-01-04休館，行程期間去唔到。', '否'),
+ ('V174', '入館料', '水族館入館', '門票', 2030, '大人¥2,030；持一日券出示¥1,830', '清單式提及，主持無實食／實玩評價', '08:04', '還有我上集介紹過的超大型名古屋港水族館', 'V19_new7', '冬季9:30–17:00；12-22至1-11每日開。', '否'),
+ ('V174', 'シャチ・イルカパフォーマンス', '虎鯨・海豚表演', '亮點', '', '未提及；包入館料', '清單式提及，主持無實食／實玩評價', '08:06', '全部都是非常適合一家大小來玩的地方', 'V19_new7', '表演時間出發前查官方。', '否'),
+ ('V174', '名古屋港ポートビル・南極観測船ふじ', '港口塔・海洋博物館・富士號', '周邊設施', '', '未提及；4設施共通券大人¥2,440', '清單式提及，主持無實食／實玩評價', '07:55', '那裡有名古屋港口塔展望室、名古屋海洋博物館、南極觀測船富士號', 'D19_extra_port', '2026-12-01重開（8-11月休館）。', '否'),
+ ('V175', '入館料', '鐵道館入館', '門票', 1200, '大人¥1,200；小中高生¥500', '清單式提及，主持無實食／實玩評價', '09:45', '磁浮列車與鐵道館', 'V19_new8', '10:00–17:30；12-28起休。', '否'),
+ ('V175', '鉄道ジオラマ・シミュレータ', '鐵道模型・模擬駕駛', '體驗', '', '未提及；部分設施另收費', '清單式提及，主持無實食／實玩評價', '09:45', '（主持只提館名）', 'V19_new8', '模擬器先到先得另收費。', '否'),
 ]
 
 FRAME_MAP = {
@@ -2114,6 +2163,7 @@ VENUE_FRAME.update({"V118":"V15b_new0","V119":"V15b_new1","V120":"V15b_new2"})
 VENUE_FRAME.update({"V121":"V16_new0","V122":"V16_new1","V123":"V16_new2"})
 VENUE_FRAME.update({"V124":"V17_new0","V125":"V17_new1","V126":"V17_new2","V127":"V17_new3","V128":"V17_new4","V129":"V17_new5","V130":"V17_new6","V131":"V17_new7","V132":"V17_new8","V133":"V17_new9","V134":"V17_new10","V135":"V17_new11","V136":"V17_new12","V137":"V17_new13","V138":"V17_new14","V139":"V17_new15","V140":"V17_new16","V141":"V17_new17","V142":"V17_new18","V143":"V17_new19","V144":"V17_new20","V145":"V17_new20","V146":"V17_new20","V147":"V17_new20","V148":"V17_new20","V149":"V17_new20","V150":"V17_new20"})
 VENUE_FRAME.update({"V151":"V18_new0","V152":"V18_new1","V153":"V18_new2","V154":"V18_new3","V155":"V18_new4","V156":"V18_new5","V157":"V18_new6","V158":"V18_new7","V159":"V18_new8","V160":"V18_new9","V161":"V18_new10","V162":"V18_new11","V163":"V18_new12","V164":"V18_new13","V165":"V18_new14","V166":"V18_new15"})
+VENUE_FRAME.update({"V167":"V19_new0","V168":"V19_new1","V169":"V19_new2","V170":"V19_new3","V171":"V19_new4","V172":"V19_new5","V173":"V19_new6","V174":"V19_new7","V175":"V19_new8"})
 # frame name -> source subdir under WORK (video 1: frames/, video 2: video2/frames2/, video 3: video3-c5BG1kABIXU/frames/)
 FRAME_DIR = {}
 for _f in ("V010_venue","V010_tamago","V010_hitsumabushi","V011_venue","V011_pudding","V011_milkpudding",
@@ -2165,6 +2215,8 @@ for _f in ("V17_new0", "V17_new1", "V17_new2", "V17_new3", "V17_new4", "V17_new5
     FRAME_DIR[_f] = "video15-8IQTAp88cHM/frames"
 for _f in ("V18_new0", "V18_new1", "V18_new2", "V18_new3", "V18_new4", "V18_new5", "V18_new6", "V18_new7", "V18_new8", "V18_new9", "V18_new10", "V18_new11", "V18_new12", "V18_new13", "V18_new14", "V18_new15", "D18_new0", "D18_new1", "D18_new2", "D18_new3", "D18_new4", "D18_new5", "D18_new6", "D18_new7", "D18_new8", "D18_new9", "D18_new10", "D18_new11", "D18_new12", "D18_new13", "D18_new14", "D18_new15", "D18_new16", "D18_new17", "D18_new18", "D18_new19", "D18_new20", "D18_new21", "D18_new22", "D18_new23", "D18_new24", "D18_new25", "D18_new26", "D18_new27", "D18_new28", "D18_new29", "D18_new30"):
     FRAME_DIR[_f] = "video16-52TqBJdVEAg/frames"
+for _f in ("V19_new0", "V19_new1", "V19_new2", "V19_new3", "V19_new4", "V19_new5", "V19_new6", "V19_new7", "V19_new8", "D19_extra_art", "D19_extra_port", "D19_extra_skytower", "D19_extra_tokugawa_museum"):
+    FRAME_DIR[_f] = "video17-nQWyUkJpKdw/frames"
 
 
 def maps_url(addr):
@@ -2248,7 +2300,9 @@ def main():
                        {"title": VIDEO15_TITLE, "url": VIDEO15_URL, "channel": CHANNEL15,
                         "published": VIDEO15_PUBLISHED, "duration": VIDEO15_DURATION, "video_id": "8IQTAp88cHM"},
                        {"title": VIDEO16_TITLE, "url": VIDEO16_URL, "channel": CHANNEL16,
-                        "published": VIDEO16_PUBLISHED, "duration": VIDEO16_DURATION, "video_id": "52TqBJdVEAg"}],
+                        "published": VIDEO16_PUBLISHED, "duration": VIDEO16_DURATION, "video_id": "52TqBJdVEAg"},
+                       {"title": VIDEO17_TITLE, "url": VIDEO17_URL, "channel": CHANNEL17,
+                        "published": VIDEO17_PUBLISHED, "duration": VIDEO17_DURATION, "video_id": "nQWyUkJpKdw"}],
             "venues": [{**v, "screenshot": f"media/{v['venue_id']}.jpg",
                         "google_maps_url": v.get("google_maps_url", maps_url(v["address"])), "hidden": v.get("hidden", ""),
                         "video_url": v.get("video_url", VIDEO_URL)} for v in VENUES],
