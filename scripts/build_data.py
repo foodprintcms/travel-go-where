@@ -256,6 +256,16 @@ Source 17 (NON-VIDEO): HARBS city branches added 2026-12-15 at user
   reuse V144's V17_new20/D17_new53/D17_new54. Meitetsu Nagoya branch
   excluded (Meitetsu department store closed 2026-02-28). Hours/phones
   verified 2026-12-15 via Tabelog / Matsuzakaya / PARCO official pages.
+Source video 16: https://youtu.be/52TqBJdVEAg Double Xu
+  Nagoya Day4: Inuyama Castle + hitsumabushi five ways + night view,
+  2024-01-25 (Dec 2023 trip), 15:15. 16 venues V151-V166, 24 details
+  D443-D466. Revisits as new cards: Sanko Inari V067, Inuyama Castle
+  V068, Inuyama castle town V066. Inuyama Castle current admission
+  JPY1,000 noted on new card V153; old card V068 (JPY550) left
+  unchanged per user process, parent to flag to user. No venue judged
+  over HK$500/person. Frames V18_new*/D18_new* in
+  video16-52TqBJdVEAg/frames/ (V16/D16 taken by source16 Dior);
+  D450 reuses venue frame V18_new3; eyeballed by extractor.
 Hidden column (2026-12-11): Venues and Details each carry a trailing `hidden`
   column ("是" = hidden by default, "" = shown). Venues read it via
   v.get("hidden","") so older entries default to shown; Details support an
@@ -356,6 +366,12 @@ VIDEO15_TITLE = "【2024名古屋6日5夜自由行】行程懶人包｜必去景
 CHANNEL15 = "KFunCouple"
 VIDEO15_PUBLISHED = "2024-07-27"
 VIDEO15_DURATION = "1:42:45"
+
+VIDEO16_URL = "https://youtu.be/52TqBJdVEAg"
+VIDEO16_TITLE = '【日本名古屋自由行Day4】犬山城好玩嗎？32種串物吃到飽？爆排一小時的鰻魚飯五吃超讚！牛舌串必吃！整個蘋果的糖葫蘆？日本人排爆的小倉紅豆吐司好吃？名古屋NO.1的百萬半露天夜景超美！'
+CHANNEL16 = "雙人徐 Double Xu"
+VIDEO16_PUBLISHED = "2024-01-25"
+VIDEO16_DURATION = "15:15"
 
 # Source 15: non-video (user list + official MUJI verification)
 SOURCE15_SHOP_URL = "https://www.muji.com/jp/ja/shop/detail/046710"
@@ -1288,6 +1304,22 @@ VENUES = [
  dict(venue_id='V148', main_category='食店', name_ja='HARBS 大名古屋ビルヂング店', name_zh='HARBS大名古屋大廈店', category='蛋糕／咖啡', area='名古屋駅', address='愛知県名古屋市中村区名駅3-28-12 大名古屋ビルヂング2F', access='名古屋駅桜通口徒歩約4分', hours='11:00–20:00（L.O.19:30）', closed='1月1日（大名古屋ビルヂングに準ずる）', phone='052-589-8271', price_range='¥1,000–1,999', chapter_start='', chapter_end='', video_url='https://www.harbs.co.jp/shop_tokai/', google_maps_url='https://www.google.com/maps/search/?api=1&query=HARBS%20%E5%A4%A7%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%83%93%E3%83%AB%E3%83%82%E3%83%B3%E3%82%B0%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%853-28-12%20%E5%A4%A7%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%83%93%E3%83%AB%E3%83%82%E3%83%B3%E3%82%B02F', note='後備分店（首選V144 HARBS榮本店排長龍先嚟呢間）：同V144同一招牌蛋糕，細項同價錢跟V144（片中資料，2026-12-15核實分店地址／時間／電話），呢間店當日蛋糕款同存貨未核實，去到先知。名鉄名古屋店唔加：名鉄百貨店已於2026-02-28結業。來源係用戶2026-12-15要求補市區分店＋官方／Tabelog／商場資料核實，唔係影片提取。', source='用戶2026-12-15要求補HARBS市區分店＋官方／Tabelog／商場資料核實（非影片來源）'),
  dict(venue_id='V149', main_category='食店', name_ja='HARBS タカシマヤ ゲートタワーモール店', name_zh='HARBS高島屋Gate Tower Mall店', category='蛋糕／咖啡', area='名古屋駅', address='愛知県名古屋市中村区名駅1-1-3 タカシマヤゲートタワーモール4F', access='名古屋駅直結', hours='10:00–20:00（食物L.O.17:00、堂食L.O.19:30）', closed='タカシマヤゲートタワーモールに準ずる', phone='052-566-6419', price_range='¥1,000–1,999', chapter_start='', chapter_end='', video_url='https://www.harbs.co.jp/shop_tokai/', google_maps_url='https://www.google.com/maps/search/?api=1&query=HARBS%20%E3%82%BF%E3%82%AB%E3%82%B7%E3%83%9E%E3%83%A4%20%E3%82%B2%E3%83%BC%E3%83%88%E3%82%BF%E3%83%AF%E3%83%BC%E3%83%A2%E3%83%BC%E3%83%AB%E5%BA%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%851-1-3%20%E3%82%BF%E3%82%AB%E3%82%B7%E3%83%9E%E3%83%A4%E3%82%B2%E3%83%BC%E3%83%88%E3%82%BF%E3%83%AF%E3%83%BC%E3%83%A2%E3%83%BC%E3%83%AB4F', note='後備分店（首選V144 HARBS榮本店排長龍先嚟呢間）：同V144同一招牌蛋糕，細項同價錢跟V144（片中資料，2026-12-15核實分店地址／時間／電話），呢間店當日蛋糕款同存貨未核實，去到先知。名鉄名古屋店唔加：名鉄百貨店已於2026-02-28結業。來源係用戶2026-12-15要求補市區分店＋官方／Tabelog／商場資料核實，唔係影片提取。', source='用戶2026-12-15要求補HARBS市區分店＋官方／Tabelog／商場資料核實（非影片來源）'),
  dict(venue_id='V150', main_category='食店', name_ja='HARBS JR東海高島屋テイクアウトショップ', name_zh='HARBS JR東海高島屋外帶店（只外帶）', category='蛋糕／咖啡', area='名古屋駅', address='愛知県名古屋市中村区名駅1-1-4 ジェイアール名古屋タカシマヤB1F', access='名古屋駅直結', hours='10:00–20:00（只外帶，無堂食）', closed='不定休（ジェイアール名古屋タカシマヤに準ずる）', phone='052-566-8569', price_range='¥1,000–1,999', chapter_start='', chapter_end='', video_url='https://www.harbs.co.jp/shop_tokai/', google_maps_url='https://www.google.com/maps/search/?api=1&query=HARBS%20JR%E6%9D%B1%E6%B5%B7%E9%AB%98%E5%B3%B6%E5%B1%8B%E3%83%86%E3%82%A4%E3%82%AF%E3%82%A2%E3%82%A6%E3%83%88%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%851-1-4%20%E3%82%B8%E3%82%A7%E3%82%A4%E3%82%A2%E3%83%BC%E3%83%AB%E5%90%8D%E5%8F%A4%E5%B1%8B%E3%82%BF%E3%82%AB%E3%82%B7%E3%83%9E%E3%83%A4B1F', note='後備分店（首選V144 HARBS榮本店排長龍先嚟呢間）：同V144同一招牌蛋糕，細項同價錢跟V144（片中資料，2026-12-15核實分店地址／時間／電話），呢間店當日蛋糕款同存貨未核實，去到先知。⚠️只外帶、無堂食座位，想坐低食蛋糕去V149ゲートタワーモール店或V148大名古屋ビルヂング店。名鉄名古屋店唔加：名鉄百貨店已於2026-02-28結業。來源係用戶2026-12-15要求補市區分店＋官方／Tabelog／商場資料核實，唔係影片提取。', source='用戶2026-12-15要求補HARBS市區分店＋官方／Tabelog／商場資料核實（非影片來源）'),
+ dict(venue_id='V151', main_category='食店', name_ja='モーニング喫茶リヨン', name_zh='Morning喫茶Lyon（小倉紅豆吐司）', category='咖啡店／早餐', area='名古屋站', address='愛知縣名古屋市中村區名駅南1-24-21 三井ビル別館B1（另有來源寫名駅南1-24-30 三井ビル本館B1，地址有出入）', access='名古屋站步行約5分鐘（ミヤコ地下街）', hours='8:00–16:00（Tabelog 2026-04更新；另有來源寫8:00–18:00，有出入，出發前確認）', closed='無休（年末年始除外）', phone='052-551-3865', price_range='飲品¥450起，飲品價包一份熱壓吐司，人均約¥500（HK$500內）', chapter_start='00:34', chapter_end='02:18', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/1nqiU67jvUfCmQjW8', note='全日供應モーニング：點飲品免費揀一款熱壓吐司（6款）。開店前已有人排隊，食完出來大排長龍，主持建議開店前到。地址／關門時間來源有出入，已註明。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V152', main_category='景點', name_ja='三光稲荷神社', name_zh='三光稻荷神社（姬龜神社）', category='神社', area='犬山', address='愛知縣犬山市犬山北古券41-1', access='犬山遊園站步行約12分鐘；犬山城步行約5分鐘', hours='8:30–16:30（沿用V067資料）', closed='年間6日休（2月、6月、10月各2日）', phone='0568-61-0702', price_range='境內免費；籤未提及價錢', chapter_start='03:50', chapter_end='05:20', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/zVNuiwUJR8fyFzoFA', note='再訪：同V067同一間，另立新卡。境內有猿田彥神社、姬龜神社（求姻緣最有名）、錢洗稻荷神社。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V153', main_category='景點', name_ja='犬山城', name_zh='犬山城', category='城堡', area='犬山', address='愛知縣犬山市犬山北古券65-2', access='犬山遊園站步行約15分鐘；犬山站經城下町步行約20分鐘', hours='9:00–17:00（最後入場16:30）', closed='12月29–31日休', phone='0568-61-1711', price_range='大人¥1,000（2026現行；舊卡V068寫¥550已過時）、小中學生¥110', chapter_start='05:20', chapter_end='05:46', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/JFc4SvFaKzxsebzj6', note='再訪：同V068同一間，另立新卡。主持用套票入場，冇上天守展望台（趕行程）。注意2027-01-04至02-28天守4樓維修。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V154', main_category='零售', name_ja='犬山城下町', name_zh='犬山城下町', category='商店街', area='犬山', address='愛知縣犬山市犬山東古券 本町通一帶', access='犬山站步行約10–20分鐘', hours='各店不同（核心約10:00–17:00）', closed='各店不同', phone='0568-61-2825（犬山市觀光協會）', price_range='免費行街；串物小食約¥250–900', chapter_start='05:46', chapter_end='11:06', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/bBGiXMo2KSpreMib6', note='再訪：同V066同一條街，另立新卡。每年辦「串物の町犬山」活動，32間店32種串物，主持今次食咗10串。以下各串物店另有獨立卡。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V155', main_category='食店', name_ja='ココトモファーム 犬山城三之丸店', name_zh='Cocotomo Farm 犬山城三之丸店', category='甜品／年輪蛋糕', area='犬山', address='愛知縣犬山市犬山北古券69-2', access='犬山城下町內', hours='10:00–17:00（星期六至18:00）', closed='年中無休', phone='0568-54-4717', price_range='串物未提及價錢，人均HK$500內', chapter_start='06:05', chapter_end='06:29', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/FrmaHGCwRVsACAtV6', note='生米粉年輪蛋糕專門店，可內用、有免費茶。片中只講Cocotomo FARM，分店推斷三之丸店（有cafe可內用同片中吻合），未明言。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V156', main_category='食店', name_ja='甘味処あっぱれ本舗', name_zh='甘味處Appare本舖', category='串物小食', area='犬山', address='愛知縣犬山市犬山北古券7（犬山本丸スクエア內）', access='犬山城下町內', hours='平日10:30–17:00、週末假日10:00–17:00', closed='無休', phone='0568-55-2244', price_range='未提及價錢，人均HK$500內', chapter_start='06:29', chapter_end='06:48', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/HPxkSCZmAEkox3kcA', note='', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V157', main_category='食店', name_ja='うし若丸 本丸店', name_zh='牛若丸 本丸店', category='串物小食', area='犬山', address='愛知縣犬山市犬山北古券7（本丸スクエア）', access='犬山城下町內', hours='10:00–17:30', closed='星期五休（假日營業）', phone='未確認', price_range='未提及價錢，人均HK$500內', chapter_start='06:48', chapter_end='07:09', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/aW1cT4HR1VmwsFtKA', note='另有本店（西古券21-2 森のマルシェ內）。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V158', main_category='食店', name_ja='特選塩', name_zh='特選鹽（牛舌串攤）', category='串物小食', area='犬山', address='犬山城下町內（うし若丸路口，片中簡介咁寫；確實地址未確認）', access='犬山城下町內', hours='未確認', closed='未確認', phone='未確認', price_range='牛舌串¥550，人均HK$500內', chapter_start='07:09', chapter_end='07:40', video_url=VIDEO16_URL, note='網上搵唔到獨立店舖資料，可能係期間限定攤位，去到先確認仲喺唔喺度。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V159', main_category='食店', name_ja='香味茶寮 壽俵屋 犬山井上邸', name_zh='壽俵屋 犬山井上邸', category='串物／漬物', area='犬山', address='愛知縣犬山市大字犬山字西古券6', access='犬山城下町內', hours='10:00–17:00（另有來源10:00–16:30）', closed='年中無休', phone='0568-62-7722', price_range='醤油おこげ串外部參考¥250（2026-06資料），人均HK$500內', chapter_start='07:40', chapter_end='08:07', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/VHuiEfqJYefs4vH38', note='老舗漬物店（守口漬、奈良漬）。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V160', main_category='食店', name_ja='クシカツとなまる', name_zh='串炸Tonamaru', category='串物小食', area='犬山', address='愛知縣犬山市犬山西古券12-1', access='犬山城下町內', hours='10:30–17:00', closed='年中無休', phone='未確認', price_range='未提及價錢，人均HK$500內', chapter_start='08:07', chapter_end='08:52', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/sUBxdXS6Jr5nW3VW9', note='', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V161', main_category='食店', name_ja='飛騨牛すき焼き串 蘭丸', name_zh='蘭丸（飛驒牛串）', category='串物小食', area='犬山', address='犬山城下町內（肉兵衛隔籬，東古券675一帶；確實門牌未確認）', access='犬山城步行約5分鐘', hours='10:00–17:00', closed='年中無休', phone='未確認', price_range='未提及價錢（外部相片見¥900餐牌，未核實），人均HK$500內', chapter_start='08:52', chapter_end='09:21', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/vsHemSVaduu13c7H8', note='姊妹店肉兵衛（飛驒牛炙壽司）喺隔籬，片中冇食。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V162', main_category='食店', name_ja='りんご専門店アエリ', name_zh='蘋果專門店AERI', category='甜品／蘋果糖葫蘆', area='犬山', address='愛知縣犬山市犬山東古券673-2', access='犬山站步行約10分鐘', hours='10:00–17:00', closed='不定休（有來源寫星期三休，有出入）', phone='未確認', price_range='りんご飴プレーン外部參考¥600（2024資料），人均HK$500內', chapter_start='09:21', chapter_end='09:51', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/attBrzwwn2xkQL75A', note='', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V163', main_category='食店', name_ja='むすび茶屋', name_zh='Musubi茶屋', category='咖啡店／甜品', area='犬山', address='愛知縣犬山市大字犬山字西古券24', access='犬山站西口步行約13分鐘', hours='10:00–17:00', closed='星期二休（假日營業；Tabelog 2026-06更新寫每日營業，有出入）', phone='0568-48-7870', price_range='未提及價錢，人均HK$500內', chapter_start='09:51', chapter_end='10:16', video_url=VIDEO16_URL, note='', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V164', main_category='食店', name_ja='伊勢屋砂おろし', name_zh='伊勢屋砂卸', category='串物／蒟蒻', area='犬山', address='愛知縣犬山市犬山東古券58', access='犬山城下町內', hours='10:00–17:00', closed='未確認', phone='0568-61-5502', price_range='未提及價錢，人均HK$500內', chapter_start='10:16', chapter_end='11:06', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/YX4Goq2vEikeMibb8', note='老爺爺熱情招待。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V165', main_category='食店', name_ja='ひつまぶし花岡', name_zh='鰻魚飯花岡', category='鰻魚飯', area='榮', address='愛知縣名古屋市中區榮3-8-115 サンリツノースビル2F', access='榮站步行約5分鐘；MARUZEN旁巷入到中段左邊上2樓（片中指路）', hours='11:00–16:00（L.O.15:00）、18:00–22:00（L.O.21:00）', closed='無休', phone='052-252-2733', price_range='人均¥3,000–5,000（約HK$150–250，HK$500內）；現金付款（食評提及）', chapter_start='11:06', chapter_end='13:34', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/miNXWz1kYGs9UeSAA', note='開店前已多人排，主持等咗1小時；有食評等2.5小時。建議提早登記。菜單有中文。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
+ dict(venue_id='V166', main_category='景點', name_ja='ミッドランドスクエア スカイプロムナード', name_zh='Sky Promenade空中展望台', category='展望台／夜景', area='名古屋站', address='愛知縣名古屋市中村區名駅4-7-1 ミッドランドスクエア オフィス棟44–46F（42F入場）', access='名古屋站旁，Midland Square Office Tower電梯上42樓買票', hours='11:00–22:00（最後入場21:30）；8月至22:30；12月31日11:00–18:00', closed='年中無休（惡劣天氣可能關閉）', phone='未確認', price_range='大人平日¥1,000、週末假日¥1,200（2026-04改價；片中2023年¥1,000）', chapter_start='13:34', chapter_end='14:33', video_url=VIDEO16_URL, google_maps_url='https://maps.app.goo.gl/F36f6aZ6rar4GT1M6', note='中部最高樓（247m）半露天兩層迴廊展望台，45樓有吧台座位區。', source='雙人徐 Double Xu《【日本名古屋自由行Day4】犬山城＋爆排一小時鰻魚飯五吃＋百萬夜景》2024-01-25（2023年12月旅程）'),
 ]
 
 # detail: venue, dish_ja, dish_zh, type, price_jpy(int or ''), price_note, verdict, ts, quote, frame_src, note
@@ -1740,6 +1772,30 @@ DETAILS = [
  ('V149', '紅茶・コーヒー', '花茶／咖啡', '飲品', 900, 'V144片中餐牌花茶多為¥900、Fresh Fruit Tea¥1,300', '後備分店：同V144榮本店，呢間未親身試', '非影片・2026-12-15', 'V144片中（96:40）：不過其實蛋糕配花茶是最合襯的', 'D17_new54', '後備分店：餐牌以店內為準。', '否'),
  ('V150', 'ミルクレープ', '千層水果蛋糕（招牌）', '甜品', '', '未提及；V144片中字幕招牌，價錢畫面截斷；草莓蛋糕片中¥1,000', '後備分店：同V144榮本店招牌，呢間未親身試', '非影片・2026-12-15', 'V144片中（97:00）：草莓蛋糕 1000円', 'D17_new53', '後備分店：當日蛋糕款同存貨未核實。只外帶。', '否'),
  ('V150', '紅茶・コーヒー', '花茶／咖啡', '飲品', 900, 'V144片中餐牌花茶多為¥900、Fresh Fruit Tea¥1,300', '後備分店：同V144榮本店，呢間未親身試', '非影片・2026-12-15', 'V144片中（96:40）：不過其實蛋糕配花茶是最合襯的', 'D17_new54', '⚠️只外帶店，堂食飲品未必供應，以店內為準。', '否'),
+ ('V151', '小倉あんプレスサンド', '小倉紅豆熱壓吐司', '菜式', '', '未提及；飲品價包一份（片中飲品¥450起）；外部2026資料飲品約¥520起', '小倉紅豆微甜不膩，吐司厚但鬆軟，成個好好食；主持話嚟呢間點小倉紅豆就夠', '01:12–01:44', '我這次是為了小倉紅豆而來的', 'D18_new0', '', '是'),
+ ('V151', '野菜玉子プレスサンド', '玉子蔬菜熱壓吐司', '菜式', '', '未提及；飲品價包一份', '玉子俾得好滿、外皮酥脆，但入面蛋偏乾；唔及小倉紅豆', '01:44–02:07', '只是裡面的蛋吃起來偏乾', 'D18_new2', '', '是'),
+ ('V152', '姫龜神社・恋愛みくじ／絵馬', '姬龜神社戀愛籤／愛心繪馬', '體驗', '', '未提及', '到處擺滿愛心戀愛籤，好可愛，很多人慕名寫愛心繪馬', '03:55–04:12', '求姻緣的姫龜神社是這裡最有名的', 'D18_new5', '', '否'),
+ ('V152', '開運みくじ', '開運籤（扇／招財貓）', '體驗', '', '未提及', '兩人各抽一個：扇子（厄運退散）、招財貓，主持抽中最想要嘅招財貓好開心', '04:12–04:38', '我抽到的是招財貓', 'D18_new6', '', '是'),
+ ('V152', 'おもかる石', '輕重石許願', '體驗', '', '未提及', '點舉都覺得好重，笑言心願太難達成', '04:38–04:59', '如果覺得比想像中輕，心願就會成真', 'D18_new7', '', '是'),
+ ('V153', '名鉄 犬山城下町きっぷ', '名鐵犬山城下町套票', '交通票券', 1380, '片中2023年價¥1,380；2026現行名鐵名古屋出發成人¥1,950（CentX app版¥1,840），包名鐵往返（至犬山遊園站）、犬山城入場券、有樂苑折扣券（¥1,500→¥1,100）、城下町優惠券；發售至2027-02-28，12月29–31日及2027-01-26不可用（名鐵官方2026-12查）', '買好用乘車券入閘，犬山列車喺名鐵名古屋站1號月台', '02:18–03:09', '犬山城的套票一個人是1380日元', 'D18_new3', '', '是'),
+ ('V153', '天守閣展望台', '天守展望台', '亮點', 1000, '門票包入場；套票包門票', '主持趕行程冇上去；城旁有名產店同御守販賣區', '05:23–05:44', '犬山城最上面是有景觀台', 'D18_new8', '', '否'),
+ ('V154', '串物の町犬山（32種）', '串物町犬山活動32種串物', '活動', '', '未提及；逐串買', '慕名而來爆食串物，食到第10串飽到不行；城下町懷舊舒服，邊行邊食好正', '05:46–06:05', '總共有32種看起來很厲害的串物', 'V18_new3', '', '是'),
+ ('V155', '抹茶バーム串', '抹茶年輪蛋糕串', '菜式', '', '未提及', '年輪蛋糕濕潤，抹茶偏甜冇苦味，整體清爽唔錯；可內用有免費茶，適合休息', '06:05–06:29', '抹茶比較偏甜一點，沒有什麼苦味', 'D18_new10', '', '是'),
+ ('V156', 'だし巻き玉子串', '玉子燒串（柴魚湯杯）', '菜式', '', '未提及', '甜口玉子燒帶柴魚味，鍾意玉子燒嘅人應該會好愛', '06:29–06:48', '甜口玉子燒帶有柴魚的味道', 'D18_new11', '', '是'),
+ ('V157', 'たこの唐揚げ串', '炸章魚串', '菜式', '', '未提及', '睇落乾但食落juicy，有啲似鹹酥雞魷魚；覺得還好，可吃可不吃', '06:48–07:09', '這個我覺得還好啦，可吃可不吃', 'D18_new12', '', '是'),
+ ('V158', '牛タン串', '烤牛舌串', '菜式', 550, '片中明言¥550，係當日最貴一串', '大大驚艷：四片有厚度唔係薄切，調味剛好；這一串一定要吃', '07:09–07:40', '這一串一定要吃一下', 'D18_new14', '', '是'),
+ ('V159', '醤油おこげ串', '醬油鍋巴烤飯糰串（愛心形）', '菜式', '', '未提及；外部參考¥250（2026-06）', '外皮酥脆似鍋巴唔黏牙，口味唔錯；配漬物要配飯食，單食太鹹；OK可以試', '07:40–08:07', '外皮是酥脆的很像是鍋巴', 'D18_new15', '', '是'),
+ ('V160', '華串カツ（五色あられ）', '五色冰雹豬肉串炸', '菜式', '', '未提及', '中看不中吃：外層小米果冇味，豬五花偏油膩', '08:07–08:33', '單純的中看不中吃的一串', 'D18_new17', '', '是'),
+ ('V160', '大根の煮物串', '滷蘿蔔串', '菜式', '', '未提及', '滷得好透但超級重口味超鹹，要塞高麗菜', '08:33–08:52', '連我都覺得超鹹', 'D18_new18', '', '是'),
+ ('V161', '飛騨牛すき焼き串', '飛驒牛串（配仙貝）', '菜式', '', '未提及', '肉嫩但唔及高山嘅飛驒牛（應該唔係A5）；醬汁留喺仙貝上面一齊食幾正', '08:52–09:21', '完全不能跟高山的比', 'D18_new19', '', '是'),
+ ('V162', 'りんご飴', '整顆蘋果糖葫蘆', '菜式', '', '未提及；外部參考プレーン¥600（2024）；可加¥100切件', '蘋果好甜加糖衣更甜；主持本身唔愛糖葫蘆，同行者好鍾意，鍾意糖葫蘆可試', '09:21–09:51', '用一整顆蘋果做的糖葫蘆', 'D18_new21', '', '是'),
+ ('V163', '柴犬串', '柴犬年糕串', '菜式', '', '未提及', '可愛到唔捨得咬；口感似年糕配糰子醬，要沾鹹甜醬油先有味；可以為可愛食一下', '09:51–10:16', '可以為了可愛吃一下的那種', 'D18_new22', '', '是'),
+ ('V164', 'こんにゃく串', '蒟蒻串', '菜式', '', '未提及', '以為係糰子原來係蒟蒻，鹹醬配蒟蒻超好食唔鹹好清爽，這一串要來吃', '10:16–10:43', '搭配上蒟蒻超好吃的，這一串要來吃', 'D18_new23', '', '是'),
+ ('V165', 'うな重 小花（1/2尾）', '鰻魚蓋飯小花（半條）', '菜式', 2288, '片中餐牌2023年價：小花¥2,288、花¥3,157、上¥4,158、特上¥5,797（現價可能已調整）', '最小份量鰻魚都唔少；外層微焦酥脆、肉質細緻軟嫩冇土味，白飯淋醬汁超好食', '11:32–11:57', '外層用獨門醬汁烤炙，烤的微焦帶有酥酥的口感', 'D18_new26', '', '是'),
+ ('V165', 'ひつまぶし五膳', '鰻魚飯五吃（花岡五膳）', '菜式', '', '未提及；片中未讀出五吃價錢；餐牌ひつまぶし半條¥2,618起（2023年）', '五吃：原味→加配料→茶泡飯→梅子紫蘇茶泡飯（花岡獨有）→自選；整體好正，一定要來吃', '11:57–13:14', '這一家真的一定要來吃吃看，真的很厲害', 'D18_new27', '', '是'),
+ ('V165', '梅茶漬け（四膳目）', '梅子紫蘇茶泡飯（第四吃）', '菜式', '', '未提及；五膳其中一吃', '據說梅子助消化解膩，但主持覺得冇乜梅子味；茶泡飯飯變濕，主持較唔鍾意嗰種食法', '12:48–13:02', '我自己覺得沒有什麼梅子味了', 'D18_new28', '', '是'),
+ ('V166', '入場券', '展望台入場券', '門票', 1000, '片中2023年¥1,000；2026現行大人平日¥1,000、週末假日¥1,200', '42樓售票機買票，長扶梯上46樓', '13:44–14:02', '每個人是1000日元', 'D18_new29', '', '是'),
+ ('V166', '夜景・45F吧台區', '百萬夜景＋45樓吧台座位', '亮點', '', '未提及；包入場', '半露天兩層迴廊一覽無遺，真的很漂亮；唔趕時間可坐吧台區放鬆', '14:02–14:33', '真的是可以看到一覽無遺的景色，真的很漂亮', 'D18_new30', '', '是'),
 ]
 
 FRAME_MAP = {
@@ -2057,6 +2113,7 @@ VENUE_FRAME.update({"V117":"V15_new0"})
 VENUE_FRAME.update({"V118":"V15b_new0","V119":"V15b_new1","V120":"V15b_new2"})
 VENUE_FRAME.update({"V121":"V16_new0","V122":"V16_new1","V123":"V16_new2"})
 VENUE_FRAME.update({"V124":"V17_new0","V125":"V17_new1","V126":"V17_new2","V127":"V17_new3","V128":"V17_new4","V129":"V17_new5","V130":"V17_new6","V131":"V17_new7","V132":"V17_new8","V133":"V17_new9","V134":"V17_new10","V135":"V17_new11","V136":"V17_new12","V137":"V17_new13","V138":"V17_new14","V139":"V17_new15","V140":"V17_new16","V141":"V17_new17","V142":"V17_new18","V143":"V17_new19","V144":"V17_new20","V145":"V17_new20","V146":"V17_new20","V147":"V17_new20","V148":"V17_new20","V149":"V17_new20","V150":"V17_new20"})
+VENUE_FRAME.update({"V151":"V18_new0","V152":"V18_new1","V153":"V18_new2","V154":"V18_new3","V155":"V18_new4","V156":"V18_new5","V157":"V18_new6","V158":"V18_new7","V159":"V18_new8","V160":"V18_new9","V161":"V18_new10","V162":"V18_new11","V163":"V18_new12","V164":"V18_new13","V165":"V18_new14","V166":"V18_new15"})
 # frame name -> source subdir under WORK (video 1: frames/, video 2: video2/frames2/, video 3: video3-c5BG1kABIXU/frames/)
 FRAME_DIR = {}
 for _f in ("V010_venue","V010_tamago","V010_hitsumabushi","V011_venue","V011_pudding","V011_milkpudding",
@@ -2106,6 +2163,8 @@ for _f in ("V16_new0", "V16_new1", "V16_new2", "D16_new0", "D16_new1", "D16_new2
     FRAME_DIR[_f] = "source16-dior/frames"
 for _f in ("V17_new0", "V17_new1", "V17_new2", "V17_new3", "V17_new4", "V17_new5", "V17_new6", "V17_new7", "V17_new8", "V17_new9", "V17_new10", "V17_new11", "V17_new12", "V17_new13", "V17_new14", "V17_new15", "V17_new16", "V17_new17", "V17_new18", "V17_new19", "V17_new20", "D17_new0", "D17_new1", "D17_new2", "D17_new3", "D17_new4", "D17_new5", "D17_new6", "D17_new7", "D17_new8", "D17_new9", "D17_new10", "D17_new11", "D17_new12", "D17_new13", "D17_new14", "D17_new15", "D17_new16", "D17_new17", "D17_new18", "D17_new19", "D17_new20", "D17_new21", "D17_new22", "D17_new23", "D17_new24", "D17_new25", "D17_new26", "D17_new27", "D17_new28", "D17_new29", "D17_new30", "D17_new31", "D17_new32", "D17_new33", "D17_new34", "D17_new35", "D17_new36", "D17_new37", "D17_new38", "D17_new39", "D17_new40", "D17_new41", "D17_new42", "D17_new43", "D17_new44", "D17_new45", "D17_new46", "D17_new47", "D17_new48", "D17_new49", "D17_new50", "D17_new51", "D17_new52", "D17_new53", "D17_new54"):
     FRAME_DIR[_f] = "video15-8IQTAp88cHM/frames"
+for _f in ("V18_new0", "V18_new1", "V18_new2", "V18_new3", "V18_new4", "V18_new5", "V18_new6", "V18_new7", "V18_new8", "V18_new9", "V18_new10", "V18_new11", "V18_new12", "V18_new13", "V18_new14", "V18_new15", "D18_new0", "D18_new1", "D18_new2", "D18_new3", "D18_new4", "D18_new5", "D18_new6", "D18_new7", "D18_new8", "D18_new9", "D18_new10", "D18_new11", "D18_new12", "D18_new13", "D18_new14", "D18_new15", "D18_new16", "D18_new17", "D18_new18", "D18_new19", "D18_new20", "D18_new21", "D18_new22", "D18_new23", "D18_new24", "D18_new25", "D18_new26", "D18_new27", "D18_new28", "D18_new29", "D18_new30"):
+    FRAME_DIR[_f] = "video16-52TqBJdVEAg/frames"
 
 
 def maps_url(addr):
@@ -2187,7 +2246,9 @@ def main():
                        {"title": VIDEO14_TITLE, "url": VIDEO14_URL, "channel": CHANNEL14,
                         "published": VIDEO14_PUBLISHED, "duration": VIDEO14_DURATION, "video_id": "DgbisOBxGnn"},
                        {"title": VIDEO15_TITLE, "url": VIDEO15_URL, "channel": CHANNEL15,
-                        "published": VIDEO15_PUBLISHED, "duration": VIDEO15_DURATION, "video_id": "8IQTAp88cHM"}],
+                        "published": VIDEO15_PUBLISHED, "duration": VIDEO15_DURATION, "video_id": "8IQTAp88cHM"},
+                       {"title": VIDEO16_TITLE, "url": VIDEO16_URL, "channel": CHANNEL16,
+                        "published": VIDEO16_PUBLISHED, "duration": VIDEO16_DURATION, "video_id": "52TqBJdVEAg"}],
             "venues": [{**v, "screenshot": f"media/{v['venue_id']}.jpg",
                         "google_maps_url": v.get("google_maps_url", maps_url(v["address"])), "hidden": v.get("hidden", ""),
                         "video_url": v.get("video_url", VIDEO_URL)} for v in VENUES],
