@@ -30,10 +30,13 @@
   https://youtu.be/YMK3Y6eZvIs
 - **片源 14**：@tiffanylhyx（李珝溰 Tiffany）—《日本必試 GODIVA朱古力沙冰（FamilyMart期間限定）》2026-12-02，Instagram Reel 0:17（全日本 FamilyMart 期間限定，片中分店未確認，唔係名古屋限定）
   https://www.instagram.com/reel/DgbisOBxGnn/
+- **片源 15**：KFunCouple —《【2024名古屋6日5夜自由行】行程懶人包｜必去景點｜必食名物》2024-07-27，1:42:45（只提取名古屋部分，高山＋白川鄉段按用戶指示剔除；人均 HK$500 門檻，名古屋段冇食店超門檻）
+  https://youtu.be/8IQTAp88cHM
+- **非影片來源**：用戶文字清單＋官方核實（2026-12-14）— 無印良品 MUJI 4 間店（V117–V120，首選 Maruei Galleria＋3 間後備）、Dior 唇膏 3 個專櫃（V121–V123，首選 JR名古屋高島屋＋2 個後備）；唔計入片源數目
 - **網站**：https://foodprintcms.github.io/travel-go-where/ （GitHub Pages，網站直接讀 `data/travel-go-where.xlsx` 嚟顯示，讀唔到就用 `data.json` 做後備，兩者內容一致）
 - **Excel**：`data/travel-go-where.xlsx`，得 2 個 sheet：
-  - `Venues` — 116 個地點（venue_id V001–V116），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
-  - `Details` — 331 個細項（detail_id D001–D331），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
+  - `Venues` — 144 個地點（venue_id V001–V144），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
+  - `Details` — 430 個細項（detail_id D001–D430），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
 - **截圖**：`media/`，檔名即係項目編號（`V001.jpg`、`D001.jpg`…），全部係原片畫面截圖，版權屬原頻道所有，僅作資料整理參考。
 
 ## 網站用法
@@ -44,7 +47,7 @@
 - **下載 Excel**：「下載 Excel（已排除隱藏項目）」掣會即場生成一個已過濾版（Venues／Details 兩 sheet，只包未隱藏嘅地點同細項，欄位順序同原檔一樣，包埋 `hidden` 欄），repo 入面嘅原檔唔會變。無論喺正常定睇隱藏 view 下載，都係同一套非隱藏內容。
 - **連結**：每張卡入面有 Google Maps、睇原片（嗰個地點出自邊條片）、片中呢段（跳去片中嗰段時間）。
 
-## 內容一覽（現時 116 個地點）
+## 內容一覽（現時 144 個地點）
 
 | 編號 | 地點 | 細項數 |
 |---|---|---|
@@ -164,6 +167,34 @@
 | V114 | TAKANO 水果專門店 JR名古屋高島屋店（名古屋站，甜品／水果） | 4 |
 | V115 | 炭燒富士鰻魚 本店（昭和區白金，鰻魚飯，再訪） | 4 |
 | V116 | FamilyMart 便利店（全日本，零售／便利店） | 2 |
+| V117 | 無印良品 MUJI Maruei Galleria店（栄，生活雜貨／護膚品） | 10 |
+| V118 | 無印良品 MUJI 則武新町店（則武新町，生活雜貨／護膚品） | 10 |
+| V119 | 無印良品 MUJI 星ヶ丘三越店（星ヶ丘，生活雜貨／護膚品） | 10 |
+| V120 | 無印良品 MUJI 500 エスカ店（名古屋站，生活雜貨） | 2 |
+| V121 | Dior 迪奧 JR名古屋高島屋店（名古屋站，化妝品／唇膏） | 4 |
+| V122 | Dior 迪奧 松坂屋名古屋店（栄，化妝品／唇膏） | 4 |
+| V123 | Dior 迪奧 名古屋栄三越店（栄，化妝品／唇膏） | 4 |
+| V124 | 名古屋城（名古屋城，城郭） | 3 |
+| V125 | 矢場味噌豬排 矢場町本店（大須／矢場町，味噌豬排） | 2 |
+| V126 | 大須商店街（大須，商店街） | 2 |
+| V127 | KOMEHYO Yen=g 按重量賣二手衫（大須，二手衣料量り売り） | 2 |
+| V128 | Seria 大須店（100円店）（大須，100円ショップ） | 2 |
+| V129 | Komeda珈琲店（分店未確認）（名古屋市內（分店未確認），喫茶店） | 3 |
+| V130 | 麺家獅子丸（名古屋駅／亀島，拉麵） | 2 |
+| V131 | 綠洲21（Oasis 21）（栄，立體公園／展望） | 2 |
+| V132 | 麥當勞（分店未確認）（名古屋市內（分店未確認），快餐） | 2 |
+| V133 | 熱田神宮（熱田，神社） | 3 |
+| V134 | 蓬萊軒本店（熱田，鰻魚飯） | 3 |
+| V135 | 三井Outlet Park 爵士之夢長島（長島（三重縣桑名市），Outlet） | 6 |
+| V136 | 名花之里（長島（三重縣桑名市），燈飾／花園） | 4 |
+| V137 | 世界山將 錦中店（錦／栄，居酒屋／手羽先） | 3 |
+| V138 | Coffee House KAKO 花車本店（名古屋駅／国際センター，喫茶店／モーニング） | 2 |
+| V139 | 吉卜力公園（長久手市，主題公園） | 5 |
+| V140 | 五之神製作所 名古屋驛麺通り店（已結業）（名古屋駅，つけ麺） | 2 |
+| V141 | 磯丸水產（分店未確認）（栄一帶（分店未確認），海鮮居酒屋） | 2 |
+| V142 | 若宮八幡社（栄／大須，神社） | 2 |
+| V143 | 雞三和（分店未確認）（栄一帶（分店未確認），親子丼） | 1 |
+| V144 | HARBS榮本店（栄，蛋糕／咖啡） | 2 |
 
 ## 誠實聲明
 
@@ -192,12 +223,14 @@
 
 - 第十四條片（@tiffanylhyx）係 Instagram Reel（唔係 YouTube），17 秒，冇字幕軌；廣東話旁白用 faster-whisper 轉錄，引言嚟自燒錄字幕截圖親眼對照＋caption 原文。只提取 1 個地點（V116 FamilyMart 便利店，全日本）、2 個細項（GODIVA 監修 Opera 朱古力沙冰 ¥460 含稅、捏鬆杯身再入機嘅製作方法）。有幾點未能確認，已喺 Excel 註明：(1) 片中 FamilyMart 分店同城市未確認（主持冇講、畫面冇招牌地址），產品係全日本發售（官方新聞稿：2026-09-01 起全國約 16,500 間，數量限定，2026-12-13 查 PR TIMES／毎日新聞），唔係名古屋限定，Google Maps 連結指向名古屋 FamilyMart 搜尋；(2) 期間／數量限定，官方冇公佈結束日期，主持 2026-12-02 出片時仲買到，之後可能賣晒／落架，現時有冇貨未能確認，去之前要有心理準備；(3) 各店營業時間片中未提及、未逐店核實（多數 24 小時營業係外部常識）。同 V025 7-11 便利店係唔同連鎖，唔係再訪。2 個細項每個一張 D14 細項圖，冇共用。
 
+- 第十五條片（KFunCouple）只提取名古屋部分，高山＋白川鄉段（13:18–41:31）按用戶指示剔除；人均門檻 HK$500（換算約 ¥20.3=HK$1），名古屋段冇食店判斷超門檻（蓬萊軒ひつまぶし ¥4,950 約 HK$244、吉卜力プレミアム票 ¥7,800 約 HK$384 均在門檻內）。21 個地點（V124–V144）、55 個細項。有幾點未能確認，已喺 Excel 註明：(1) 矢場とん推斷矢場町本店、KAKO 推斷花車本店（餐牌＋¥400 吻合），片中均冇明言分店，唔係 100% 確認；(2) コメダ珈琲店、麥當勞、磯丸水產、雞三和分店未確認，地址唔估；(3) 五之神製作所名古屋驛麺通り店已結業（期間限定店出店終了），卡名已標明，唔好專程去；(4) 綠洲21水之宇宙船 2026-11-04 至 2027-04-30 維修封閉，警告已保留；(5) 名古屋城金鯱燒餡料字幕稱飛驒牛鯛魚燒，未核實；吉卜力公園主持票種未明言；HARBS 外帶時間、磯丸水產分店地址來源有出入，已註明。再訪另立新卡並註明舊 ID：名古屋城（V054／V077）、大須商店街（V050／V069／V092）、綠洲21（V040／V074／V087）、熱田神宮（V048／V072）、蓬萊軒本店（V073／V081）、三井Outlet（V021／V030／V038／V099）、名花之里（V023／V028／V082）、KAKO 花車本店（V012）。三井Outlet同名花之里喺三重縣桑名市、吉卜力公園喺長久手市，唔係名古屋市內，已逐卡註明。55 個細項每個一張細項圖，冇共用。
+
 ## 更新流程（Branch → PR → Preview → Merge）
 
 Master data（Excel）係最重要，每次有新 YouTube 片就跟呢個流程 update，唔會直接改 `main`：
 
 1. **開 branch**：branch 名用該 YouTube 片嘅 video ID（例如 `TXcEgVk4Hto`）。同一條片第二次 update 要加後綴，例如 `TXcEgVk4Hto-2`。
-2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V116、D001–D331，下一條片由 V117、D332 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
+2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V144、D001–D430，下一條片由 V145、D431 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
 3. **開 PR 去 `main`**：開 PR 嗰陣會自動出一個預覽站，Action 會喺 PR 留言貼 link，格式係 `https://foodprintcms.github.io/travel-go-where/pr-preview/pr-<PR編號>/`，入面係嗰個 branch 嘅真版，可以撳、可以試搜尋同篩選。PR close 或者 merge 之後預覽會自動清走。
 4. **PR 前 test 清楚**：核實 Excel 同 `data.json` 數目一致、venue 同 detail 對得上、每張圖存在同有效、啲 link 啱、再上預覽站親身睇一次。
 5. **Merge 去 `main`**：merge 後 Deploy workflow 會自動將 `main` 嘅內容發佈去 `gh-pages` 分支，GitHub Pages 隨之更新，唔駛人手 update。
