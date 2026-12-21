@@ -36,11 +36,13 @@
   https://youtu.be/52TqBJdVEAg
 - **片源 17**：Ivan Siu 蕭文諾 —《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26，10:53（清單式介紹：55 點去重，只入 9 個未有卡新地點連地鐵票券卡，已有卡嘅清單式提及唔開再訪卡）
   https://youtu.be/nQWyUkJpKdw
+- **片源 18**：PSP —《名古屋クリスマスマーケット2026 初日12/4》2026-12-05，1:38（開幕首日夜晚航拍實況，無旁白；再訪新卡 V176，同 V111 2025 版同一活動、V101 係 2026 海報卡）
+  https://youtu.be/resoAkj99tc
 - **非影片來源**：用戶文字清單＋官方核實（2026-12-14）— 無印良品 MUJI 4 間店（V117–V120，首選 Maruei Galleria＋3 間後備）、Dior 唇膏 3 個專櫃（V121–V123，首選 JR名古屋高島屋＋2 個後備）；用戶要求補 HARBS 市區分店（2026-12-15，V145–V150 後備分店）；唔計入片源數目
 - **網站**：https://foodprintcms.github.io/travel-go-where/ （GitHub Pages，網站直接讀 `data/travel-go-where.xlsx` 嚟顯示，讀唔到就用 `data.json` 做後備，兩者內容一致）
 - **Excel**：`data/travel-go-where.xlsx`，得 2 個 sheet：
-  - `Venues` — 175 個地點（venue_id V001–V175），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
-  - `Details` — 488 個細項（detail_id D001–D488），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
+  - `Venues` — 176 個地點（venue_id V001–V176），欄位：`venue_id,main_category,name_ja,name_zh,category,area,address,access,hours,closed,phone,price_range,video_chapter,video_url,screenshot_file,google_maps_url,venue_note,source,hidden`。`main_category` 係主分類（食店／景點／活動／酒店／零售），`category` 係副分類；`hidden` 為 "是" 代表預設隱藏（現時全部為空，即無預設隱藏）
+  - `Details` — 492 個細項（detail_id D001–D492），欄位：`detail_id,venue_id,item_ja,item_zh,item_type,price_jpy,price_note,tried_by_host,host_verdict,evidence_timestamp,evidence_quote,screenshot_file,note,hidden`。細項按主分類而定：食店係菜式，景點係亮點／門票／體驗，活動係場次／票價，酒店係房型／設施，零售係商品。One venue to many details，經 `venue_id` 對應；`hidden` 為 "是" 代表預設隱藏（現時全部為空）
 - **截圖**：`media/`，檔名即係項目編號（`V001.jpg`、`D001.jpg`…），全部係原片畫面截圖，版權屬原頻道所有，僅作資料整理參考。
 
 ## 網站用法
@@ -51,7 +53,7 @@
 - **下載 Excel**：「下載 Excel（已排除隱藏項目）」掣會即場生成一個已過濾版（Venues／Details 兩 sheet，只包未隱藏嘅地點同細項，欄位順序同原檔一樣，包埋 `hidden` 欄），repo 入面嘅原檔唔會變。無論喺正常定睇隱藏 view 下載，都係同一套非隱藏內容。
 - **連結**：每張卡入面有 Google Maps、睇原片（嗰個地點出自邊條片）、片中呢段（跳去片中嗰段時間）。
 
-## 內容一覽（現時 175 個地點）
+## 內容一覽（現時 176 個地點）
 
 | 編號 | 地點 | 細項數 |
 |---|---|---|
@@ -230,6 +232,7 @@
 | V173 | 德川園・德川美術館（大曾根，庭園／美術館） | 2 |
 | V174 | 名古屋港水族館（名古屋港，水族館） | 3 |
 | V175 | 磁浮・鐵道館（金城埠頭，鐵道博物館） | 2 |
+| V176 | 名古屋聖誕市集2026（久屋大通公園・開幕首日實拍）（榮，聖誕市集） | 4 |
 
 ## 誠實聲明
 
@@ -262,12 +265,14 @@
 - 第十六條片（雙人徐 Double Xu，2024-01-25 上載、2023 年 12 月旅程）16 個地點（V151–V166）、24 個細項，人均門檻 HK$500，冇食店判斷超門檻；下集預告（大須觀音、常滑招財貓）主持未去，唔提取。再訪另立新卡並註明舊 ID：三光稻荷神社（V067）、犬山城（V068）、犬山城下町（V066）。犬山城門票現行大人 ¥1,000（新卡 V153 已註明），舊卡 V068 寫 ¥550 已過時，未擅自改舊卡。名鐵犬山城下町套票片中 2023 年價 ¥1,380，2026 現行名古屋出發成人 ¥1,950（CentX app 版 ¥1,840），已喺細項註明來源。主持用套票入犬山城但冇上天守展望台（趕行程），天守細項 `tried_by_host` 標為「否」；2027-01-04 至 02-28 天守 4 樓維修已註明。片中未提及嘅串物價錢一律標「未提及」，唔估。24 個細項入面 23 個有 D18 細項圖，城下町串物活動細項重用場地主圖，係有意嘅。
 - 第十七條片（Ivan Siu 蕭文諾，2024-10-26）係清單式介紹（55 個景點），唔係實地再訪：已有卡嘅地點（名古屋城、熱田神宮、大須商店街、蓬萊軒、矢場とん、Oasis21、吉卜力公園、犬山城等約 20 處）只係清單提及，唔開再訪卡；只入 9 個未有卡新地點（V167–V175，連地鐵一日券／24 小時券票券卡）、22 個細項，主持無實食／實玩評價，`tried_by_host` 全標「否」。剔除：名古屋波士頓美術館（2018 年已閉館，主持資料過時）、名古屋市博物館（2026-11-02 起長期休館至 2028-04-15）、Legoland 名古屋（親子樂園、門票貴，行程無小朋友提及）、KITTE 名古屋／AEON Mall 熱田／Maker's Pier（普通商場）、金鯱橫町（V078 已覆蓋）、名古屋都市劇場（表演場地）、大須動漫連鎖店（大須商店街卡已覆蓋）、名古屋港海洋火車樂園（水族館周邊細項已提）、高山・白川鄉（用戶唔去）、機場交通同廣告段。警告保留：德川美術館 2026-12-14 至 2027-01-04 休館（聖誕行程只去到德川園）；柳橋中央市場日曜・祝日休市（2026-12-27 休）；馬喰一代分店屬推斷（榮商圈語境入榮店，已註明），午市人均 HK$500 內、晚市高級套餐 ¥13,200 超門檻已註明；地鐵票券現行價（24 小時券 ¥760、巴士＋地下鐵一日券 ¥870、ドニチエコきっぷ ¥620）2026-12-15 名古屋市交通局官方核實。片中只有地圖畫面嘅柳橋市場同滿天 NAGOYA 截圖係地圖畫面，唔係實景，已喺卡註明；22 個細項圖部分重用場地主圖，係有意嘅。
 
+- 第十八條片（PSP，2026-12-05）係名古屋聖誕市集 2026 開幕首日（12/4）夜晚航拍，無字幕、無旁白、無攤檔近鏡，攤檔食物同價錢片中睇唔到，一律標「未提及」唔估；期間（2026-12-04 至 12-25）、時間（平日 16:00–21:00、土日 11:00–21:00、12/24–25 14:00–21:00）、攤檔數（共 17 間，飲食 12 間）經官方資料核實（2026-12-21 查）。再訪另立新卡 V176：同 V111 名古屋聖誕市集 2025 同一活動唔同年份，V101 係 2026 版海報卡（主持冇親身去），今次係首日實況。4 個細項每個一張 D21 細項圖，冇共用。
+
 ## 更新流程（Branch → PR → Preview → Merge）
 
 Master data（Excel）係最重要，每次有新 YouTube 片就跟呢個流程 update，唔會直接改 `main`：
 
 1. **開 branch**：branch 名用該 YouTube 片嘅 video ID（例如 `TXcEgVk4Hto`）。同一條片第二次 update 要加後綴，例如 `TXcEgVk4Hto-2`。
-2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V175、D001–D488，下一條片由 V176、D489 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
+2. **喺 branch 上 update**：按既定做法提取（真睇字幕＋逐格截圖＋網上核實地址／營業時間／價錢，價錢未提及唔估），更新 `data/travel-go-where.xlsx`、`data.json` 及 `media/` 截圖，ID 順序延續（現時 V001–V176、D001–D492，下一條片由 V177、D493 開始）。新地點要填 `main_category`（食店／景點／活動／酒店／零售），細項用 `item_*` 欄位。
 3. **開 PR 去 `main`**：開 PR 嗰陣會自動出一個預覽站，Action 會喺 PR 留言貼 link，格式係 `https://foodprintcms.github.io/travel-go-where/pr-preview/pr-<PR編號>/`，入面係嗰個 branch 嘅真版，可以撳、可以試搜尋同篩選。PR close 或者 merge 之後預覽會自動清走。
 4. **PR 前 test 清楚**：核實 Excel 同 `data.json` 數目一致、venue 同 detail 對得上、每張圖存在同有效、啲 link 啱、再上預覽站親身睇一次。
 5. **Merge 去 `main`**：merge 後 Deploy workflow 會自動將 `main` 嘅內容發佈去 `gh-pages` 分支，GitHub Pages 隨之更新，唔駛人手 update。

@@ -143,6 +143,14 @@
       "published": "2024-10-26",
       "duration": "10:53",
       "video_id": "nQWyUkJpKdw"
+    },
+    {
+      "title": "名古屋クリスマスマーケット2026　初日12/4",
+      "url": "https://youtu.be/resoAkj99tc",
+      "channel": "PSP",
+      "published": "2026-12-05",
+      "duration": "1:38",
+      "video_id": "resoAkj99tc"
     }
   ],
   "venues": [
@@ -3994,6 +4002,28 @@
       "note": "JR東海鐵道博物館，實物車輛同大型鐵道模型。2026-12-28起年末休館，12-24至27開（12-22週二休已過）。同區Legoland未入卡（見剔除清單）。",
       "source": "Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）",
       "screenshot": "media/V175.jpg",
+      "hidden": ""
+    },
+    {
+      "venue_id": "V176",
+      "main_category": "活動",
+      "name_ja": "名古屋クリスマスマーケット2026（久屋大通公園 エディオン久屋広場・エンゼル広場）",
+      "name_zh": "名古屋聖誕市集2026（久屋大通公園・開幕首日實拍）",
+      "category": "聖誕市集",
+      "area": "榮",
+      "address": "愛知縣名古屋市中區榮3-65 久屋大通公園 エディオン久屋広場・エンゼル広場",
+      "access": "地下鐵矢場町站6號出口步行2分／榮站13・16號出口步行5分",
+      "hours": "2026-12-04至12-25（22日間）；平日16:00–21:00、土日11:00–21:00、12/24–25 14:00–21:00",
+      "closed": "期間內無休（惡劣天氣可能縮短／中止）",
+      "phone": "052-954-1195（事務局，會期中開催時間內）",
+      "price_range": "入場無料（飲食・物販・遊具另計）",
+      "chapter_start": "00:00",
+      "chapter_end": "01:38",
+      "video_url": "https://youtu.be/resoAkj99tc",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%B9%85%E5%B1%8B%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%20%E3%82%A8%E3%83%87%E3%82%A3%E3%82%AA%E3%83%B3%E4%B9%85%E5%B1%8B%E5%BA%83%E5%A0%B4%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%A0%843%E4%B8%81%E7%9B%AE",
+      "note": "再訪新卡：同V111名古屋聖誕市集2025同一活動唔同年份，另立新卡；V101係2026版海報卡（主持冇親身去），今次係2026-12-04開幕首日夜晚航拍實況。第12屆，主辦東海テレビ・中日新聞；2026年共17店舗（エディオン久屋広場12、エンゼル広場5，其中飲食12間），外部核實2026-12-21查。全片航拍無旁白無近鏡，攤檔食物同價錢片中睇唔到，唔估；飲食參考睇V111細項同之後東海電視報導片。行程12/24–25 14:00開，12/25最後一日。",
+      "source": "PSP《名古屋クリスマスマーケット2026　初日12/4》（2026-12-05，1:38）＋官方資料核實期間／時間／攤檔數（2026-12-21查）",
+      "screenshot": "media/V176.jpg",
       "hidden": ""
     }
   ],
@@ -11804,6 +11834,70 @@
       "evidence_quote": "（主持只提館名）",
       "screenshot": "media/D488.jpg",
       "note": "模擬器先到先得另收費。",
+      "hidden": ""
+    },
+    {
+      "detail_id": "D489",
+      "venue_id": "V176",
+      "item_ja": "巨大クリスマスツリー（生モミの木）",
+      "item_zh": "巨型聖誕樹（真冷杉木）",
+      "item_type": "景點",
+      "price_jpy": "",
+      "price_note": "免費觀覽（入場無料）",
+      "tried_by_host": "否",
+      "host_verdict": "無旁白，航拍實況",
+      "evidence_timestamp": "00:10",
+      "evidence_quote": "（無旁白，畫面證據）",
+      "screenshot": "media/D489.jpg",
+      "note": "エディオン久屋広場主樹，首日夜晚亮燈實拍。",
+      "hidden": ""
+    },
+    {
+      "detail_id": "D490",
+      "venue_id": "V176",
+      "item_ja": "屋台・飲食ブース（17店舗）",
+      "item_zh": "攤檔區（共17間，飲食12間）",
+      "item_type": "攤檔",
+      "price_jpy": "",
+      "price_note": "未提及（片中無餐牌近鏡，官方無價格一覽）",
+      "tried_by_host": "否",
+      "host_verdict": "無旁白，航拍實況",
+      "evidence_timestamp": "00:30",
+      "evidence_quote": "（無旁白，畫面證據）",
+      "screenshot": "media/D490.jpg",
+      "note": "紅白帳篷飲食區＋攤檔排；德國鄉土料理、熱紅酒、歐洲雜貨為主（外部資料）。首日夜晚人流唔算擠迫。",
+      "hidden": ""
+    },
+    {
+      "detail_id": "D491",
+      "venue_id": "V176",
+      "item_ja": "メリーゴーラウンド＋ふわふわサンタ",
+      "item_zh": "旋轉木馬（今年復活）＋巨型充氣聖誕老人",
+      "item_type": "遊具",
+      "price_jpy": "",
+      "price_note": "未提及（遊具另計）",
+      "tried_by_host": "否",
+      "host_verdict": "無旁白，航拍實況",
+      "evidence_timestamp": "01:26",
+      "evidence_quote": "（無旁白，畫面證據）",
+      "screenshot": "media/D491.jpg",
+      "note": "エンゼル広場一帶：旋轉木馬、巨型充氣聖誕老人、小聖誕樹同影相燈飾拱門。",
+      "hidden": ""
+    },
+    {
+      "detail_id": "D492",
+      "venue_id": "V176",
+      "item_ja": "エンゼル広場会場",
+      "item_zh": "Angel廣場第二會場",
+      "item_type": "會場",
+      "price_jpy": "",
+      "price_note": "免費入場",
+      "tried_by_host": "否",
+      "host_verdict": "無旁白，航拍實況",
+      "evidence_timestamp": "00:58",
+      "evidence_quote": "（無旁白，畫面證據）",
+      "screenshot": "media/D492.jpg",
+      "note": "第二會場5店舗，有限定店、機動遊戲同影相位；兩個廣場一齊行先完整。",
       "hidden": ""
     }
   ]
