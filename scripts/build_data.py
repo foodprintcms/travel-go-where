@@ -278,6 +278,13 @@ Source video 17: https://youtu.be/nQWyUkJpKdw Ivan Siu
   over HK$500 threshold (lunch within); branch inferred, noted.
   Frames V19_new0-8 + D19_extra_* in video17-nQWyUkJpKdw/frames/;
   detail images partly reuse venue frames byte-identical by design.
+Source video 18: https://youtu.be/resoAkj99tc PSP Nagoya
+  Christmas Market 2026 opening day 12/4 aerial, 2026-12-05, 1:38.
+  Revisit new card V176 (same event as V111 2025 edition; V101 is
+  2026 poster card), 4 details D489-D492. No narration, no stall
+  close-ups/prices in video; period/hours/stall count verified
+  against official sources 2026-12-21. Frames V21_new0/D21_new0-3
+  in video18-resoAkj99tc/frames/.
 Hidden column (2026-12-11): Venues and Details each carry a trailing `hidden`
   column ("是" = hidden by default, "" = shown). Venues read it via
   v.get("hidden","") so older entries default to shown; Details support an
@@ -390,6 +397,12 @@ VIDEO17_TITLE = '名古屋極限懶人包🤩｜玩轉55個必去景點 🚇｜�
 CHANNEL17 = "Ivan Siu 蕭文諾"
 VIDEO17_PUBLISHED = "2024-10-26"
 VIDEO17_DURATION = "10:53"
+
+VIDEO18_URL = "https://youtu.be/resoAkj99tc"
+VIDEO18_TITLE = '名古屋クリスマスマーケット2026\u3000初日12/4'
+CHANNEL18 = "PSP"
+VIDEO18_PUBLISHED = "2026-12-05"
+VIDEO18_DURATION = "1:38"
 
 # Source 15: non-video (user list + official MUJI verification)
 SOURCE15_SHOP_URL = "https://www.muji.com/jp/ja/shop/detail/046710"
@@ -1347,6 +1360,7 @@ VENUES = [
  dict(venue_id='V173', main_category='景點', name_ja='徳川園・徳川美術館', name_zh='德川園・德川美術館', category='庭園／美術館', area='大曾根', address='愛知縣名古屋市東區德川町1001', access='大曾根站步行約10–15分鐘；巴士「德川園・德川美術館・蓬左文庫」站步行約1分鐘', hours='庭園9:30–17:30（入園至17:00）；美術館10:00–17:00（入館至16:30）', closed='週一休（假日順延）；庭園12/29–1/1休；美術館2026-12-14至2027-01-04休館', phone='未提及', price_range='庭園¥300；美術館¥1,600–2,000', chapter_start='06:48', chapter_end='06:59', video_url=VIDEO17_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E5%BE%B3%E5%B7%9D%E5%9C%92%20%E5%BE%B3%E5%B7%9D%E7%BE%8E%E8%A1%93%E9%A4%A8%20%E5%90%8D%E5%8F%A4%E5%B1%8B', note='江戶大名庭園，有花有景。⚠️德川美術館2026-12-14至2027-01-04休館，聖誕行程去唔到美術館，只去到庭園；庭園12-28週一休、12-29起休，即12-24至27先開。', source='Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）'),
  dict(venue_id='V174', main_category='景點', name_ja='名古屋港水族館', name_zh='名古屋港水族館', category='水族館', area='名古屋港', address='愛知縣名古屋市港區港町1-3', access='名古屋港站步行約5分鐘', hours='9:30–17:30；冬季（12月–3月中）9:30–17:00，入館至閉館前1小時', closed='週一休（假日順延；年末年始・春假等期間開館）', phone='未提及', price_range='大人・高校生¥2,030；小中學生¥1,010', chapter_start='07:50', chapter_end='08:10', video_url=VIDEO17_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E6%B8%AF%E6%B0%B4%E6%97%8F%E9%A4%A8', note='主持稱超大型水族館，適合一家大細。2026-12-22至2027-01-11期間每日開館。持當日一日券／ドニチエコ出示大人¥1,830。附近有港口塔展望室・海洋博物館・南極觀測船富士號（2026-08-01至11-30休館，12-01重開）。', source='Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）'),
  dict(venue_id='V175', main_category='景點', name_ja='リニア・鉄道館', name_zh='磁浮・鐵道館', category='鐵道博物館', area='金城埠頭', address='愛知縣名古屋市港區金城埠頭3-2-2', access='青波線金城埠頭站步行約2分鐘（名古屋站約24分鐘）', hours='10:00–17:30（最後入館17:00）', closed='週二休（假日順延）；12/28–1/1休', phone='052-389-6100', price_range='大人¥1,200；小中高生¥500', chapter_start='09:33', chapter_end='09:49', video_url=VIDEO17_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E3%83%AA%E3%83%8B%E3%82%A2%E3%83%BB%E9%89%84%E9%81%93%E9%A4%A8%20%E5%90%8D%E5%8F%A4%E5%B1%8B', note='JR東海鐵道博物館，實物車輛同大型鐵道模型。2026-12-28起年末休館，12-24至27開（12-22週二休已過）。同區Legoland未入卡（見剔除清單）。', source='Ivan Siu 蕭文諾《名古屋極限懶人包｜玩轉55個必去景點【名古屋自由行 EP6】》2024-10-26（清單式介紹，非實地再訪；只入未有卡新地點）'),
+ dict(venue_id='V176', main_category='活動', name_ja='名古屋クリスマスマーケット2026（久屋大通公園 エディオン久屋広場・エンゼル広場）', name_zh='名古屋聖誕市集2026（久屋大通公園・開幕首日實拍）', category='聖誕市集', area='榮', address='愛知縣名古屋市中區榮3-65 久屋大通公園 エディオン久屋広場・エンゼル広場', access='地下鐵矢場町站6號出口步行2分／榮站13・16號出口步行5分', hours='2026-12-04至12-25（22日間）；平日16:00–21:00、土日11:00–21:00、12/24–25 14:00–21:00', closed='期間內無休（惡劣天氣可能縮短／中止）', phone='052-954-1195（事務局，會期中開催時間內）', price_range='入場無料（飲食・物販・遊具另計）', chapter_start='00:00', chapter_end='01:38', video_url=VIDEO18_URL, google_maps_url='https://www.google.com/maps/search/?api=1&query=%E4%B9%85%E5%B1%8B%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%20%E3%82%A8%E3%83%87%E3%82%A3%E3%82%AA%E3%83%B3%E4%B9%85%E5%B1%8B%E5%BA%83%E5%A0%B4%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%A0%843%E4%B8%81%E7%9B%AE', note='再訪新卡：同V111名古屋聖誕市集2025同一活動唔同年份，另立新卡；V101係2026版海報卡（主持冇親身去），今次係2026-12-04開幕首日夜晚航拍實況。第12屆，主辦東海テレビ・中日新聞；2026年共17店舗（エディオン久屋広場12、エンゼル広場5，其中飲食12間），外部核實2026-12-21查。全片航拍無旁白無近鏡，攤檔食物同價錢片中睇唔到，唔估；飲食參考睇V111細項同之後東海電視報導片。行程12/24–25 14:00開，12/25最後一日。', source='PSP《名古屋クリスマスマーケット2026\u3000初日12/4》（2026-12-05，1:38）＋官方資料核實期間／時間／攤檔數（2026-12-21查）'),
 ]
 
 # detail: venue, dish_ja, dish_zh, type, price_jpy(int or ''), price_note, verdict, ts, quote, frame_src, note
@@ -1845,6 +1859,10 @@ DETAILS = [
  ('V174', '名古屋港ポートビル・南極観測船ふじ', '港口塔・海洋博物館・富士號', '周邊設施', '', '未提及；4設施共通券大人¥2,440', '清單式提及，主持無實食／實玩評價', '07:55', '那裡有名古屋港口塔展望室、名古屋海洋博物館、南極觀測船富士號', 'D19_extra_port', '2026-12-01重開（8-11月休館）。', '否'),
  ('V175', '入館料', '鐵道館入館', '門票', 1200, '大人¥1,200；小中高生¥500', '清單式提及，主持無實食／實玩評價', '09:45', '磁浮列車與鐵道館', 'V19_new8', '10:00–17:30；12-28起休。', '否'),
  ('V175', '鉄道ジオラマ・シミュレータ', '鐵道模型・模擬駕駛', '體驗', '', '未提及；部分設施另收費', '清單式提及，主持無實食／實玩評價', '09:45', '（主持只提館名）', 'V19_new8', '模擬器先到先得另收費。', '否'),
+ ('V176', '巨大クリスマスツリー（生モミの木）', '巨型聖誕樹（真冷杉木）', '景點', '', '免費觀覽（入場無料）', '無旁白，航拍實況', '00:10', '（無旁白，畫面證據）', 'D21_new0', 'エディオン久屋広場主樹，首日夜晚亮燈實拍。', '否'),
+ ('V176', '屋台・飲食ブース（17店舗）', '攤檔區（共17間，飲食12間）', '攤檔', '', '未提及（片中無餐牌近鏡，官方無價格一覽）', '無旁白，航拍實況', '00:30', '（無旁白，畫面證據）', 'D21_new1', '紅白帳篷飲食區＋攤檔排；德國鄉土料理、熱紅酒、歐洲雜貨為主（外部資料）。首日夜晚人流唔算擠迫。', '否'),
+ ('V176', 'メリーゴーラウンド＋ふわふわサンタ', '旋轉木馬（今年復活）＋巨型充氣聖誕老人', '遊具', '', '未提及（遊具另計）', '無旁白，航拍實況', '01:26', '（無旁白，畫面證據）', 'D21_new2', 'エンゼル広場一帶：旋轉木馬、巨型充氣聖誕老人、小聖誕樹同影相燈飾拱門。', '否'),
+ ('V176', 'エンゼル広場会場', 'Angel廣場第二會場', '會場', '', '免費入場', '無旁白，航拍實況', '00:58', '（無旁白，畫面證據）', 'D21_new3', '第二會場5店舗，有限定店、機動遊戲同影相位；兩個廣場一齊行先完整。', '否'),
 ]
 
 FRAME_MAP = {
@@ -2164,6 +2182,7 @@ VENUE_FRAME.update({"V121":"V16_new0","V122":"V16_new1","V123":"V16_new2"})
 VENUE_FRAME.update({"V124":"V17_new0","V125":"V17_new1","V126":"V17_new2","V127":"V17_new3","V128":"V17_new4","V129":"V17_new5","V130":"V17_new6","V131":"V17_new7","V132":"V17_new8","V133":"V17_new9","V134":"V17_new10","V135":"V17_new11","V136":"V17_new12","V137":"V17_new13","V138":"V17_new14","V139":"V17_new15","V140":"V17_new16","V141":"V17_new17","V142":"V17_new18","V143":"V17_new19","V144":"V17_new20","V145":"V17_new20","V146":"V17_new20","V147":"V17_new20","V148":"V17_new20","V149":"V17_new20","V150":"V17_new20"})
 VENUE_FRAME.update({"V151":"V18_new0","V152":"V18_new1","V153":"V18_new2","V154":"V18_new3","V155":"V18_new4","V156":"V18_new5","V157":"V18_new6","V158":"V18_new7","V159":"V18_new8","V160":"V18_new9","V161":"V18_new10","V162":"V18_new11","V163":"V18_new12","V164":"V18_new13","V165":"V18_new14","V166":"V18_new15"})
 VENUE_FRAME.update({"V167":"V19_new0","V168":"V19_new1","V169":"V19_new2","V170":"V19_new3","V171":"V19_new4","V172":"V19_new5","V173":"V19_new6","V174":"V19_new7","V175":"V19_new8"})
+VENUE_FRAME.update({"V176":"V21_new0"})
 # frame name -> source subdir under WORK (video 1: frames/, video 2: video2/frames2/, video 3: video3-c5BG1kABIXU/frames/)
 FRAME_DIR = {}
 for _f in ("V010_venue","V010_tamago","V010_hitsumabushi","V011_venue","V011_pudding","V011_milkpudding",
@@ -2217,6 +2236,8 @@ for _f in ("V18_new0", "V18_new1", "V18_new2", "V18_new3", "V18_new4", "V18_new5
     FRAME_DIR[_f] = "video16-52TqBJdVEAg/frames"
 for _f in ("V19_new0", "V19_new1", "V19_new2", "V19_new3", "V19_new4", "V19_new5", "V19_new6", "V19_new7", "V19_new8", "D19_extra_art", "D19_extra_port", "D19_extra_skytower", "D19_extra_tokugawa_museum"):
     FRAME_DIR[_f] = "video17-nQWyUkJpKdw/frames"
+for _f in ("V21_new0", "D21_new0", "D21_new1", "D21_new2", "D21_new3"):
+    FRAME_DIR[_f] = "video18-resoAkj99tc/frames"
 
 
 def maps_url(addr):
@@ -2302,7 +2323,9 @@ def main():
                        {"title": VIDEO16_TITLE, "url": VIDEO16_URL, "channel": CHANNEL16,
                         "published": VIDEO16_PUBLISHED, "duration": VIDEO16_DURATION, "video_id": "52TqBJdVEAg"},
                        {"title": VIDEO17_TITLE, "url": VIDEO17_URL, "channel": CHANNEL17,
-                        "published": VIDEO17_PUBLISHED, "duration": VIDEO17_DURATION, "video_id": "nQWyUkJpKdw"}],
+                        "published": VIDEO17_PUBLISHED, "duration": VIDEO17_DURATION, "video_id": "nQWyUkJpKdw"},
+                       {"title": VIDEO18_TITLE, "url": VIDEO18_URL, "channel": CHANNEL18,
+                        "published": VIDEO18_PUBLISHED, "duration": VIDEO18_DURATION, "video_id": "resoAkj99tc"}],
             "venues": [{**v, "screenshot": f"media/{v['venue_id']}.jpg",
                         "google_maps_url": v.get("google_maps_url", maps_url(v["address"])), "hidden": v.get("hidden", ""),
                         "video_url": v.get("video_url", VIDEO_URL)} for v in VENUES],
